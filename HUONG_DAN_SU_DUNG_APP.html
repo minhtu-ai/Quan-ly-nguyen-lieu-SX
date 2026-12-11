@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giới thiệu &amp; Hướng dẫn sử dụng – Web App Đối chiếu Nguyên liệu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8; --dark: #0f172a; --muted: #475569; --border: #e2e8f0;
+      --bg: #f8fafc; --purple: #6d28d9; --green: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: #e2e8f0; color: var(--dark); line-height: 1.6; font-size: 14.5px;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20; background: #0f172a; color: #fff;
+      padding: 10px 24px; display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,.25);
+    }
+    .toolbar button {
+      background: #2563eb; color: #fff; border: none; padding: 8px 16px; border-radius: 8px;
+      font-family: inherit; font-weight: 600; cursor: pointer; font-size: 13.5px;
+    }
+    .toolbar button:hover { background: #1d4ed8; }
+    .page {
+      max-width: 980px; margin: 24px auto 48px; background: #fff;
+      border-radius: 14px; box-shadow: 0 10px 35px rgba(15,23,42,.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0369a1 100%);
+      color: #fff; padding: 36px 42px;
+    }
+    .hero .tag {
+      display: inline-block; background: rgba(255,255,255,.16); padding: 4px 12px;
+      border-radius: 99px; font-size: 12px; font-weight: 600; letter-spacing: .04em;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+    .hero .link-pill {
+      display: inline-block; margin-top: 16px; background: #fff; color: #0f172a;
+      padding: 8px 16px; border-radius: 8px; font-weight: 700; text-decoration: none;
+      font-size: 14px;
+    }
+    .content { padding: 30px 42px 44px; }
+    h2 {
+      color: #1e3a8a; font-size: 19px; margin: 30px 0 12px; padding-bottom: 8px;
+      border-bottom: 2px solid #dbeafe; display: flex; align-items: center; gap: 8px;
+    }
+    h3 { color: #0f172a; font-size: 15.5px; margin: 20px 0 8px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+    .card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; border-top: 3px solid var(--primary);
+    }
+    .card b { display: block; margin-bottom: 4px; color: #0f172a; font-size: 14px; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .flow {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; margin: 16px 0; flex-wrap: wrap;
+    }
+    .flow-step {
+      flex: 1; min-width: 170px; background: #fff; border: 1px solid #cbd5e1;
+      border-radius: 8px; padding: 10px 12px; text-align: center; font-size: 13px;
+    }
+    .flow-step.lock { border-color: #16a34a; background: #f0fdf4; }
+    .flow-step.req { border-color: #7c3aed; background: #faf5ff; }
+    .flow-arrow { font-size: 20px; color: #64748b; font-weight: 700; }
+    .shot {
+      margin: 16px 0 22px; border: 1px solid #cbd5e1; border-radius: 10px;
+      overflow: hidden; box-shadow: 0 4px 14px rgba(15,23,42,.08);
+      page-break-inside: avoid;
+    }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot .cap {
+      background: #f1f5f9; padding: 8px 14px; font-size: 12.5px; color: #334155;
+      border-top: 1px solid var(--border); font-weight: 500;
+    }
+    .tip {
+      background: #eff6ff; border-left: 4px solid var(--primary); padding: 12px 16px;
+      border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 13.5px;
+    }
+    .warn {
+      background: #faf5ff; border-left: 4px solid var(--purple); padding: 12px 16px;
+      border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 13.5px;
+    }
+    ol, ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    code {
+      background: #f1f5f9; padding: 2px 6px; border-radius: 5px;
+      font-family: Consolas, monospace; font-size: 13px; color: #1e40af;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+    th { background: #1e3a5f; color: #fff; padding: 10px; text-align: left; }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .c { text-align: center; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .page { margin: 0; box-shadow: none; border-radius: 0; max-width: 100%; }
+      h2 { page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><b>Tài liệu Đào tạo Nội bộ</b> · Web App Đối chiếu Nguyên liệu (CFC)</span>
+    <button onclick="window.print()">🖨️ In / Lưu PDF gửi các bộ phận</button>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <div class="tag">CÔNG TY CP PHÂN BÓN &amp; HOÁ CHẤT CẦN THƠ · HƯỚNG DẪN SỬ DỤNG</div>
+      <h1>Ứng Dụng Đối Chiếu Giao Nhận Nguyên Liệu<br>Xí Nghiệp Sản Xuất &amp; Bộ Phận Kho</h1>
+      <p>Nhập liệu theo Ca 1/Ca 2 cho 4 xưởng F1 · F3 · F4 · F5 · Xác nhận khóa 2 chiều · Tự động tổng hợp về Google Sheets</p>
+      <a class="link-pill" href="https://quan-ly-nguyen-lieu-sx.vercel.app/" target="_blank">🔗 Truy cập Web App: https://quan-ly-nguyen-lieu-sx.vercel.app/</a>
+    </header>
+
+    <div class="content">
+      <h2>I. Giới thiệu sơ bộ công năng chính</h2>
+      <p>Ứng dụng giúp số hóa quy trình giao nhận nguyên liệu, phụ gia, sản phẩm và bao bì giữa <b>Xí nghiệp sản xuất</b> và <b>Bộ phận Kho</b>, thay thế bảng tính ngang cồng kềnh bằng giao diện web trực quan trên cả máy tính và điện thoại:</p>
+
+      <div class="cards">
+        <div class="card">
+          <b>📋 Danh mục chuẩn MISA</b>
+          <p>Tích hợp sẵn 275 mặt hàng đã ghép mã MISA, phân rõ 4 mảng: Nguyên liệu, Phụ gia, Sản phẩm, Bao bì.</p>
+        </div>
+        <div class="card">
+          <b>⚡ Nhập List &amp; Công thức</b>
+          <p>Hỗ trợ nhập 1 lượt từ trên xuống theo List, gõ công thức (VD: <code>4*0.5</code> ➔ <code>2</code>), tự đổi dấu thập phân khi lưu Google Sheets.</p>
+        </div>
+        <div class="card">
+          <b>🔒 Khóa &amp; Sửa 2 chiều</b>
+          <p>Kho xác nhận xong là khóa cứng. Muốn sửa phải gửi Đề xuất + Lý do và được bên còn lại Đồng ý mới cập nhật &amp; khóa lại.</p>
+        </div>
+        <div class="card">
+          <b>📊 Tự động tổng hợp</b>
+          <p>Tự cộng F1, F3, F4, F5 thành Tổng cả Xí nghiệp theo Ngày / Tháng 31 ngày và xuất Excel (CSV) trong 1 bấm.</p>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step"><b>1. Xí nghiệp nhập ca</b><br><small>Chờ xác nhận (vẫn Sửa / Xóa được)</small></div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step lock"><b>2. Thủ kho Xác nhận</b><br><small>🔒 Đã khóa (2 bên không tự sửa)</small></div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step req"><b>3. Đề xuất sửa (+ Lý do)</b><br><small>Hiện tại bảng Xác nhận lại</small></div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step lock"><b>4. Bên kia Đồng ý</b><br><small>Cập nhật số mới &amp; Khóa lại ngay</small></div>
+      </div>
+
+      <h2>II. Đăng nhập &amp; Đổi mật khẩu (Chung cho mọi bộ phận)</h2>
+      <ol>
+        <li>Mở trình duyệt Chrome/Edge trên máy tính hoặc điện thoại, vào địa chỉ: <b>https://quan-ly-nguyen-lieu-sx.vercel.app/</b></li>
+        <li>Nhập <b>Email</b> và <b>Mật khẩu</b> được Quản trị viên cấp, tích <i>"Ghi nhớ đăng nhập trên máy này"</i> rồi nhấn <b>Đăng nhập</b>.</li>
+        <li>Lần đầu đăng nhập, bấm vào tên tài khoản góc trên phải ➔ chọn <b>🔑 Đổi mật khẩu</b> để bảo mật tài khoản riêng.</li>
+      </ol>
+      <div class="shot">
+        <img src="huong-dan-images/01_dang_nhap.png" alt="Màn hình đăng nhập">
+        <div class="cap">Hình 1: Màn hình đăng nhập Web App Đối chiếu Giao nhận Nguyên liệu.</div>
+      </div>
+
+      <h2>III. Hướng dẫn cho Bộ phận Xí nghiệp (Thống kê Xí nghiệp)</h2>
+      <h3>1. Nhập số liệu theo Ca (Ca 1 / Ca 2) và Xưởng (F1, F3, F4, F5)</h3>
+      <p>Tại góc phải khung nhập liệu có 2 chế độ: <b>📝 Nhập từng dòng</b> (nhập lẻ 1–3 mã) và <b>📋 Nhập theo List (Toàn bộ NVL)</b> (dò từ trên xuống nhập 1 lượt cả ca):</p>
+      <ol>
+        <li>Chọn <b>Ngày mặc định</b>, <b>Xưởng mặc định</b> (F1/F3/F4/F5), <b>Ca mặc định</b> (Ca 1/Ca 2). Có thể đổi riêng từng dòng nếu cần.</li>
+        <li>Lọc theo <b>Mảng</b> hoặc gõ vào ô <b>Tìm nhanh</b>. Gõ trực tiếp vào cột <b>Số lượng</b> (dùng dấu chấm <code>.</code> hoặc gõ công thức như <code>4*0.5</code> rồi nhấn <b>Enter</b> ➔ tự ra <code>2</code> và nhảy xuống dòng tiếp theo).</li>
+        <li>Nếu hoàn trả kho, chọn cột <b>Loại GD</b> là <code>Trả kho (-)</code>.</li>
+        <li>Tích <b>Chỉ hiện dòng đã nhập</b> để kiểm tra lại các dòng tô xanh ➔ bấm <b>💾 Lưu tất cả dòng đã nhập</b>.</li>
+      </ol>
+      <div class="shot">
+        <img src="huong-dan-images/02_xi_nghiep_nhap_list.png" alt="Xí nghiệp nhập theo List">
+        <div class="cap">Hình 2: Chế độ Nhập theo List của Xí nghiệp – hỗ trợ nhập công thức (VD: 4*0.5 ➔ 2) và nhảy dòng bằng phím Enter.</div>
+      </div>
+
+      <h3>2. Sửa/Xóa khi chưa khóa &amp; Duyệt Lệnh xác nhận lại</h3>
+      <ul>
+        <li><b>Dòng ⏳ Chờ xác nhận (Kho chưa bấm xác nhận):</b> Xí nghiệp vẫn tự do bấm <b>✏️ Sửa</b> (sửa được Ngày, Ca, Xưởng, Tên NVL, Số lượng, Ghi chú) hoặc <b>🗑️ Xóa</b>.</li>
+        <li><b>Dòng 🔒 Đã khóa:</b> Không sửa trực tiếp được. Nếu cần điều chỉnh, bấm <b>📝 Đề xuất sửa</b>, nhập số mới + lý do để gửi sang Thủ kho mảng đó duyệt.</li>
+        <li><b>Duyệt đề xuất từ Kho:</b> Mọi đề xuất sửa do Kho gửi sang sẽ hiện nổi bật ở bảng màu tím <b>🔄 Lệnh cần Xác nhận lại</b> ngay phía trên. Bấm <b>✅ Đồng ý &amp; Khóa lại</b> từng dòng hoặc bấm <b>✅ Xác nhận tất cả đề xuất</b> để duyệt 1 lượt.</li>
+      </ul>
+      <div class="shot">
+        <img src="huong-dan-images/03_xac_nhan_lai_va_bang_xn.png" alt="Bảng Xác nhận lại và bảng Giao nhận Xí nghiệp">
+        <div class="cap">Hình 3: Bảng màu tím "Lệnh cần Xác nhận lại" tách riêng phía trên bảng "Giao nhận &amp; Xác nhận lần đầu".</div>
+      </div>
+
+      <h2>IV. Hướng dẫn cho Bộ phận Kho (4 Thủ kho theo 4 mảng)</h2>
+      <div class="tip">
+        <b>Phân quyền tự động theo mảng:</b> Mỗi Thủ kho phụ trách 1 mảng (<b>Nguyên liệu</b>, <b>Phụ gia</b>, <b>Sản phẩm</b> hoặc <b>Bao bì</b>). Khi đăng nhập, hệ thống <b>chỉ hiển thị các phiếu thuộc mảng bạn quản lý</b>, không bị lẫn phiếu của thủ kho khác.
+      </div>
+      <ol>
+        <li>Lọc danh sách theo <b>Từ ngày – Đến ngày</b>, <b>Ca</b>, <b>Xưởng</b> cần đối chiếu.</li>
+        <li>Sau khi rà soát khớp với phiếu xuất thực tế, chọn 1 trong 3 cách xác nhận khóa:
+          <ul>
+            <li>Bấm <b>✅ Xác nhận &amp; Khóa</b> trên từng dòng.</li>
+            <li>Tick nhiều dòng rồi bấm <b>✅ Xác nhận đã tick (X)</b>.</li>
+            <li>Bấm <b>🔒 Xác nhận tất cả đang lọc (X)</b> để khóa 1 lượt toàn bộ các phiếu đang khớp bộ lọc hiện tại (không ảnh hưởng phiếu ngoài bộ lọc).</li>
+          </ul>
+        </li>
+        <li>Nếu số liệu Xí nghiệp nhập bị sai lúc <i>Chờ xác nhận</i>, Thủ kho <b>không bấm Xác nhận</b> mà báo Xí nghiệp bấm <b>✏️ Sửa</b> lại rồi mới khóa.</li>
+        <li>Khi Xí nghiệp gửi đề xuất sửa dòng đã khóa, lệnh sẽ hiện tại bảng tím <b>🔄 Lệnh cần Xác nhận lại</b> ở trên cùng để Thủ kho bấm <b>✅ Đồng ý &amp; Khóa lại</b> (hoặc <b>✅ Xác nhận tất cả đề xuất</b> / <b>✕ Từ chối</b>).</li>
+      </ol>
+      <div class="shot">
+        <img src="huong-dan-images/04_thu_kho_xac_nhan.png" alt="Giao diện Thủ kho">
+        <div class="cap">Hình 4: Giao diện Thủ kho Nguyên liệu – chỉ hiện mảng Nguyên liệu, tách riêng Lệnh xác nhận lại và nút Khóa theo bộ lọc.</div>
+      </div>
+
+      <h2>V. Hướng dẫn cho Quản lý kho &amp; Chủ nhiệm kho (Theo dõi &amp; Tổng hợp)</h2>
+      <p>Tài khoản <b>Quản lý kho</b> và <b>Chủ nhiệm kho</b> có quyền theo dõi toàn bộ số liệu của cả 4 mảng ở chế độ <b>Chỉ xem</b> (không có nút nhập hay chỉnh sửa).</p>
+      <div class="shot">
+        <img src="huong-dan-images/06_quan_ly_xem.png" alt="Giao diện Quản lý kho chỉ xem">
+        <div class="cap">Hình 5: Giao diện Quản lý kho / Chủ nhiệm kho – theo dõi đầy đủ cả 4 mảng ở chế độ Chỉ xem an toàn.</div>
+      </div>
+
+      <p>Tại tab <b>📊 Tổng hợp Ngày / Tháng</b>, mọi bộ phận có thể xem bảng tự động cộng dồn từ <b>F1, F3, F4, F5</b> thành <b>TỔNG XÍ NGHIỆP</b> (chọn xem <i>Theo Ngày tách Ca 1/Ca 2</i> hoặc <i>Bảng ngang 31 ngày theo Tháng</i>) và bấm <b>⬇ Xuất CSV</b> mở ngay bằng Excel:</p>
+      <div class="shot">
+        <img src="huong-dan-images/05_tong_hop_ngay.png" alt="Bảng Tổng hợp theo Ngày">
+        <div class="cap">Hình 6: Tab Tổng hợp theo Ngày – tự động tổng hợp từng ca của F1, F3, F4, F5 sang Tổng cả Xí nghiệp.</div>
+      </div>
+
+      <h2>VI. Tóm tắt ma trận phân quyền sử dụng</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Chức năng</th>
+            <th class="c">Xí nghiệp</th>
+            <th class="c">4 Thủ kho<br><small>(đúng mảng)</small></th>
+            <th class="c">Quản lý &amp;<br>Chủ nhiệm kho</th>
+            <th class="c">Admin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nhập số liệu mới (từng dòng / theo List / công thức)</td><td class="c">✅</td><td class="c">—</td><td class="c">—</td><td class="c">✅</td></tr>
+          <tr><td>Sửa / Xóa dòng đang <i>Chờ xác nhận</i></td><td class="c">✅</td><td class="c">—</td><td class="c">—</td><td class="c">✅</td></tr>
+          <tr><td>Bấm <b>Xác nhận &amp; Khóa</b> (từng dòng / tất cả đang lọc)</td><td class="c">—</td><td class="c">✅</td><td class="c">—</td><td class="c">✅</td></tr>
+          <tr><td>Gửi <b>Đề xuất sửa</b> dòng đã khóa</td><td class="c">✅</td><td class="c">✅</td><td class="c">—</td><td class="c">✅</td></tr>
+          <tr><td>Duyệt <b>Lệnh cần Xác nhận lại</b> (từng dòng / tất cả)</td><td class="c">✅ <small>(từ Kho)</small></td><td class="c">✅ <small>(từ XN)</small></td><td class="c">—</td><td class="c">✅</td></tr>
+          <tr><td>Xem Tổng hợp F1–F5, Lịch sử Khóa/Sửa &amp; Xuất CSV</td><td class="c">✅ <small>(4 mảng)</small></td><td class="c">✅ <small>(1 mảng)</small></td><td class="c">✅ <small>(4 mảng)</small></td><td class="c">✅</td></tr>
+          <tr><td>Quản lý tài khoản &amp; Mở Google Sheets gốc</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c">✅</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warn">
+        <b>Lưu ý bảo mật dữ liệu:</b> Toàn bộ thao tác nhập mới, xác nhận khóa, đề xuất sửa và đồng ý mở khóa đều được ghi nhận tự động (người thực hiện, số cũ ➔ số mới, lý do, giờ phút chính xác) tại tab <b>📜 Lịch sử Khóa &amp; Sửa</b> để phục vụ đối chiếu quyết toán cuối tháng.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

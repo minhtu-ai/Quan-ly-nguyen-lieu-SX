@@ -205,10 +205,41 @@
           </div>
         </div>
 
-        <!-- Bảng đối chiếu & xác nhận -->
+        <!-- Bảng tách riêng: Lệnh cần Xác nhận lại (Đề xuất sửa sau khi đã khóa) -->
+        <div class="card hidden" id="reconfirmCard" style="border:1.5px solid #c4b5fd; background:#faf5ff;">
+          <div class="card-head">
+            <h3 style="color:#5b21b6;">🔄 Lệnh cần Xác nhận lại (Đề xuất sửa sau khi đã khóa) <span class="badge" id="reconfirmBadge" style="background:#7c3aed;"></span></h3>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <select id="reconfirmFilter" class="input" style="padding:5px 8px; font-size:12.5px;">
+                <option value="mine">Chỉ lệnh cần tôi duyệt</option>
+                <option value="all">Tất cả lệnh chờ xác nhận lại</option>
+              </select>
+              <button class="btn success hidden" id="batchResolveBtn" title="Đồng ý & khóa lại 1 lượt tất cả đề xuất cần bạn duyệt đang hiển thị">✅ Xác nhận tất cả đề xuất (<span id="reconfirmCount">0</span>)</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="background:#fff;">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th>Ngày / Ca</th>
+                  <th>Xưởng</th>
+                  <th>Mã &amp; Tên nguyên liệu</th>
+                  <th>Mảng</th>
+                  <th class="right">SL cũ ➔ SL đề xuất</th>
+                  <th>Người đề xuất &amp; Lý do</th>
+                  <th>Trạng thái</th>
+                  <th class="right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="reconfirmBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bảng đối chiếu & xác nhận lần đầu -->
         <div class="card">
           <div class="card-head">
-            <h3>📋 Danh sách Giao nhận &amp; Đối chiếu Kho</h3>
+            <h3>📋 Danh sách Giao nhận &amp; Xác nhận lần đầu</h3>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <button class="btn success kho-only hidden" id="confirmFilteredBtn" title="Khóa 1 lượt tất cả phiếu đang chờ xác nhận trong phạm vi lọc hiện tại">🔒 Xác nhận tất cả đang lọc (<span id="filteredPendingCount">0</span>)</button>
               <button class="btn primary kho-only hidden" id="bulkConfirmBtn">✅ Xác nhận đã tick (<span id="selCount">0</span>)</button>

@@ -71,7 +71,19 @@ function roleLabel(role, domain) {
   if (role === 'admin') return 'Quản trị viên';
   if (role === 'xi_nghiep') return 'Xí nghiệp (Nhập liệu)';
   if (role === 'kho') return 'Thủ kho · ' + (domain || 'Tất cả');
-  return 'Chỉ xem';
+  return 'Quản lý / Theo dõi (Chỉ xem)';
+}
+
+function applyFastUpdate(res) {
+  if (res && Array.isArray(res.records)) {
+    APP.records = res.records;
+    if (Array.isArray(res.logs)) APP.logs = res.logs;
+    APP.selectedIds.clear();
+    renderAll();
+    setSync(false);
+    return true;
+  }
+  return false;
 }
 
 function canKhoManage(domain) {
@@ -192,7 +204,7 @@ async function enterApp() {
 
   const u = APP.user;
   $('#userName').textContent = u.name;
-  $('#userRoleTag').textContent = u.role === 'kho' ? ('Kho: ' + u.domain) : (u.role === 'xi_nghiep' ? 'Xí nghiệp' : 'Admin');
+  $('#userRoleTag').textContent = u.role === 'kho' ? ('Kho: ' + u.domain) : (u.role === 'xi_nghiep' ? 'Xí nghiệp' : (u.role === 'admin' ? 'Admin' : 'Theo dõi'));
   $('#ddName').textContent = u.name;
   $('#ddEmail').textContent = u.email;
   $('#ddRole').textContent = roleLabel(u.role, u.domain);
@@ -202,7 +214,7 @@ async function enterApp() {
   $$('.xn-only').forEach(el => el.classList.toggle('hidden', u.role !== 'xi_nghiep' && u.role !== 'admin'));
   $$('.kho-only').forEach(el => el.classList.toggle('hidden', u.role !== 'kho' && u.role !== 'admin'));
 
-  // Banner mảng phụ trách cho thủ kho + cố định bộ lọc đúng mảng quản lý
+  // Banner theo vai trò + cố định bộ lọc đúng mảng quản lý cho Thủ kho
   const banner = $('#khoDomainBanner');
   const domainSelectors = ['#fDomain', '#sumDomain', '#sumMonthDomain', '#catDomain'];
   if (u.role === 'kho' && u.domain && u.domain !== 'Tất cả') {
@@ -211,6 +223,13 @@ async function enterApp() {
     domainSelectors.forEach(sel => {
       const el = $(sel);
       if (el) { el.value = u.domain; el.disabled = true; }
+    });
+  } else if (u.role === 'viewer') {
+    banner.innerHTML = '👁️ Bạn đang đăng nhập với quyền <b>' + esc(u.name) + ' (Chỉ xem toàn bộ)</b>. Bạn có thể theo dõi đầy đủ tất cả số liệu giao nhận, tổng hợp và lịch sử của cả 4 mảng nhưng không có quyền nhập hay xác nhận.';
+    banner.classList.remove('hidden');
+    domainSelectors.forEach(sel => {
+      const el = $(sel);
+      if (el) { el.value = 'all'; el.disabled = false; }
     });
   } else {
     banner.classList.add('hidden');

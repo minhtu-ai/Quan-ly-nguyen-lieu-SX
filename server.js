@@ -32,7 +32,9 @@ const DEFAULT_USERS = [
   { email: 'kho.nguyenlieu@congty.com', password: '123', name: 'Thủ kho Nguyên liệu', role: 'kho', domain: 'Nguyên liệu', active: true },
   { email: 'kho.phugia@congty.com', password: '123', name: 'Thủ kho Phụ gia', role: 'kho', domain: 'Phụ gia', active: true },
   { email: 'kho.sanpham@congty.com', password: '123', name: 'Thủ kho Sản phẩm', role: 'kho', domain: 'Sản phẩm', active: true },
-  { email: 'kho.baobi@congty.com', password: '123', name: 'Thủ kho Bao bì', role: 'kho', domain: 'Bao bì', active: true }
+  { email: 'kho.baobi@congty.com', password: '123', name: 'Thủ kho Bao bì', role: 'kho', domain: 'Bao bì', active: true },
+  { email: 'quanlykho@congty.com', password: '123', name: 'Quản lý kho', role: 'viewer', domain: 'Tất cả', active: true },
+  { email: 'chunhiemkho@congty.com', password: '123', name: 'Chủ nhiệm kho', role: 'viewer', domain: 'Tất cả', active: true }
 ];
 
 let store = { users: DEFAULT_USERS, records: [], logs: [] };
@@ -253,32 +255,38 @@ const server = http.createServer((req, res) => {
           });
           saveStore();
           result = { ok: true };
-        } else if (action === 'apiResolveEdit') {
+        } else if (action === 'apiResolveEdit' || action === 'apiBatchResolveEdit') {
           const u = getUser(args[0]);
-          const [_, id, approve, note] = args;
-          const r = store.records.find(x => x.id === id);
-          if (!r) throw new Error('Không tìm thấy giao dịch.');
+          const ids = action === 'apiBatchResolveEdit' ? (args[1] || []) : [args[1]];
+          const approve = args[2];
+          const note = args[3];
           const now = nowStr();
-          const oldQty = r.qty;
-          if (approve) {
-            r.qty = r.proposedQty;
-            r.status = STATUS.LOCKED;
-            r.lockedAt = now; r.resolvedBy = u.name + ' (' + u.email + ')'; r.updatedAt = now;
-            store.logs.unshift({
-              at: now, id: r.id, date: r.date, shift: r.shift, workshop: r.workshop,
-              itemCode: r.itemCode, itemName: r.itemName, domain: r.domain,
-              action: 'Đồng ý sửa & Khóa lại', oldQty, newQty: r.qty, note: r.editReason + (note ? ' | ' + note : ''), by: u.email
-            });
-          } else {
-            r.status = STATUS.LOCKED; r.resolvedBy = 'Từ chối bởi ' + u.name; r.updatedAt = now;
-            store.logs.unshift({
-              at: now, id: r.id, date: r.date, shift: r.shift, workshop: r.workshop,
-              itemCode: r.itemCode, itemName: r.itemName, domain: r.domain,
-              action: 'Từ chối yêu cầu sửa', oldQty, newQty: oldQty, note: note || 'Giữ nguyên số cũ', by: u.email
-            });
-          }
+          let count = 0;
+          ids.forEach(id => {
+            const r = store.records.find(x => x.id === id);
+            if (!r) return;
+            const oldQty = r.qty;
+            if (approve) {
+              r.qty = r.proposedQty;
+              r.status = STATUS.LOCKED;
+              r.lockedAt = now; r.resolvedBy = u.name + ' (' + u.email + ')'; r.updatedAt = now;
+              store.logs.unshift({
+                at: now, id: r.id, date: r.date, shift: r.shift, workshop: r.workshop,
+                itemCode: r.itemCode, itemName: r.itemName, domain: r.domain,
+                action: 'Đồng ý sửa & Khóa lại', oldQty, newQty: r.qty, note: r.editReason + (note ? ' | ' + note : ''), by: u.email
+              });
+            } else {
+              r.status = STATUS.LOCKED; r.resolvedBy = 'Từ chối bởi ' + u.name; r.updatedAt = now;
+              store.logs.unshift({
+                at: now, id: r.id, date: r.date, shift: r.shift, workshop: r.workshop,
+                itemCode: r.itemCode, itemName: r.itemName, domain: r.domain,
+                action: 'Từ chối yêu cầu sửa', oldQty, newQty: oldQty, note: note || 'Giữ nguyên số cũ', by: u.email
+              });
+            }
+            count++;
+          });
           saveStore();
-          result = { ok: true };
+          result = { ok: true, count };
         } else if (action === 'apiSaveUser') {
           const u = getUser(args[0]);
           if (u.role !== 'admin') throw new Error('Chỉ Admin mới được phân quyền.');

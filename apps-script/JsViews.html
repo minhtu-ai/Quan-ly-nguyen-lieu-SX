@@ -6,6 +6,7 @@
 
 function renderAll() {
   renderKPIs();
+  renderReconfirmTable();
   renderRecords();
   renderSummary();
   renderCatalog();
@@ -186,8 +187,132 @@ function renderKPIs() {
     '<div class="kpi purple"><div class="k-label">🔄 Đang chờ đồng ý sửa</div><div class="k-val">' + reqs.length + '</div><div class="k-sub">Cần sự đồng ý của bên còn lại</div></div>';
 }
 
+function canApproveReconfirm(r) {
+  const u = APP.user || {};
+  if (u.role === 'admin') return r.status === 'Chờ Kho đồng ý sửa' || r.status === 'Chờ XN đồng ý sửa';
+  if (u.role === 'xi_nghiep') return r.status === 'Chờ XN đồng ý sửa';
+  if (u.role === 'kho') return r.status === 'Chờ Kho đồng ý sửa' && canKhoManage(r.domain);
+  return false;
+}
+
+function getFilteredReconfirmRecords(ignoreMineToggle) {
+  const from = $('#fFromDate').value;
+  const to = $('#fToDate').value;
+  const shift = $('#fShift').value;
+  const ws = $('#fWorkshop').value;
+  const dom = $('#fDomain').value;
+  const q = $('#fSearch').value.trim().toLowerCase();
+  const mode = ignoreMineToggle ? 'all' : ($('#reconfirmFilter') ? $('#reconfirmFilter').value : 'mine');
+
+  return APP.records.filter(r => {
+    if (r.status !== 'Chờ Kho đồng ý sửa' && r.status !== 'Chờ XN đồng ý sửa') return false;
+    if (from && r.date < from) return false;
+    if (to && r.date > to) return false;
+    if (shift !== 'all' && r.shift !== shift) return false;
+    if (ws !== 'all' && r.workshop !== ws) return false;
+    if (dom !== 'all' && r.domain !== dom) return false;
+    if (q) {
+      const hay = (r.itemCode + ' ' + r.itemName + ' ' + r.note + ' ' + r.editReason + ' ' + r.id).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    if (mode === 'mine' && APP.user && APP.user.role !== 'viewer') {
+      if (!canApproveReconfirm(r)) return false;
+    }
+    return true;
+  });
+}
+
+function renderReconfirmTable() {
+  const card = $('#reconfirmCard');
+  if (!card) return;
+  const allReqs = APP.records.filter(r => r.status === 'Chờ Kho đồng ý sửa' || r.status === 'Chờ XN đồng ý sửa');
+  if (allReqs.length === 0) {
+    card.classList.add('hidden');
+    return;
+  }
+  card.classList.remove('hidden');
+
+  const u = APP.user || {};
+  const list = getFilteredReconfirmRecords(false);
+  const approvable = list.filter(r => canApproveReconfirm(r));
+
+  $('#reconfirmBadge').textContent = allReqs.length;
+  const batchBtn = $('#batchResolveBtn');
+  if (u.role === 'xi_nghiep' || u.role === 'kho' || u.role === 'admin') {
+    batchBtn.classList.remove('hidden');
+    $('#reconfirmCount').textContent = approvable.length;
+    batchBtn.disabled = approvable.length === 0;
+  } else {
+    batchBtn.classList.add('hidden');
+  }
+
+  const tbody = $('#reconfirmBody');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" class="center muted" style="padding:16px">Không có lệnh xác nhận lại nào khớp bộ lọc hiện tại (hoặc chuyển sang "Tất cả lệnh chờ xác nhận lại" để xem đề xuất bạn đã gửi).</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map(r => {
+    const canApp = canApproveReconfirm(r);
+    let actHtml = '';
+    if (canApp) {
+      actHtml = '<button class="btn sm success" onclick="openResolveEdit(\'' + esc(r.id) + '\', true)">✅ Đồng ý &amp; Khóa lại</button> ' +
+                '<button class="btn sm danger" onclick="openResolveEdit(\'' + esc(r.id) + '\', false)">✕ Từ chối</button>';
+    } else if (r.status === 'Chờ Kho đồng ý sửa') {
+      actHtml = '<span class="muted small">Đang chờ Kho (' + esc(r.domain) + ') duyệt</span>';
+    } else {
+      actHtml = '<span class="muted small">Đang chờ Xí nghiệp duyệt</span>';
+    }
+
+    return '<tr class="row-req">' +
+      '<td><b>' + esc(r.date) + '</b><div class="small muted">' + esc(r.shift) + '</div></td>' +
+      '<td><span class="pill ws">' + esc(r.workshop) + '</span></td>' +
+      '<td><span class="mono muted small">' + esc(r.itemCode || '') + '</span> <b>' + esc(r.itemName) + '</b></td>' +
+      '<td><span class="pill domain">' + esc(r.domain) + '</span></td>' +
+      '<td class="right">' + fmtNum(r.qty) + ' ➔ <b style="color:#6d28d9">' + fmtNum(r.proposedQty) + '</b> <span class="small muted">' + esc(r.unit) + '</span></td>' +
+      '<td class="small"><b>' + esc((r.editReqBy || '').split(' (')[0]) + ':</b> ' + esc(r.editReason) + '</td>' +
+      '<td><span class="pill req">🔄 ' + esc(r.status) + '</span></td>' +
+      '<td class="right" style="white-space:nowrap">' + actHtml + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+async function batchResolveFiltered() {
+  const list = getFilteredReconfirmRecords(false).filter(r => canApproveReconfirm(r));
+  if (!list.length) return;
+  const from = $('#fFromDate').value || 'đầu kỳ';
+  const to = $('#fToDate').value || 'nay';
+  const shift = $('#fShift').value === 'all' ? 'Tất cả ca' : $('#fShift').value;
+  const ws = $('#fWorkshop').value === 'all' ? 'Tất cả xưởng' : 'Xưởng ' + $('#fWorkshop').value;
+
+  const msg =
+    'Đồng ý & KHÓA LẠI 1 LƯỢT ' + list.length + ' đề xuất chỉnh sửa đang hiển thị?\n\n' +
+    '• Ngày: ' + from + ' ➔ ' + to + ' | ' + shift + ' | ' + ws + '\n\n' +
+    'Số lượng mới sẽ được cập nhật và tự động KHÓA LẠI ngay lập tức!';
+  if (!confirm(msg)) return;
+
+  const btn = $('#batchResolveBtn');
+  btn.disabled = true;
+  btn.textContent = 'Đang lưu ' + list.length + ' đề xuất…';
+  try {
+    const res = await callApi('apiBatchResolveEdit', APP.token, list.map(r => r.id), true, 'Xác nhận hàng loạt');
+    showToast('Đã đồng ý & khóa lại ' + res.count + ' đề xuất!', 'ok');
+    if (!applyFastUpdate(res)) await refreshData();
+  } catch (err) {
+    showToast('Lỗi: ' + err.message, 'err');
+  } finally {
+    btn.innerHTML = '✅ Xác nhận tất cả đề xuất (<span id="reconfirmCount">0</span>)';
+    renderReconfirmTable();
+  }
+}
+
 function renderRecords() {
-  const list = getFilteredRecords();
+  const stFilter = $('#fStatus').value;
+  // Tách riêng bảng Xác nhận lại ở trên: khi chọn "Tất cả", bảng dưới chỉ hiện xác nhận lần đầu (Chờ xác nhận + Đã khóa)
+  const list = getFilteredRecords().filter(r => {
+    if (stFilter === 'all' && (r.status === 'Chờ Kho đồng ý sửa' || r.status === 'Chờ XN đồng ý sửa')) return false;
+    return true;
+  });
   const tbody = $('#recordsBody');
   const u = APP.user || {};
 
@@ -330,13 +455,15 @@ async function confirmAllFiltered() {
   if (!confirm(summary)) return;
   const btn = $('#confirmFilteredBtn');
   btn.disabled = true;
+  btn.textContent = 'Đang khóa ' + list.length + ' dòng…';
   try {
     const res = await callApi('apiConfirmEntries', APP.token, list.map(r => r.id));
     showToast('Đã xác nhận & khóa ' + res.count + ' dòng trong bộ lọc hiện tại!', 'ok');
-    await refreshData();
+    if (!applyFastUpdate(res)) await refreshData();
   } catch (err) {
     showToast('Lỗi: ' + err.message, 'err');
   } finally {
+    btn.innerHTML = '🔒 Xác nhận tất cả đang lọc (<span id="filteredPendingCount">0</span>)';
     updateSelCount();
   }
 }
@@ -347,9 +474,9 @@ async function confirmOne(id) {
   if (!r) return;
   if (!confirm('Xác nhận khớp & KHÓA số liệu:\n' + r.itemName + ' (' + r.workshop + ' - ' + r.shift + '): ' + fmtNum(r.qty) + ' ' + r.unit + '?\n\nSau khi khóa, cả 2 bộ phận đều không thể tự ý chỉnh sửa!')) return;
   try {
-    await callApi('apiConfirmEntries', APP.token, [id]);
+    const res = await callApi('apiConfirmEntries', APP.token, [id]);
     showToast('Đã xác nhận & khóa số liệu!', 'ok');
-    await refreshData();
+    if (!applyFastUpdate(res)) await refreshData();
   } catch (err) { showToast('Lỗi: ' + err.message, 'err'); }
 }
 
@@ -357,11 +484,14 @@ async function confirmBulk() {
   const ids = Array.from(APP.selectedIds);
   if (!ids.length) return;
   if (!confirm('Xác nhận & KHÓA ' + ids.length + ' dòng giao nhận đã chọn?\nSau khi khóa sẽ không thể tự ý chỉnh sửa.')) return;
+  const btn = $('#bulkConfirmBtn');
+  btn.disabled = true;
   try {
     const res = await callApi('apiConfirmEntries', APP.token, ids);
     showToast('Đã xác nhận & khóa ' + res.count + ' dòng!', 'ok');
-    await refreshData();
+    if (!applyFastUpdate(res)) await refreshData();
   } catch (err) { showToast('Lỗi: ' + err.message, 'err'); }
+  finally { updateSelCount(); }
 }
 
 function openEditPending(id) {
@@ -441,10 +571,10 @@ function openRequestEdit(id) {
     try {
       const ev = evalQtyExpr($('#mPropQty').value);
       if (!ev.ok) throw new Error('Số lượng / công thức đề xuất không hợp lệ.');
-      await callApi('apiRequestEdit', APP.token, id, ev.value, $('#mReason').value);
+      const res = await callApi('apiRequestEdit', APP.token, id, ev.value, $('#mReason').value);
       closeModal();
       showToast('Đã gửi đề xuất sửa sang ' + targetSide + '!', 'ok');
-      await refreshData();
+      if (!applyFastUpdate(res)) await refreshData();
     } catch (err) { $('#mErr').textContent = err.message; }
   };
 }
@@ -466,10 +596,10 @@ function openResolveEdit(id, approve) {
   );
   $('#mConfirmResBtn').onclick = async () => {
     try {
-      await callApi('apiResolveEdit', APP.token, id, approve, $('#mResNote').value);
+      const res = await callApi('apiResolveEdit', APP.token, id, approve, $('#mResNote').value);
       closeModal();
       showToast(approve ? 'Đã cập nhật số lượng mới và KHÓA LẠI!' : 'Đã từ chối đề xuất sửa, giữ nguyên số liệu đã khóa.', 'ok');
-      await refreshData();
+      if (!applyFastUpdate(res)) await refreshData();
     } catch (err) { $('#mErr').textContent = err.message; }
   };
 }
@@ -675,6 +805,7 @@ function openUserModal(email) {
     '<label>Bộ phận / Quyền<select id="uRole">' +
       '<option value="xi_nghiep" ' + (existing && existing.role === 'xi_nghiep' ? 'selected' : '') + '>Xí nghiệp (Nhập số liệu)</option>' +
       '<option value="kho" ' + (existing && existing.role === 'kho' ? 'selected' : '') + '>Bộ phận Kho (Xác nhận & Khóa)</option>' +
+      '<option value="viewer" ' + (existing && existing.role === 'viewer' ? 'selected' : '') + '>Quản lý / Chủ nhiệm (Chỉ xem toàn bộ)</option>' +
       '<option value="admin" ' + (existing && existing.role === 'admin' ? 'selected' : '') + '>Quản trị viên (Admin)</option>' +
     '</select></label>' +
     '<label>Mảng phụ trách (áp dụng cho Thủ kho)<select id="uDomain">' +
@@ -897,6 +1028,8 @@ window.addEventListener('DOMContentLoaded', () => {
   $('#inDomainFilter').addEventListener('change', rebuildDatalist);
   $('#bulkConfirmBtn').addEventListener('click', confirmBulk);
   $('#confirmFilteredBtn').addEventListener('click', confirmAllFiltered);
+  $('#batchResolveBtn').addEventListener('click', batchResolveFiltered);
+  $('#reconfirmFilter').addEventListener('change', renderReconfirmTable);
   $('#addUserBtn').addEventListener('click', () => openUserModal(null));
 
   // Chuyển đổi giữa Nhập từng dòng và Nhập theo List
@@ -933,8 +1066,8 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   ['#fFromDate', '#fToDate', '#fShift', '#fWorkshop', '#fDomain', '#fStatus', '#fSearch'].forEach(sel => {
-    $(sel).addEventListener('input', renderRecords);
-    $(sel).addEventListener('change', renderRecords);
+    $(sel).addEventListener('input', () => { renderReconfirmTable(); renderRecords(); });
+    $(sel).addEventListener('change', () => { renderReconfirmTable(); renderRecords(); });
   });
 
   $$('#sumModeSeg button').forEach(btn => {

@@ -80,6 +80,7 @@ function doPost(e) {
       apiConfirmEntries: apiConfirmEntries,
       apiRequestEdit: apiRequestEdit,
       apiResolveEdit: apiResolveEdit,
+      apiBatchResolveEdit: apiBatchResolveEdit,
       apiSaveUser: apiSaveUser,
       apiProtectSheets: apiProtectSheets
     };
@@ -430,7 +431,7 @@ function apiDeletePending(token, id) {
 }
 
 /**
- * Thủ kho xác nhận & KHÓA 1 hoặc nhiều dòng (chỉ xác nhận đúng mảng phụ trách)
+ * Thủ kho xác nhận & KHÓA 1 hoặc nhiều dòng (tối ưu tốc độ: ghi batch 1 lần duy nhất + trả thẳng dữ liệu mới)
  */
 function apiConfirmEntries(token, ids) {
   const user = requireUser_(token);
@@ -444,39 +445,68 @@ function apiConfirmEntries(token, ids) {
   try {
     const ss = getSS_();
     const sh = ss.getSheetByName(CONFIG.TAB_GIAO_NHAN);
-    const data = sh.getDataRange().getValues();
+    const lastRow = sh.getLastRow();
+    if (lastRow < 2) throw new Error('Không có dữ liệu.');
+
+    const numRows = lastRow - 1;
+    const rng = sh.getRange(2, 1, numRows, 21);
+    const data = rng.getValues();
+    const disp = rng.getDisplayValues();
     const nowStr = formatNow_();
     const idSet = {};
     ids.forEach(x => idSet[String(x)] = true);
 
     let confirmedCount = 0;
     const logRows = [];
+    const col14_16 = [];
+    const col21 = [];
+    let minChanged = -1, maxChanged = -1;
 
-    for (let r = 1; r < data.length; r++) {
-      const row = data[r];
-      const id = String(row[0]);
-      if (!idSet[id]) continue;
-      if (String(row[13]) !== STATUS.PENDING) continue;
+    for (let i = 0; i < numRows; i++) {
+      const row = data[i];
+      const dRow = disp[i];
+      const id = String(dRow[0]);
+      col14_16.push([row[13], row[14], row[15]]);
+      col21.push([row[20]]);
 
+      if (!idSet[id] || String(row[13]) !== STATUS.PENDING) continue;
       const domain = String(row[6] || '').trim();
       if (user.role === 'kho' && !canManageDomain_(user, domain)) {
         throw new Error('Bạn phụ trách mảng "' + user.domain + '", không thể xác nhận mặt hàng mảng "' + domain + '" (' + row[5] + ').');
       }
 
-      sh.getRange(r + 1, 14, 1, 3).setValues([[STATUS.LOCKED, user.name + ' (' + user.email + ')', nowStr]]);
-      sh.getRange(r + 1, 21).setValue(nowStr);
+      const who = user.name + ' (' + user.email + ')';
+      row[13] = STATUS.LOCKED; row[14] = who; row[15] = nowStr; row[20] = nowStr;
+      dRow[13] = STATUS.LOCKED; dRow[14] = who; dRow[15] = nowStr; dRow[20] = nowStr;
+      col14_16[i] = [STATUS.LOCKED, who, nowStr];
+      col21[i] = [nowStr];
+      if (minChanged < 0) minChanged = i;
+      maxChanged = i;
       confirmedCount++;
 
       logRows.push([
-        nowStr, id, "'" + row[1], row[2], row[3], row[4] ? ("'" + row[4]) : '',
-        row[5], domain, 'Kho xác nhận & Khóa', row[8], row[8], 'Đã đối chiếu khớp', user.email
+        nowStr, id, "'" + dRow[1], dRow[2], dRow[3], dRow[4] ? ("'" + dRow[4]) : '',
+        dRow[5], domain, 'Kho xác nhận & Khóa', row[8], row[8], 'Đã đối chiếu khớp', user.email
       ]);
     }
 
     if (confirmedCount === 0) throw new Error('Không có dòng hợp lệ nào ở trạng thái Chờ xác nhận.');
+
+    // Ghi batch đúng vùng có thay đổi (chỉ 2 lần setValues thay vì 2*N lần!)
+    const span = maxChanged - minChanged + 1;
+    sh.getRange(minChanged + 2, 14, span, 3).setValues(col14_16.slice(minChanged, maxChanged + 1));
+    sh.getRange(minChanged + 2, 21, span, 1).setValues(col21.slice(minChanged, maxChanged + 1));
     appendLogs_(ss, logRows);
-    rebuildSummarySheet_(ss);
-    return { ok: true, count: confirmedCount };
+
+    const allRecords = buildRecordsFromArrays_(disp, data);
+    rebuildSummaryFromRecords_(ss, allRecords);
+
+    return {
+      ok: true,
+      count: confirmedCount,
+      records: filterByUserDomain_(user, allRecords),
+      logs: filterByUserDomain_(user, readLogs_(ss))
+    };
   } finally {
     lock.releaseLock();
   }
@@ -521,79 +551,143 @@ function apiRequestEdit(token, id, proposedQty, reason) {
     ]]);
 
     appendLogs_(ss, [[
-      nowStr, id, "'" + row[1], row[2], row[3], row[4] ? ("'" + row[4]) : '',
+      nowStr, id, "'" + formatDateVal_(row[1]), row[2], row[3], row[4] ? ("'" + row[4]) : '',
       row[5], domain, 'Đề xuất mở khóa sửa', row[8], qty, reason, user.email
     ]]);
-    return { ok: true };
+    return {
+      ok: true,
+      records: filterByUserDomain_(user, readRecords_(ss)),
+      logs: filterByUserDomain_(user, readLogs_(ss))
+    };
   } finally {
     lock.releaseLock();
   }
 }
 
 /**
- * Bên còn lại Đồng ý (hoặc Từ chối) yêu cầu sửa -> nếu Đồng ý sẽ cập nhật số mới & TỰ KHÓA LẠI NGAY
+ * Bên còn lại Đồng ý / Từ chối 1 đề xuất sửa
  */
 function apiResolveEdit(token, id, approve, resolveNote) {
+  return apiBatchResolveEdit(token, [id], approve, resolveNote);
+}
+
+/**
+ * Duyệt (Đồng ý & Khóa lại / Từ chối) HÀNG LOẠT đề xuất sửa theo lô cực nhanh
+ */
+function apiBatchResolveEdit(token, ids, approve, resolveNote) {
   const user = requireUser_(token);
+  if (user.role !== 'xi_nghiep' && user.role !== 'kho' && user.role !== 'admin') {
+    throw new Error('Tài khoản của bạn chỉ có quyền xem, không thể duyệt đề xuất sửa.');
+  }
+  if (!Array.isArray(ids) || ids.length === 0) throw new Error('Chưa có đề xuất nào để duyệt.');
+
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
     const ss = getSS_();
     const sh = ss.getSheetByName(CONFIG.TAB_GIAO_NHAN);
-    const found = findRowById_(sh, id);
-    if (!found) throw new Error('Không tìm thấy giao dịch ' + id);
-    const row = found.values;
-    const st = String(row[13]);
-    const domain = String(row[6] || '').trim();
+    const lastRow = sh.getLastRow();
+    if (lastRow < 2) throw new Error('Không có dữ liệu.');
 
-    if (st === STATUS.REQ_EDIT_XN) {
-      // Xí nghiệp đề xuất -> phải là Kho đúng mảng (hoặc Admin) duyệt
-      if (user.role !== 'kho' && user.role !== 'admin') {
-        throw new Error('Yêu cầu này do Xí nghiệp tạo, cần Thủ kho phụ trách mảng "' + domain + '" đồng ý.');
-      }
-      if (user.role === 'kho' && !canManageDomain_(user, domain)) {
-        throw new Error('Bạn không phụ trách mảng "' + domain + '".');
-      }
-    } else if (st === STATUS.REQ_EDIT_KHO) {
-      // Kho đề xuất -> phải là Xí nghiệp (hoặc Admin) duyệt
-      if (user.role !== 'xi_nghiep' && user.role !== 'admin') {
-        throw new Error('Yêu cầu này do Bộ phận Kho tạo, cần tài khoản Xí nghiệp đồng ý.');
-      }
-    } else {
-      throw new Error('Giao dịch không ở trạng thái chờ đồng ý sửa.');
-    }
+    const numRows = lastRow - 1;
+    const rng = sh.getRange(2, 1, numRows, 21);
+    const data = rng.getValues();
+    const disp = rng.getDisplayValues();
+    const idSet = {};
+    ids.forEach(x => idSet[String(x)] = true);
 
-    const oldQty = Number(row[8]);
-    const newQty = Number(row[18]);
-    const reqReason = String(row[17] || '');
     const nowStr = formatNow_();
     const noteText = String(resolveNote || '').trim();
+    const who = user.name + ' (' + user.email + ')';
 
-    if (approve) {
-      // Cập nhật số lượng mới & TỰ ĐỘNG KHÓA LẠI NGAY
-      sh.getRange(found.rowIndex, 9).setValue(newQty);
-      sh.getRange(found.rowIndex, 14).setValue(STATUS.LOCKED);
-      sh.getRange(found.rowIndex, 16).setValue(nowStr);
-      sh.getRange(found.rowIndex, 20, 1, 2).setValues([[user.name + ' (' + user.email + ')', nowStr]]);
+    const col9 = [];
+    const col14_16 = [];
+    const col20_21 = [];
+    let minChanged = -1, maxChanged = -1;
+    let processedCount = 0;
+    const logRows = [];
 
-      appendLogs_(ss, [[
-        nowStr, id, "'" + row[1], row[2], row[3], row[4] ? ("'" + row[4]) : '',
-        row[5], domain, 'Đồng ý sửa & Khóa lại', oldQty, newQty,
-        'Lý do: ' + reqReason + (noteText ? ' | Phản hồi: ' + noteText : ''), user.email
-      ]]);
-      rebuildSummarySheet_(ss);
-    } else {
-      // Từ chối -> giữ nguyên số cũ & quay lại trạng thái Đã khóa
-      sh.getRange(found.rowIndex, 14).setValue(STATUS.LOCKED);
-      sh.getRange(found.rowIndex, 20, 1, 2).setValues([['Từ chối bởi ' + user.name, nowStr]]);
+    for (let i = 0; i < numRows; i++) {
+      const row = data[i];
+      const dRow = disp[i];
+      const id = String(dRow[0]);
+      col9.push([row[8]]);
+      col14_16.push([row[13], row[14], row[15]]);
+      col20_21.push([row[19], row[20]]);
 
-      appendLogs_(ss, [[
-        nowStr, id, "'" + row[1], row[2], row[3], row[4] ? ("'" + row[4]) : '',
-        row[5], domain, 'Từ chối yêu cầu sửa', oldQty, oldQty,
-        'Từ chối đề xuất (' + newQty + ')' + (noteText ? ': ' + noteText : ''), user.email
-      ]]);
+      if (!idSet[id]) continue;
+      const st = String(row[13]);
+      const domain = String(row[6] || '').trim();
+
+      if (st === STATUS.REQ_EDIT_XN) {
+        if (user.role !== 'kho' && user.role !== 'admin') {
+          throw new Error('Yêu cầu của ' + dRow[5] + ' do Xí nghiệp tạo, cần Thủ kho mảng "' + domain + '" đồng ý.');
+        }
+        if (user.role === 'kho' && !canManageDomain_(user, domain)) {
+          throw new Error('Bạn không phụ trách mảng "' + domain + '".');
+        }
+      } else if (st === STATUS.REQ_EDIT_KHO) {
+        if (user.role !== 'xi_nghiep' && user.role !== 'admin') {
+          throw new Error('Yêu cầu của ' + dRow[5] + ' do Bộ phận Kho tạo, cần tài khoản Xí nghiệp đồng ý.');
+        }
+      } else {
+        continue;
+      }
+
+      const oldQty = (typeof row[8] === 'number') ? row[8] : parseViOrEnNumber_(dRow[8]);
+      const newQty = (typeof row[18] === 'number') ? row[18] : parseViOrEnNumber_(dRow[18]);
+      const reqReason = String(dRow[17] || '');
+
+      if (approve) {
+        row[8] = newQty;
+        row[13] = STATUS.LOCKED; row[15] = nowStr; row[19] = who; row[20] = nowStr;
+        dRow[8] = String(newQty);
+        dRow[13] = STATUS.LOCKED; dRow[15] = nowStr; dRow[19] = who; dRow[20] = nowStr;
+        col9[i] = [newQty];
+        col14_16[i] = [STATUS.LOCKED, row[14], nowStr];
+        col20_21[i] = [who, nowStr];
+
+        logRows.push([
+          nowStr, id, "'" + dRow[1], dRow[2], dRow[3], dRow[4] ? ("'" + dRow[4]) : '',
+          dRow[5], domain, 'Đồng ý sửa & Khóa lại', oldQty, newQty,
+          'Lý do: ' + reqReason + (noteText ? ' | Phản hồi: ' + noteText : ''), user.email
+        ]);
+      } else {
+        const rejBy = 'Từ chối bởi ' + user.name;
+        row[13] = STATUS.LOCKED; row[19] = rejBy; row[20] = nowStr;
+        dRow[13] = STATUS.LOCKED; dRow[19] = rejBy; dRow[20] = nowStr;
+        col14_16[i] = [STATUS.LOCKED, row[14], row[15]];
+        col20_21[i] = [rejBy, nowStr];
+
+        logRows.push([
+          nowStr, id, "'" + dRow[1], dRow[2], dRow[3], dRow[4] ? ("'" + dRow[4]) : '',
+          dRow[5], domain, 'Từ chối yêu cầu sửa', oldQty, oldQty,
+          'Từ chối đề xuất (' + newQty + ')' + (noteText ? ': ' + noteText : ''), user.email
+        ]);
+      }
+
+      if (minChanged < 0) minChanged = i;
+      maxChanged = i;
+      processedCount++;
     }
-    return { ok: true };
+
+    if (processedCount === 0) throw new Error('Không có đề xuất hợp lệ nào để xử lý.');
+
+    const span = maxChanged - minChanged + 1;
+    if (approve) sh.getRange(minChanged + 2, 9, span, 1).setValues(col9.slice(minChanged, maxChanged + 1));
+    sh.getRange(minChanged + 2, 14, span, 3).setValues(col14_16.slice(minChanged, maxChanged + 1));
+    sh.getRange(minChanged + 2, 20, span, 2).setValues(col20_21.slice(minChanged, maxChanged + 1));
+    appendLogs_(ss, logRows);
+
+    const allRecords = buildRecordsFromArrays_(disp, data);
+    if (approve) rebuildSummaryFromRecords_(ss, allRecords);
+
+    return {
+      ok: true,
+      count: processedCount,
+      records: filterByUserDomain_(user, allRecords),
+      logs: filterByUserDomain_(user, readLogs_(ss))
+    };
   } finally {
     lock.releaseLock();
   }
@@ -631,9 +725,12 @@ function apiSaveUser(token, userObj) {
 /*  TỰ ĐỘNG TỔNG HỢP LÊN TAB TONG_HOP_NGAY                                   */
 /* ------------------------------------------------------------------------ */
 function rebuildSummarySheet_(ss) {
+  rebuildSummaryFromRecords_(ss, readRecords_(ss));
+}
+
+function rebuildSummaryFromRecords_(ss, records) {
   const sh = ss.getSheetByName(CONFIG.TAB_TONG_HOP);
   if (!sh) return;
-  const records = readRecords_(ss);
 
   // Gom nhóm theo Ngày + Tên NVL
   const map = {};
@@ -672,8 +769,10 @@ function rebuildSummarySheet_(ss) {
   });
 
   const lastRow = sh.getLastRow();
-  if (lastRow > 1) sh.getRange(2, 1, lastRow - 1, 19).clearContent();
   if (rows.length > 0) sh.getRange(2, 1, rows.length, 19).setValues(rows);
+  if (lastRow > rows.length + 1) {
+    sh.getRange(rows.length + 2, 1, lastRow - rows.length - 1, 19).clearContent();
+  }
 }
 
 /* ------------------------------------------------------------------------ */
@@ -681,10 +780,14 @@ function rebuildSummarySheet_(ss) {
 /* ------------------------------------------------------------------------ */
 function getSS_() {
   const ss = SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
-  // Tự động đảm bảo Google Sheets dùng locale vi_VN để số thập phân hiển thị dấu "," (VD: 2,5)
-  try {
-    if (ss.getSpreadsheetLocale() !== 'vi_VN') ss.setSpreadsheetLocale('vi_VN');
-  } catch (e) {}
+  // Dùng cache 6 giờ để không gọi getSpreadsheetLocale() lặp lại ở mỗi request -> tăng tốc mạnh
+  const cache = CacheService.getScriptCache();
+  if (!cache.get('vi_locale_ok')) {
+    try {
+      if (ss.getSpreadsheetLocale() !== 'vi_VN') ss.setSpreadsheetLocale('vi_VN');
+      cache.put('vi_locale_ok', '1', 21600);
+    } catch (e) {}
+  }
   return ss;
 }
 
@@ -718,8 +821,10 @@ function readRecords_(ss) {
   if (!sh || sh.getLastRow() < 2) return [];
   const numRows = sh.getLastRow() - 1;
   const rng = sh.getRange(2, 1, numRows, 21);
-  const vals = rng.getDisplayValues();
-  const rawVals = rng.getValues();
+  return buildRecordsFromArrays_(rng.getDisplayValues(), rng.getValues());
+}
+
+function buildRecordsFromArrays_(vals, rawVals) {
   const out = [];
   for (let i = 0; i < vals.length; i++) {
     const r = vals[i];
@@ -754,6 +859,18 @@ function readRecords_(ss) {
     });
   }
   return out.reverse();
+}
+
+function filterByUserDomain_(user, list) {
+  if (user && user.role === 'kho' && user.domain && user.domain !== 'Tất cả') {
+    return list.filter(x => canManageDomain_(user, x.domain));
+  }
+  return list;
+}
+
+function formatDateVal_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  return String(v || '').trim();
 }
 
 function parseViOrEnNumber_(v) {

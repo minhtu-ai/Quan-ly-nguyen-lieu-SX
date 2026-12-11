@@ -80,7 +80,8 @@ function doPost(e) {
       apiConfirmEntries: apiConfirmEntries,
       apiRequestEdit: apiRequestEdit,
       apiResolveEdit: apiResolveEdit,
-      apiSaveUser: apiSaveUser
+      apiSaveUser: apiSaveUser,
+      apiProtectSheets: apiProtectSheets
     };
     const fn = handlers[body.action];
     if (!fn) throw new Error('Không hỗ trợ API: ' + body.action);
@@ -125,8 +126,36 @@ function setupApp() {
   ensureSheet_(ss, CONFIG.TAB_USERS, [
     'Email', 'Mật khẩu', 'Họ tên', 'Bộ phận (admin/xi_nghiep/kho)', 'Mảng phụ trách (Tất cả/Nguyên liệu/Phụ gia/Sản phẩm/Bao bì)', 'Kích hoạt (TRUE/FALSE)'
   ]);
-  Logger.log('Đã kiểm tra & khởi tạo thành công file: ' + ss.getUrl());
+  protectAllSheets_(ss);
+  Logger.log('Đã kiểm tra, khởi tạo và khóa bảo vệ tất cả các tab: ' + ss.getUrl());
   return ss.getUrl();
+}
+
+/**
+ * Khóa bảo vệ tất cả các tab dữ liệu trên Google Sheets: chỉ chủ sở hữu (Admin) & Web App được ghi.
+ */
+function protectAllSheets_(ss) {
+  const tabs = [CONFIG.TAB_DANH_MUC, CONFIG.TAB_GIAO_NHAN, CONFIG.TAB_TONG_HOP, CONFIG.TAB_LICH_SU, CONFIG.TAB_USERS];
+  tabs.forEach(name => {
+    const sh = ss.getSheetByName(name);
+    if (!sh) return;
+    try {
+      const existing = sh.getProtections(SpreadsheetApp.ProtectionType.SHEET);
+      let prot = existing && existing.length ? existing[0] : sh.protect();
+      prot.setDescription('Khóa bảo vệ dữ liệu Web App (chỉ Admin/App được ghi)');
+      prot.setWarningOnly(false);
+      const editors = prot.getEditors();
+      if (editors && editors.length) prot.removeEditors(editors);
+      if (prot.canDomainEdit()) prot.setDomainEdit(false);
+    } catch (e) {}
+  });
+}
+
+function apiProtectSheets(token) {
+  const me = requireUser_(token);
+  if (me.role !== 'admin') throw new Error('Chỉ Quản trị viên mới được chạy khóa bảo vệ Google Sheets.');
+  protectAllSheets_(getSS_());
+  return { ok: true };
 }
 
 /* ------------------------------------------------------------------------ */
@@ -206,10 +235,23 @@ function apiGetData(token) {
   const user = requireUser_(token);
   const ss = getSS_();
 
-  const catalog = readCatalog_(ss);
-  const records = readRecords_(ss);
-  const logs = readLogs_(ss);
+  let catalog = readCatalog_(ss);
+  let records = readRecords_(ss);
+  let logs = readLogs_(ss);
   const users = (user.role === 'admin') ? readUsersSafe_(ss) : [];
+
+  // Phân quyền xem chặt cho Thủ kho: chỉ trả về dữ liệu thuộc mảng phụ trách của thủ kho đó
+  if (user.role === 'kho' && user.domain && user.domain !== 'Tất cả') {
+    catalog = catalog.filter(c => canManageDomain_(user, c.domain));
+    records = records.filter(r => canManageDomain_(user, r.domain));
+    logs = logs.filter(l => canManageDomain_(user, l.domain));
+  }
+
+  // Bảo mật: CHỈ Admin mới nhận được link mở trực tiếp Google Sheets
+  const links = (user.role === 'admin') ? {
+    mainSheet: ss.getUrl(),
+    catalogSheet: 'https://docs.google.com/spreadsheets/d/' + CONFIG.CATALOG_SHEET_ID + '/edit'
+  } : {};
 
   return {
     user: user,
@@ -217,10 +259,7 @@ function apiGetData(token) {
     records: records,
     logs: logs,
     users: users,
-    links: {
-      mainSheet: ss.getUrl(),
-      catalogSheet: 'https://docs.google.com/spreadsheets/d/' + CONFIG.CATALOG_SHEET_ID + '/edit'
-    }
+    links: links
   };
 }
 

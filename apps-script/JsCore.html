@@ -202,15 +202,22 @@ async function enterApp() {
   $$('.xn-only').forEach(el => el.classList.toggle('hidden', u.role !== 'xi_nghiep' && u.role !== 'admin'));
   $$('.kho-only').forEach(el => el.classList.toggle('hidden', u.role !== 'kho' && u.role !== 'admin'));
 
-  // Banner mảng phụ trách cho thủ kho + tự chọn sẵn bộ lọc mảng
+  // Banner mảng phụ trách cho thủ kho + cố định bộ lọc đúng mảng quản lý
   const banner = $('#khoDomainBanner');
-  if (u.role === 'kho') {
-    banner.innerHTML = '🔐 Bạn đang đăng nhập với quyền <b>Thủ kho phụ trách mảng: ' + esc(u.domain) + '</b>. Bạn chỉ có thể bấm <b>Xác nhận &amp; Khóa</b> hoặc duyệt sửa đối với các mặt hàng thuộc mảng này.';
+  const domainSelectors = ['#fDomain', '#sumDomain', '#sumMonthDomain', '#catDomain'];
+  if (u.role === 'kho' && u.domain && u.domain !== 'Tất cả') {
+    banner.innerHTML = '🔐 Bạn đang đăng nhập với quyền <b>Thủ kho phụ trách mảng: ' + esc(u.domain) + '</b>. Hệ thống chỉ hiển thị các phiếu thuộc mảng <b>' + esc(u.domain) + '</b> của bạn. Hãy lọc theo Ngày / Ca / Xưởng rồi bấm <b>🔒 Xác nhận tất cả đang lọc</b> để khóa nhanh 1 lượt.';
     banner.classList.remove('hidden');
-    if (u.domain && u.domain !== 'Tất cả') $('#fDomain').value = u.domain;
+    domainSelectors.forEach(sel => {
+      const el = $(sel);
+      if (el) { el.value = u.domain; el.disabled = true; }
+    });
   } else {
     banner.classList.add('hidden');
-    $('#fDomain').value = 'all';
+    domainSelectors.forEach(sel => {
+      const el = $(sel);
+      if (el) { el.value = 'all'; el.disabled = false; }
+    });
   }
 
   // Khởi tạo ngày mặc định
@@ -240,7 +247,9 @@ async function refreshData() {
     APP.selectedIds.clear();
 
     if (APP.links.mainSheet) $('#linkMainSheet').href = APP.links.mainSheet;
+    else $('#linkMainSheet').removeAttribute('href');
     if (APP.links.catalogSheet) $('#linkCatalogSheet').href = APP.links.catalogSheet;
+    else $('#linkCatalogSheet').removeAttribute('href');
 
     rebuildDatalist();
     renderAll();
@@ -308,6 +317,20 @@ function bindGlobalEvents() {
   $('#refreshBtn').addEventListener('click', refreshData);
   $('#modalCloseBtn').addEventListener('click', closeModal);
   $('#modalBg').addEventListener('click', (e) => { if (e.target.id === 'modalBg') closeModal(); });
+
+  // Khóa bảo vệ các tab trên Google Sheets (chỉ Admin)
+  const protBtn = $('#protectSheetBtn');
+  if (protBtn) {
+    protBtn.addEventListener('click', async () => {
+      if (!confirm('Khóa bảo vệ toàn bộ 5 tab dữ liệu trên Google Sheets để chỉ Admin & Web App được phép ghi?')) return;
+      try {
+        await callApi('apiProtectSheets', APP.token);
+        showToast('Đã khóa bảo vệ toàn bộ tab trên Google Sheets!', 'ok');
+      } catch (err) {
+        showToast('Lỗi: ' + err.message, 'err');
+      }
+    });
+  }
 
   // Đổi mật khẩu
   $('#pwBtn').addEventListener('click', () => {

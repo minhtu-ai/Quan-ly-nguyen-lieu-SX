@@ -61,8 +61,9 @@
               <small id="ddRole"></small>
             </div>
             <button id="pwBtn">🔑 Đổi mật khẩu</button>
-            <a id="linkMainSheet" target="_blank">📄 Mở Google Sheet dữ liệu</a>
-            <a id="linkCatalogSheet" target="_blank">📚 Mở Danh mục chuẩn MISA</a>
+            <a id="linkMainSheet" class="admin-only hidden" target="_blank">📄 Mở Google Sheet dữ liệu</a>
+            <a id="linkCatalogSheet" class="admin-only hidden" target="_blank">📚 Mở Danh mục chuẩn MISA</a>
+            <button id="protectSheetBtn" class="admin-only hidden">🛡️ Khóa bảo vệ tab Google Sheet</button>
             <button id="logoutBtn">🚪 Đăng xuất</button>
           </div>
         </div>
@@ -209,7 +210,8 @@
           <div class="card-head">
             <h3>📋 Danh sách Giao nhận &amp; Đối chiếu Kho</h3>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <button class="btn success kho-only hidden" id="bulkConfirmBtn">✅ Xác nhận &amp; Khóa các dòng đã chọn (<span id="selCount">0</span>)</button>
+              <button class="btn success kho-only hidden" id="confirmFilteredBtn" title="Khóa 1 lượt tất cả phiếu đang chờ xác nhận trong phạm vi lọc hiện tại">🔒 Xác nhận tất cả đang lọc (<span id="filteredPendingCount">0</span>)</button>
+              <button class="btn primary kho-only hidden" id="bulkConfirmBtn">✅ Xác nhận đã tick (<span id="selCount">0</span>)</button>
               <button class="btn sm" id="exportEntriesBtn">⬇ Xuất CSV</button>
             </div>
           </div>

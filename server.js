@@ -131,17 +131,22 @@ const server = http.createServer((req, res) => {
           result = true;
         } else if (action === 'apiGetData') {
           const u = getUser(args[0]);
+          const isScopedKho = (u.role === 'kho' && u.domain && u.domain !== 'Tất cả');
           result = {
             user: u,
-            catalog: CATALOG,
-            records: store.records,
-            logs: store.logs,
+            catalog: isScopedKho ? CATALOG.filter(c => canKho(u, c.domain)) : CATALOG,
+            records: isScopedKho ? store.records.filter(r => canKho(u, r.domain)) : store.records,
+            logs: isScopedKho ? store.logs.filter(l => canKho(u, l.domain)) : store.logs,
             users: u.role === 'admin' ? store.users.map(x => ({ email: x.email, name: x.name, role: x.role, domain: x.domain, active: x.active })) : [],
-            links: {
+            links: u.role === 'admin' ? {
               mainSheet: 'https://docs.google.com/spreadsheets/d/1k6V-2C6FcHcnNuGTVHCVVisfE8lnsk65zWBn9lw4rRs/edit',
               catalogSheet: 'https://docs.google.com/spreadsheets/d/16ZokxgbCtZwTT3HadzOFTlyH_ecuPAFGzJLC_rejBDc/edit'
-            }
+            } : {}
           };
+        } else if (action === 'apiProtectSheets') {
+          const u = getUser(args[0]);
+          if (u.role !== 'admin') throw new Error('Chỉ Admin mới có quyền.');
+          result = { ok: true };
         } else if (action === 'apiAddEntries') {
           const u = getUser(args[0]);
           if (u.role !== 'xi_nghiep' && u.role !== 'admin') throw new Error('Chỉ Xí nghiệp mới có quyền nhập liệu.');

@@ -291,10 +291,54 @@ function renderRecords() {
   updateSelCount();
 }
 
+function getFilteredConfirmableRecords() {
+  const u = APP.user || {};
+  if (u.role !== 'kho' && u.role !== 'admin') return [];
+  return getFilteredRecords().filter(r => r.status === 'Chờ xác nhận' && (u.role === 'admin' || canKhoManage(r.domain)));
+}
+
 function updateSelCount() {
   const n = APP.selectedIds.size;
   $('#selCount').textContent = n;
   $('#bulkConfirmBtn').disabled = n === 0;
+
+  const filtPending = getFilteredConfirmableRecords();
+  const fBtn = $('#confirmFilteredBtn');
+  if (fBtn) {
+    $('#filteredPendingCount').textContent = filtPending.length;
+    fBtn.disabled = filtPending.length === 0;
+  }
+}
+
+async function confirmAllFiltered() {
+  const list = getFilteredConfirmableRecords();
+  if (!list.length) return;
+  const from = $('#fFromDate').value || 'đầu kỳ';
+  const to = $('#fToDate').value || 'nay';
+  const shift = $('#fShift').value === 'all' ? 'Tất cả ca' : $('#fShift').value;
+  const ws = $('#fWorkshop').value === 'all' ? 'Tất cả xưởng' : 'Xưởng ' + $('#fWorkshop').value;
+  const dom = $('#fDomain').value === 'all' ? 'Tất cả mảng' : $('#fDomain').value;
+  const q = $('#fSearch').value.trim();
+
+  const summary =
+    'Xác nhận khớp & KHÓA 1 LƯỢT ' + list.length + ' dòng đang chờ xác nhận trong phạm vi đang lọc?\n\n' +
+    '• Ngày: ' + from + ' ➔ ' + to + '\n' +
+    '• Ca: ' + shift + ' | ' + ws + '\n' +
+    '• Mảng: ' + dom + (q ? ('\n• Từ khóa: "' + q + '"') : '') + '\n\n' +
+    '(Các phiếu nằm ngoài bộ lọc hiện tại sẽ KHÔNG bị ảnh hưởng.\nSau khi khóa, cả 2 bộ phận không thể tự ý chỉnh sửa!)';
+
+  if (!confirm(summary)) return;
+  const btn = $('#confirmFilteredBtn');
+  btn.disabled = true;
+  try {
+    const res = await callApi('apiConfirmEntries', APP.token, list.map(r => r.id));
+    showToast('Đã xác nhận & khóa ' + res.count + ' dòng trong bộ lọc hiện tại!', 'ok');
+    await refreshData();
+  } catch (err) {
+    showToast('Lỗi: ' + err.message, 'err');
+  } finally {
+    updateSelCount();
+  }
 }
 
 /* --- CÁC HÀNH ĐỘNG ĐỐI CHIẾU & KHÓA --- */
@@ -852,6 +896,7 @@ window.addEventListener('DOMContentLoaded', () => {
   $('#saveEntriesBtn').addEventListener('click', saveEntries);
   $('#inDomainFilter').addEventListener('change', rebuildDatalist);
   $('#bulkConfirmBtn').addEventListener('click', confirmBulk);
+  $('#confirmFilteredBtn').addEventListener('click', confirmAllFiltered);
   $('#addUserBtn').addEventListener('click', () => openUserModal(null));
 
   // Chuyển đổi giữa Nhập từng dòng và Nhập theo List

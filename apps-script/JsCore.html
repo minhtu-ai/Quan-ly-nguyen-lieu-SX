@@ -1,0 +1,313 @@
+<script>
+/**
+ * JsCore.html — Gọi API (tương thích cả Google Apps Script & Local server.js),
+ * quản lý phiên đăng nhập, trạng thái ứng dụng và các hàm tiện ích.
+ */
+const APP = {
+  token: null,
+  user: null,
+  catalog: [],
+  records: [],
+  logs: [],
+  users: [],
+  links: {},
+  sumMode: 'day',
+  entryMode: 'row',
+  listDraft: {},
+  selectedIds: new Set()
+};
+
+const STORAGE_KEY = 'dcnvl_token_v1';
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function fmtNum(n) {
+  if (n === null || n === undefined || n === '' || isNaN(Number(n))) return '';
+  const v = Math.round(Number(n) * 1000) / 1000;
+  return v === 0 ? '0' : v.toLocaleString('vi-VN', { maximumFractionDigits: 3 });
+}
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
+function monthISO() {
+  return todayISO().slice(0, 7);
+}
+
+function roleLabel(role, domain) {
+  if (role === 'admin') return 'Quản trị viên';
+  if (role === 'xi_nghiep') return 'Xí nghiệp (Nhập liệu)';
+  if (role === 'kho') return 'Thủ kho · ' + (domain || 'Tất cả');
+  return 'Chỉ xem';
+}
+
+function canKhoManage(domain) {
+  if (!APP.user) return false;
+  if (APP.user.role === 'admin') return true;
+  if (APP.user.role !== 'kho') return false;
+  if (!APP.user.domain || APP.user.domain === 'Tất cả') return true;
+  return APP.user.domain.split(',').map(s => s.trim().toLowerCase()).includes(String(domain || '').trim().toLowerCase());
+}
+
+/**
+ * Gọi backend: tự động phát hiện chạy trên Google Apps Script hay chạy local server.js
+ */
+function callApi(fnName, ...args) {
+  return new Promise((resolve, reject) => {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))
+        [fnName](...args);
+    } else {
+      fetch('/api/' + fnName, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(args)
+      })
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.error) reject(new Error(d.error));
+        else resolve(d ? d.result : null);
+      })
+      .catch(err => reject(err));
+    }
+  });
+}
+
+let toastTimer = null;
+function showToast(msg, type) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast ' + (type || '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function setSync(loading, text) {
+  const box = $('#syncInfo');
+  box.classList.toggle('loading', !!loading);
+  $('#syncText').textContent = text || (loading ? 'Đang đồng bộ…' : 'Đã đồng bộ ' + new Date().toLocaleTimeString('vi-VN'));
+}
+
+function showError(msg) {
+  const bar = $('#errorBar');
+  if (!msg) { bar.classList.add('hidden'); return; }
+  bar.textContent = msg;
+  bar.classList.remove('hidden');
+}
+
+function openModal(title, bodyHtml, footHtml) {
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = bodyHtml;
+  $('#modalFoot').innerHTML = footHtml;
+  $('#modalBg').classList.remove('hidden');
+}
+
+function closeModal() {
+  $('#modalBg').classList.add('hidden');
+}
+
+function downloadCSV(filename, rows) {
+  const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* ------------------------------------------------------------------------ */
+/*  BOOT & AUTH                                                              */
+/* ------------------------------------------------------------------------ */
+async function initApp() {
+  const isLocal = (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+  if (isLocal) {
+    $('#loginHint').innerHTML =
+      '<b>Chế độ thử nghiệm Local:</b><br>' +
+      '• Admin: <code>admin@congty.com</code> / <code>123</code><br>' +
+      '• Xí nghiệp: <code>xinghiep1@congty.com</code> / <code>123</code><br>' +
+      '• Thủ kho NL: <code>kho.nguyenlieu@congty.com</code> / <code>123</code><br>' +
+      '• Thủ kho PG: <code>kho.phugia@congty.com</code> / <code>123</code><br>' +
+      '• Thủ kho SP: <code>kho.sanpham@congty.com</code> / <code>123</code><br>' +
+      '• Thủ kho BB: <code>kho.baobi@congty.com</code> / <code>123</code>';
+  }
+
+  bindGlobalEvents();
+
+  const savedToken = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+  if (savedToken) {
+    try {
+      const me = await callApi('apiMe', savedToken);
+      APP.token = savedToken;
+      APP.user = me;
+      await enterApp();
+      return;
+    } catch (e) {
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+    }
+  }
+  $('#loginView').classList.remove('hidden');
+  $('#appView').classList.add('hidden');
+}
+
+async function enterApp() {
+  $('#loginView').classList.add('hidden');
+  $('#appView').classList.remove('hidden');
+
+  const u = APP.user;
+  $('#userName').textContent = u.name;
+  $('#userRoleTag').textContent = u.role === 'kho' ? ('Kho: ' + u.domain) : (u.role === 'xi_nghiep' ? 'Xí nghiệp' : 'Admin');
+  $('#ddName').textContent = u.name;
+  $('#ddEmail').textContent = u.email;
+  $('#ddRole').textContent = roleLabel(u.role, u.domain);
+
+  // Ẩn/hiện theo quyền
+  $$('.admin-only').forEach(el => el.classList.toggle('hidden', u.role !== 'admin'));
+  $$('.xn-only').forEach(el => el.classList.toggle('hidden', u.role !== 'xi_nghiep' && u.role !== 'admin'));
+  $$('.kho-only').forEach(el => el.classList.toggle('hidden', u.role !== 'kho' && u.role !== 'admin'));
+
+  // Banner mảng phụ trách cho thủ kho + tự chọn sẵn bộ lọc mảng
+  const banner = $('#khoDomainBanner');
+  if (u.role === 'kho') {
+    banner.innerHTML = '🔐 Bạn đang đăng nhập với quyền <b>Thủ kho phụ trách mảng: ' + esc(u.domain) + '</b>. Bạn chỉ có thể bấm <b>Xác nhận &amp; Khóa</b> hoặc duyệt sửa đối với các mặt hàng thuộc mảng này.';
+    banner.classList.remove('hidden');
+    if (u.domain && u.domain !== 'Tất cả') $('#fDomain').value = u.domain;
+  } else {
+    banner.classList.add('hidden');
+    $('#fDomain').value = 'all';
+  }
+
+  // Khởi tạo ngày mặc định
+  const today = todayISO();
+  const firstDay = today.slice(0, 8) + '01';
+  if (!$('#inDate').value) $('#inDate').value = today;
+  if (!$('#listDefDate').value) $('#listDefDate').value = today;
+  if (!$('#fFromDate').value) $('#fFromDate').value = firstDay;
+  if (!$('#fToDate').value) $('#fToDate').value = today;
+  if (!$('#sumDate').value) $('#sumDate').value = today;
+  if (!$('#sumMonth').value) $('#sumMonth').value = monthISO();
+
+  await refreshData();
+  if ($('#entryRows').children.length === 0) addEntryRow();
+}
+
+async function refreshData() {
+  setSync(true, 'Đang tải dữ liệu…');
+  showError('');
+  try {
+    const res = await callApi('apiGetData', APP.token);
+    APP.catalog = res.catalog || [];
+    APP.records = res.records || [];
+    APP.logs = res.logs || [];
+    APP.users = res.users || [];
+    APP.links = res.links || {};
+    APP.selectedIds.clear();
+
+    if (APP.links.mainSheet) $('#linkMainSheet').href = APP.links.mainSheet;
+    if (APP.links.catalogSheet) $('#linkCatalogSheet').href = APP.links.catalogSheet;
+
+    rebuildDatalist();
+    renderAll();
+    setSync(false);
+  } catch (err) {
+    if (String(err.message).includes('SESSION_EXPIRED')) {
+      doLogout();
+      return;
+    }
+    setSync(false, 'Lỗi đồng bộ');
+    showError('Không tải được dữ liệu: ' + err.message);
+  }
+}
+
+function doLogout() {
+  if (APP.token) callApi('apiLogout', APP.token).catch(() => {});
+  APP.token = null; APP.user = null;
+  localStorage.removeItem(STORAGE_KEY);
+  sessionStorage.removeItem(STORAGE_KEY);
+  $('#appView').classList.add('hidden');
+  $('#loginView').classList.remove('hidden');
+}
+
+function bindGlobalEvents() {
+  $('#loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('#loginBtn');
+    const errEl = $('#loginError');
+    errEl.textContent = '';
+    btn.disabled = true; btn.textContent = 'Đang đăng nhập…';
+    try {
+      const email = $('#loginEmail').value.trim();
+      const pw = $('#loginPassword').value;
+      const res = await callApi('apiLogin', email, pw);
+      APP.token = res.token;
+      APP.user = res.user;
+      if ($('#loginRemember').checked) localStorage.setItem(STORAGE_KEY, res.token);
+      else sessionStorage.setItem(STORAGE_KEY, res.token);
+      await enterApp();
+    } catch (err) {
+      errEl.textContent = err.message;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Đăng nhập';
+    }
+  });
+
+  // Tabs
+  $$('#tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('#tabs button').forEach(b => b.classList.remove('active'));
+      $$('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('#tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'summary') renderSummary();
+    });
+  });
+
+  // User dropdown
+  $('#userBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    $('#userDropdown').classList.toggle('hidden');
+  });
+  document.addEventListener('click', () => $('#userDropdown').classList.add('hidden'));
+  $('#logoutBtn').addEventListener('click', doLogout);
+  $('#refreshBtn').addEventListener('click', refreshData);
+  $('#modalCloseBtn').addEventListener('click', closeModal);
+  $('#modalBg').addEventListener('click', (e) => { if (e.target.id === 'modalBg') closeModal(); });
+
+  // Đổi mật khẩu
+  $('#pwBtn').addEventListener('click', () => {
+    openModal('🔑 Đổi mật khẩu',
+      '<label>Mật khẩu hiện tại<input type="password" id="mOldPw" class="input"></label>' +
+      '<label>Mật khẩu mới (từ 6 ký tự)<input type="password" id="mNewPw" class="input"></label>' +
+      '<div id="mErr" class="form-error"></div>',
+      '<button class="btn" onclick="closeModal()">Hủy</button>' +
+      '<button class="btn primary" id="mSavePwBtn">Lưu mật khẩu</button>'
+    );
+    $('#mSavePwBtn').onclick = async () => {
+      try {
+        await callApi('apiChangePassword', APP.token, $('#mOldPw').value, $('#mNewPw').value);
+        closeModal();
+        showToast('Đã đổi mật khẩu thành công!', 'ok');
+      } catch (err) {
+        $('#mErr').textContent = err.message;
+      }
+    };
+  });
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>

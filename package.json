@@ -1,0 +1,17 @@
+{
+  "name": "quan-ly-nguyen-lieu-sx",
+  "version": "1.0.0",
+  "description": "Web App đối chiếu giao nhận nguyên liệu sản xuất – Xí nghiệp & Kho (CFC)",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "gas:update": "node scripts/deploy-gas.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1"
+  }
+}

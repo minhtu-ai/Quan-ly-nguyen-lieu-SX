@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đối chiếu Giao nhận Nguyên liệu – Xí nghiệp &amp; Kho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e40af;
+    --primary-soft: #eff6ff;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --purple: #6d28d9;
+    --purple-bg: #ede9fe;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(15,23,42,.08), 0 1px 2px rgba(15,23,42,.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45;
+  }
+  .hidden { display: none !important; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+  .right { text-align: right; }
+  .center { text-align: center; }
+  .mt { margin-top: 14px; }
+
+  /* LOGIN */
+  .login-wrap {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+    padding: 20px;
+  }
+  .login-card {
+    width: 100%; max-width: 410px; background: #fff; border-radius: 16px;
+    padding: 28px 30px; box-shadow: 0 20px 50px rgba(0,0,0,.3);
+  }
+  .login-logo { font-size: 38px; text-align: center; margin-bottom: 6px; }
+  .login-card h1 { margin: 0; text-align: center; font-size: 19px; color: #0f172a; }
+  .login-card > p { text-align: center; margin: 6px 0 20px; font-size: 12.5px; }
+  .login-card label { display: block; font-weight: 600; font-size: 12.5px; margin-bottom: 12px; color: #334155; }
+  .login-card input[type="email"], .login-card input[type="password"] {
+    width: 100%; margin-top: 5px; padding: 10px 12px; border: 1px solid #cbd5e1;
+    border-radius: 8px; font-size: 13.5px; font-family: inherit;
+  }
+  .login-card input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,.15); }
+  .login-card label.check { display: flex; align-items: center; gap: 8px; font-weight: 400; cursor: pointer; }
+  .form-error { color: var(--danger); font-size: 12.5px; margin-top: 10px; min-height: 18px; font-weight: 500; }
+
+  /* TOPBAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: #0f172a; color: #fff;
+    display: flex; align-items: center; gap: 14px; padding: 0 18px; min-height: 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2); flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+  .brand-icon { font-size: 24px; }
+  .brand b { display: block; font-size: 14.5px; letter-spacing: -.01em; }
+  .brand small { display: block; font-size: 11px; color: #94a3b8; }
+  .tabs { display: flex; gap: 4px; flex: 1; overflow-x: auto; padding: 6px 0; }
+  .tabs button {
+    background: transparent; border: none; color: #cbd5e1; font-family: inherit;
+    font-size: 13px; font-weight: 500; padding: 8px 12px; border-radius: 8px;
+    cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px;
+    transition: .15s;
+  }
+  .tabs button:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .tabs button.active { background: var(--primary); color: #fff; }
+  .badge {
+    background: #ef4444; color: #fff; font-size: 11px; font-weight: 700;
+    padding: 1px 6px; border-radius: 99px; min-width: 18px; text-align: center;
+  }
+  .badge:empty { display: none; }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .sync { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #94a3b8; }
+  .sync .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+  .sync.loading .dot { background: #f59e0b; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .user-menu { position: relative; }
+  .user-pill {
+    background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.2);
+    padding: 6px 11px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 12.5px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .user-pill:hover { background: rgba(255,255,255,.2); }
+  .role-tag {
+    font-size: 10.5px; padding: 2px 6px; border-radius: 4px; font-weight: 600;
+    background: #38bdf8; color: #0c4a6e;
+  }
+  .dropdown {
+    position: absolute; right: 0; top: calc(100% + 6px); width: 240px;
+    background: #fff; color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.18); overflow: hidden; z-index: 60;
+  }
+  .dd-head { padding: 12px 14px; background: #f8fafc; border-bottom: 1px solid var(--border); }
+  .dd-head b { display: block; font-size: 13.5px; }
+  .dd-head small { display: block; color: var(--muted); font-size: 11.5px; }
+  .dropdown button, .dropdown a {
+    display: block; width: 100%; text-align: left; padding: 10px 14px;
+    background: #fff; border: none; border-bottom: 1px solid #f1f5f9;
+    font-family: inherit; font-size: 13px; color: var(--text); cursor: pointer; text-decoration: none;
+  }
+  .dropdown button:hover, .dropdown a:hover { background: #f1f5f9; }
+
+  /* MAIN LAYOUT */
+  main { max-width: 1460px; margin: 0 auto; padding: 16px 18px 40px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .card-head h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+
+  /* KPIS */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .kpi {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; box-shadow: var(--shadow); border-left: 4px solid var(--primary);
+  }
+  .kpi.warn { border-left-color: #f59e0b; }
+  .kpi.success { border-left-color: #16a34a; }
+  .kpi.purple { border-left-color: #7c3aed; }
+  .kpi .k-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .kpi .k-val { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .kpi .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* BUTTONS & INPUTS */
+  .btn {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--text);
+    padding: 7px 13px; border-radius: 7px; font-family: inherit; font-size: 13px;
+    font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: .12s; white-space: nowrap;
+  }
+  .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.primary:hover { background: var(--primary-dark); }
+  .btn.success { background: var(--success); border-color: var(--success); color: #fff; }
+  .btn.success:hover { background: #166534; }
+  .btn.warn { background: #d97706; border-color: #d97706; color: #fff; }
+  .btn.warn:hover { background: #b45309; }
+  .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .btn.danger:hover { background: #991b1b; }
+  .btn.sm { padding: 4px 9px; font-size: 12px; }
+  .btn.block { width: 100%; justify-content: center; padding: 10px; }
+  .btn.icon { background: rgba(255,255,255,.12); border: none; color: #fff; padding: 6px 10px; }
+
+  .input, select, textarea {
+    padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 7px;
+    font-family: inherit; font-size: 13px; background: #fff; color: var(--text);
+  }
+  .input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,.12);
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .filters label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; font-weight: 500; }
+
+  /* ENTRY FORM */
+  .entry-header {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+    background: #f8fafc; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .entry-header label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #334155; }
+  .entry-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  .entry-table th { text-align: left; font-size: 12px; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  .entry-table td { padding: 6px 6px; vertical-align: middle; }
+  .entry-table input, .entry-table select { width: 100%; }
+
+  /* DATA TABLES */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table.dt { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.dt th {
+    background: #f8fafc; color: #334155; font-weight: 600; font-size: 12px;
+    padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap;
+  }
+  table.dt td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  table.dt tbody tr:hover { background: #f8fafc; }
+  table.dt tr.row-req { background: #faf5ff; }
+  table.dt tr.row-locked td { background: rgba(240,253,244,.35); }
+
+  /* STATUS PILLS */
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+  }
+  .pill.pending { background: var(--warn-bg); color: var(--warn); }
+  .pill.locked { background: var(--success-bg); color: var(--success); }
+  .pill.req { background: var(--purple-bg); color: var(--purple); }
+  .pill.domain { background: #e0f2fe; color: #0369a1; border-radius: 6px; font-size: 11px; }
+  .pill.ws { background: #e2e8f0; color: #1e293b; border-radius: 6px; font-weight: 700; }
+  .qty-neg { color: var(--danger); font-weight: 700; }
+  .qty-pos { color: #0f172a; font-weight: 700; }
+
+  /* MODAL */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 100;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal {
+    background: #fff; width: 100%; max-width: 480px; border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25); overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 18px; background: #f8fafc; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 15px; }
+  .modal-body { padding: 16px 18px; }
+  .modal-body label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; color: #334155; }
+  .modal-body input, .modal-body select, .modal-body textarea { width: 100%; margin-top: 4px; }
+  .modal-foot {
+    padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 8px;
+  }
+
+  /* TOAST & ERROR */
+  .error-bar {
+    background: var(--danger-bg); color: var(--danger); padding: 10px 18px;
+    font-weight: 600; text-align: center; border-bottom: 1px solid #fecaca;
+  }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 200;
+    background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 9px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.25); font-size: 13px; font-weight: 500;
+  }
+  .toast.ok { background: #15803d; }
+  .toast.err { background: #b91c1c; }
+
+  .seg { display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 8px; gap: 2px; }
+  .seg button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 6px;
+    font-family: inherit; font-size: 12.5px; font-weight: 600; color: #475569; cursor: pointer;
+  }
+  .seg button.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+  .info-box {
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+    padding: 10px 14px; border-radius: 8px; font-size: 12.5px; margin-bottom: 12px;
+  }
+
+  /* LIST ENTRY MODE */
+  .list-scroll { max-height: 520px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table.list-dt { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.list-dt thead th {
+    position: sticky; top: 0; z-index: 2;
+    background: #1e3a5f; color: #fff; font-weight: 600; font-size: 12px;
+    padding: 8px 8px; text-align: left; white-space: nowrap;
+  }
+  table.list-dt td { padding: 5px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  table.list-dt tbody tr:hover { background: #f8fafc; }
+  table.list-dt tbody tr.list-filled { background: #eff6ff; }
+  table.list-dt tbody tr.list-filled:hover { background: #dbeafe; }
+  table.list-dt input, table.list-dt select {
+    padding: 5px 7px; font-size: 12.5px; border-radius: 6px; width: 100%;
+  }
+  table.list-dt .l-qty { font-weight: 700; text-align: right; }
+</style>
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NVL XN-Kho">
+</head>
+<body>
+  <!-- ============ LOGIN ============ -->
+  <div id="loginView" class="login-wrap hidden">
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div class="login-logo">📦</div>
+      <h1>Đối chiếu Giao nhận Nguyên liệu</h1>
+      <p class="muted">Xí nghiệp sản xuất (F1 · F3 · F4 · F5) &amp; Bộ phận Kho</p>
+      <label>Email đăng nhập
+        <input id="loginEmail" type="email" required placeholder="ten@congty.com" autocomplete="username">
+      </label>
+      <label>Mật khẩu
+        <input id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password">
+      </label>
+      <label class="check"><input id="loginRemember" type="checkbox" checked> Ghi nhớ đăng nhập trên máy này</label>
+      <button class="btn primary block" type="submit" id="loginBtn">Đăng nhập</button>
+      <div id="loginError" class="form-error"></div>
+      <div id="loginHint" class="muted small"></div>
+    </form>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">📦</span>
+        <div>
+          <b>Đối chiếu Nguyên liệu</b>
+          <small>Xí nghiệp &amp; Kho · F1 · F3 · F4 · F5</small>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="entries" class="active">📝 Giao nhận &amp; Đối chiếu <span class="badge" id="pendingBadge"></span></button>
+        <button data-tab="summary">📊 Tổng hợp Ngày / Tháng</button>
+        <button data-tab="catalog">🗂️ Danh mục NVL (MISA)</button>
+        <button data-tab="logs">📜 Lịch sử Khóa &amp; Sửa</button>
+        <button data-tab="users" class="admin-only hidden">👥 Phân quyền</button>
+      </nav>
+      <div class="top-right">
+        <div class="sync" id="syncInfo" title="Đồng bộ dữ liệu với Google Sheets"><span class="dot"></span><span id="syncText">Sẵn sàng</span></div>
+        <button class="btn icon" id="refreshBtn" title="Đồng bộ ngay">⟳</button>
+        <div class="user-menu">
+          <button class="user-pill" id="userBtn">
+            <span id="userName"></span>
+            <span class="role-tag" id="userRoleTag"></span> ▾
+          </button>
+          <div class="dropdown hidden" id="userDropdown">
+            <div class="dd-head">
+              <b id="ddName"></b>
+              <small id="ddEmail"></small>
+              <small id="ddRole"></small>
+            </div>
+            <button id="pwBtn">🔑 Đổi mật khẩu</button>
+            <a id="linkMainSheet" target="_blank">📄 Mở Google Sheet dữ liệu</a>
+            <a id="linkCatalogSheet" target="_blank">📚 Mở Danh mục chuẩn MISA</a>
+            <button id="logoutBtn">🚪 Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div id="errorBar" class="error-bar hidden"></div>
+
+    <main>
+      <!-- ============ TAB 1: GIAO NHẬN & ĐỐI CHIẾU ============ -->
+      <section id="tab-entries" class="tab-panel active">
+        <div class="kpis" id="kpiBar"></div>
+
+        <!-- Form nhập liệu cho Xí nghiệp / Admin -->
+        <div class="card xn-only hidden" id="entryCard">
+          <div class="card-head">
+            <h3>➕ Xí nghiệp nhập số liệu giao nhận theo ca</h3>
+            <div class="seg" id="entryModeSeg">
+              <button type="button" data-emode="row" class="active">📝 Nhập từng dòng</button>
+              <button type="button" data-emode="list">📋 Nhập theo List (Toàn bộ NVL)</button>
+            </div>
+          </div>
+
+          <!-- CHẾ ĐỘ 1: NHẬP TỪNG DÒNG -->
+          <div id="entryRowMode">
+            <div class="entry-header">
+              <label>Ngày giao nhận
+                <input type="date" id="inDate" class="input">
+              </label>
+              <label>Ca sản xuất
+                <select id="inShift">
+                  <option value="Ca 1">Ca 1</option>
+                  <option value="Ca 2">Ca 2</option>
+                </select>
+              </label>
+              <label>Xưởng nhận
+                <select id="inWorkshop">
+                  <option value="F1">Xưởng F1</option>
+                  <option value="F3">Xưởng F3</option>
+                  <option value="F4">Xưởng F4</option>
+                  <option value="F5">Xưởng F5 - Trộn màu</option>
+                </select>
+              </label>
+              <label>Lọc nhanh danh mục theo mảng
+                <select id="inDomainFilter">
+                  <option value="all">Tất cả 4 mảng</option>
+                  <option value="Nguyên liệu">Nguyên liệu</option>
+                  <option value="Phụ gia">Phụ gia</option>
+                  <option value="Sản phẩm">Sản phẩm</option>
+                  <option value="Bao bì">Bao bì</option>
+                </select>
+              </label>
+              <div style="margin-left:auto; display:flex; gap:8px;">
+                <button type="button" class="btn" id="addRowBtn">+ Thêm dòng</button>
+                <button type="button" class="btn primary" id="saveEntriesBtn">💾 Lưu phiếu ca lên Google Sheet</button>
+              </div>
+            </div>
+
+            <datalist id="nvlDatalist"></datalist>
+            <div class="table-wrap">
+              <table class="entry-table">
+                <thead>
+                  <tr>
+                    <th style="width:34%">Tên nguyên liệu / Mã NVL (gõ để tìm nhanh)</th>
+                    <th style="width:11%">Mã NVL</th>
+                    <th style="width:12%">Mảng (Kho)</th>
+                    <th style="width:7%">ĐVT</th>
+                    <th style="width:11%">Loại GD</th>
+                    <th style="width:11%">Số lượng</th>
+                    <th style="width:11%">Ghi chú</th>
+                    <th style="width:3%"></th>
+                  </tr>
+                </thead>
+                <tbody id="entryRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CHẾ ĐỘ 2: NHẬP THEO LIST (TOÀN BỘ NGUYÊN LIỆU) -->
+          <div id="entryListMode" class="hidden">
+            <div class="entry-header">
+              <label>Ngày mặc định
+                <input type="date" id="listDefDate" class="input">
+              </label>
+              <label>Xưởng mặc định
+                <select id="listDefWs">
+                  <option value="F1">F1</option>
+                  <option value="F3">F3</option>
+                  <option value="F4">F4</option>
+                  <option value="F5">F5</option>
+                </select>
+              </label>
+              <label>Ca mặc định
+                <select id="listDefShift">
+                  <option value="Ca 1">Ca 1</option>
+                  <option value="Ca 2">Ca 2</option>
+                </select>
+              </label>
+              <label>Lọc mảng
+                <select id="listDomainFilter">
+                  <option value="all">Tất cả 4 mảng</option>
+                  <option value="Nguyên liệu">Nguyên liệu</option>
+                  <option value="Phụ gia">Phụ gia</option>
+                  <option value="Sản phẩm">Sản phẩm</option>
+                  <option value="Bao bì">Bao bì</option>
+                </select>
+              </label>
+              <label style="flex:1; min-width:160px;">Tìm nhanh trong List
+                <input type="text" id="listSearch" class="input" placeholder="🔍 Gõ tên hoặc mã NVL...">
+              </label>
+              <label style="flex-direction:row; align-items:center; gap:6px; cursor:pointer; padding-bottom:6px;">
+                <input type="checkbox" id="listOnlyFilled"> Chỉ hiện dòng đã nhập
+              </label>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+              <span class="muted small">💡 Dò từ trên xuống và nhập thẳng vào cột <b>Số lượng</b> (bấm <b>Enter</b> để nhảy nhanh xuống dòng kế tiếp). Có thể đổi riêng Ngày / Xưởng / Ca trên từng dòng.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn sm" id="listClearBtn">↺ Xóa nháp</button>
+                <button type="button" class="btn primary" id="saveListBtn">💾 Lưu tất cả dòng đã nhập (<span id="listFilledCount">0</span>)</button>
+              </div>
+            </div>
+            <div class="list-scroll">
+              <table class="list-dt">
+                <thead>
+                  <tr>
+                    <th style="width:40px">#</th>
+                    <th style="width:82px">Mã NVL</th>
+                    <th>Tên nguyên liệu</th>
+                    <th style="width:130px">Ngày</th>
+                    <th style="width:76px">Xưởng</th>
+                    <th style="width:78px">Ca</th>
+                    <th style="width:105px">Loại GD</th>
+                    <th style="width:105px" class="right">Số lượng</th>
+                    <th style="width:140px">Ghi chú</th>
+                  </tr>
+                </thead>
+                <tbody id="listEntryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng đối chiếu & xác nhận -->
+        <div class="card">
+          <div class="card-head">
+            <h3>📋 Danh sách Giao nhận &amp; Đối chiếu Kho</h3>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button class="btn success kho-only hidden" id="bulkConfirmBtn">✅ Xác nhận &amp; Khóa các dòng đã chọn (<span id="selCount">0</span>)</button>
+              <button class="btn sm" id="exportEntriesBtn">⬇ Xuất CSV</button>
+            </div>
+          </div>
+
+          <div id="khoDomainBanner" class="info-box hidden"></div>
+
+          <div class="filters">
+            <label>Từ ngày<input type="date" id="fFromDate" class="input"></label>
+            <label>Đến ngày<input type="date" id="fToDate" class="input"></label>
+            <label>Ca
+              <select id="fShift"><option value="all">Tất cả</option><option value="Ca 1">Ca 1</option><option value="Ca 2">Ca 2</option></select>
+            </label>
+            <label>Xưởng
+              <select id="fWorkshop"><option value="all">Tất cả</option><option value="F1">F1</option><option value="F3">F3</option><option value="F4">F4</option><option value="F5">F5</option></select>
+            </label>
+            <label>Mảng phụ trách
+              <select id="fDomain">
+                <option value="all">Tất cả 4 mảng</option>
+                <option value="Nguyên liệu">Nguyên liệu</option>
+                <option value="Phụ gia">Phụ gia</option>
+                <option value="Sản phẩm">Sản phẩm</option>
+                <option value="Bao bì">Bao bì</option>
+              </select>
+            </label>
+            <label>Trạng thái
+              <select id="fStatus">
+                <option value="all">Tất cả</option>
+                <option value="Chờ xác nhận">⏳ Chờ xác nhận</option>
+                <option value="Đã khóa">🔒 Đã khóa</option>
+                <option value="req">🔄 Đang chờ đồng ý sửa</option>
+              </select>
+            </label>
+            <label style="flex:1; min-width:170px;">Tìm kiếm
+              <input type="text" id="fSearch" class="input" placeholder="🔍 Mã NVL, tên nguyên liệu...">
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th style="width:30px"><input type="checkbox" id="chkAll"></th>
+                  <th>Ngày / Ca</th>
+                  <th>Xưởng</th>
+                  <th>Mã NVL</th>
+                  <th>Tên nguyên liệu</th>
+                  <th>Mảng</th>
+                  <th class="right">Số lượng</th>
+                  <th>Trạng thái &amp; Khóa</th>
+                  <th>Ghi chú / Đề xuất sửa</th>
+                  <th class="right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: TỔNG HỢP NGÀY / THÁNG ============ -->
+      <section id="tab-summary" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>📊 Tổng hợp nhận Nguyên liệu theo Xưởng (F1 · F3 · F4 · F5) &amp; Cả Xí nghiệp</h3>
+            <div class="seg" id="sumModeSeg">
+              <button data-mode="day" class="active">Theo Ngày (tách Ca 1 / Ca 2)</button>
+              <button data-mode="month">Bảng ngang theo Tháng (Ngày 1 → 31)</button>
+            </div>
+          </div>
+
+          <!-- Bộ lọc chế độ Ngày -->
+          <div class="filters" id="sumDayFilters">
+            <label>Chọn ngày<input type="date" id="sumDate" class="input"></label>
+            <label>Mảng
+              <select id="sumDomain">
+                <option value="all">Tất cả 4 mảng</option>
+                <option value="Nguyên liệu">Nguyên liệu</option>
+                <option value="Phụ gia">Phụ gia</option>
+                <option value="Sản phẩm">Sản phẩm</option>
+                <option value="Bao bì">Bao bì</option>
+              </select>
+            </label>
+            <label>Chỉ tính dòng đã khóa?
+              <select id="sumOnlyLocked">
+                <option value="no">Tất cả (gồm cả chờ duyệt)</option>
+                <option value="yes">Chỉ dòng Đã khóa</option>
+              </select>
+            </label>
+            <button class="btn sm" id="exportSumDayBtn" style="margin-top:16px">⬇ Xuất CSV ngày</button>
+          </div>
+
+          <!-- Bộ lọc chế độ Tháng -->
+          <div class="filters hidden" id="sumMonthFilters">
+            <label>Chọn tháng<input type="month" id="sumMonth" class="input"></label>
+            <label>Phạm vi xưởng
+              <select id="sumMonthWs">
+                <option value="ALL">Tổng cả Xí nghiệp (F1+F3+F4+F5)</option>
+                <option value="F1">Chỉ Xưởng F1</option>
+                <option value="F3">Chỉ Xưởng F3</option>
+                <option value="F4">Chỉ Xưởng F4</option>
+                <option value="F5">Chỉ Xưởng F5 - Trộn màu</option>
+              </select>
+            </label>
+            <label>Mảng
+              <select id="sumMonthDomain">
+                <option value="all">Tất cả 4 mảng</option>
+                <option value="Nguyên liệu">Nguyên liệu</option>
+                <option value="Phụ gia">Phụ gia</option>
+                <option value="Sản phẩm">Sản phẩm</option>
+                <option value="Bao bì">Bao bì</option>
+              </select>
+            </label>
+            <button class="btn sm" id="exportSumMonthBtn" style="margin-top:16px">⬇ Xuất bảng tháng CSV (Excel)</button>
+          </div>
+
+          <div class="table-wrap" id="summaryTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 3: DANH MỤC NVL ============ -->
+      <section id="tab-catalog" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>🗂️ Danh mục Nguyên liệu đã chuẩn hóa theo Mã hàng hoá MISA</h3>
+            <span class="muted small" id="catStats"></span>
+          </div>
+          <div class="filters">
+            <label>Mảng phụ trách
+              <select id="catDomain">
+                <option value="all">Tất cả 4 mảng</option>
+                <option value="Nguyên liệu">Nguyên liệu</option>
+                <option value="Phụ gia">Phụ gia</option>
+                <option value="Sản phẩm">Sản phẩm</option>
+                <option value="Bao bì">Bao bì</option>
+              </select>
+            </label>
+            <label>Trạng thái mã MISA
+              <select id="catCodeFilter">
+                <option value="all">Tất cả</option>
+                <option value="has">Đã xác định Mã NVL</option>
+                <option value="empty">Chưa có mã (để trống)</option>
+              </select>
+            </label>
+            <label style="flex:1; min-width:200px;">Tìm kiếm
+              <input type="text" id="catSearch" class="input" placeholder="🔍 Mã NVL, tên cũ hoặc tên chuẩn MISA...">
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Mã NVL (MISA)</th>
+                  <th>Tên trên file theo dõi</th>
+                  <th>Mảng phụ trách</th>
+                  <th>Tên chuẩn theo MISA</th>
+                  <th>ĐVT</th>
+                  <th>Ghi chú đối chiếu</th>
+                </tr>
+              </thead>
+              <tbody id="catalogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 4: LỊCH SỬ KHÓA & SỬA ============ -->
+      <section id="tab-logs" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>📜 Nhật ký Kiểm toán (Lịch sử Nhập · Xác nhận Khóa · Mở khóa Sửa)</h3>
+            <span class="muted small">Lưu vết bất biến trên tab LICH_SU_SUA của Google Sheets</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th>Thời điểm</th>
+                  <th>Ngày / Ca / Xưởng</th>
+                  <th>Mã &amp; Tên NVL</th>
+                  <th>Mảng</th>
+                  <th>Hành động</th>
+                  <th class="right">SL cũ</th>
+                  <th class="right">SL mới</th>
+                  <th>Lý do / Ghi chú</th>
+                  <th>Người thực hiện</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 5: PHÂN QUYỀN (ADMIN) ============ -->
+      <section id="tab-users" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>👥 Quản lý Phân quyền Tài khoản (Xí nghiệp &amp; 4 Thủ kho)</h3>
+            <button class="btn primary sm" id="addUserBtn">+ Thêm / Cập nhật tài khoản</button>
+          </div>
+          <div class="info-box">
+            <b>Quy tắc phân quyền:</b>
+            <b>Xí nghiệp (1–2 tài khoản)</b> chỉ nhập số liệu &amp; duyệt đề xuất sửa từ Kho.
+            <b>Bộ phận Kho (3–4 tài khoản)</b> mỗi thủ kho gắn 1 mảng (<code>Nguyên liệu</code>, <code>Phụ gia</code>, <code>Sản phẩm</code>, <code>Bao bì</code>) và chỉ được Xác nhận/Khóa đúng mảng mình phụ trách.
+          </div>
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Họ tên</th>
+                  <th>Bộ phận / Quyền</th>
+                  <th>Mảng phụ trách</th>
+                  <th>Trạng thái</th>
+                  <th class="right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ MODAL CHUNG ============ -->
+  <div id="modalBg" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button class="btn sm" id="modalCloseBtn">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+/**
+ * JsCore.html — Gọi API (tương thích cả Google Apps Script & Local server.js),
+ * quản lý phiên đăng nhập, trạng thái ứng dụng và các hàm tiện ích.
+ */
+const APP = {
+  token: null,
+  user: null,
+  catalog: [],
+  records: [],
+  logs: [],
+  users: [],
+  links: {},
+  sumMode: 'day',
+  entryMode: 'row',
+  listDraft: {},
+  selectedIds: new Set()
+};
+
+const STORAGE_KEY = 'dcnvl_token_v1';
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function fmtNum(n) {
+  if (n === null || n === undefined || n === '' || isNaN(Number(n))) return '';
+  const v = Math.round(Number(n) * 1000) / 1000;
+  return v === 0 ? '0' : v.toLocaleString('vi-VN', { maximumFractionDigits: 3 });
+}
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
+function monthISO() {
+  return todayISO().slice(0, 7);
+}
+
+function roleLabel(role, domain) {
+  if (role === 'admin') return 'Quản trị viên';
+  if (role === 'xi_nghiep') return 'Xí nghiệp (Nhập liệu)';
+  if (role === 'kho') return 'Thủ kho · ' + (domain || 'Tất cả');
+  return 'Chỉ xem';
+}
+
+function canKhoManage(domain) {
+  if (!APP.user) return false;
+  if (APP.user.role === 'admin') return true;
+  if (APP.user.role !== 'kho') return false;
+  if (!APP.user.domain || APP.user.domain === 'Tất cả') return true;
+  return APP.user.domain.split(',').map(s => s.trim().toLowerCase()).includes(String(domain || '').trim().toLowerCase());
+}
+
+/**
+ * Gọi backend: tự động phát hiện chạy trên Google Apps Script hay chạy local server.js
+ */
+function callApi(fnName, ...args) {
+  return new Promise((resolve, reject) => {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))
+        [fnName](...args);
+    } else {
+      fetch('/api/' + fnName, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(args)
+      })
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.error) reject(new Error(d.error));
+        else resolve(d ? d.result : null);
+      })
+      .catch(err => reject(err));
+    }
+  });
+}
+
+let toastTimer = null;
+function showToast(msg, type) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast ' + (type || '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function setSync(loading, text) {
+  const box = $('#syncInfo');
+  box.classList.toggle('loading', !!loading);
+  $('#syncText').textContent = text || (loading ? 'Đang đồng bộ…' : 'Đã đồng bộ ' + new Date().toLocaleTimeString('vi-VN'));
+}
+
+function showError(msg) {
+  const bar = $('#errorBar');
+  if (!msg) { bar.classList.add('hidden'); return; }
+  bar.textContent = msg;
+  bar.classList.remove('hidden');
+}
+
+function openModal(title, bodyHtml, footHtml) {
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = bodyHtml;
+  $('#modalFoot').innerHTML = footHtml;
+  $('#modalBg').classList.remove('hidden');
+}
+
+function closeModal() {
+  $('#modalBg').classList.add('hidden');
+}
+
+function downloadCSV(filename, rows) {
+  const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* ------------------------------------------------------------------------ */
+/*  BOOT & AUTH                                                              */
+/* ------------------------------------------------------------------------ */
+async function initApp() {
+  const isLocal = (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+  if (isLocal) {
+    $('#loginHint').innerHTML =
+      '<b>Chế độ thử nghiệm Local:</b><br>' +
+      '• Admin: <code>admin@congty.com</code> / <code>123</code><br>' +
+      '• Xí nghiệp: <code>xinghiep1@congty.com</code> / <code>123</code><br>' +
+      '• Thủ kho NL: <code>kho.nguyenlieu@congty.com</code> / <code>123</code><br>' +
+      '• Thủ kho PG: <code>kho.phugia@congty.com</code> / <code>123</code><br>' +
+      '• Thủ kho SP: <code>kho.sanpham@congty.com</code> / <code>123</code><br>' +
+      '• Thủ kho BB: <code>kho.baobi@congty.com</code> / <code>123</code>';
+  }
+
+  bindGlobalEvents();
+
+  const savedToken = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+  if (savedToken) {
+    try {
+      const me = await callApi('apiMe', savedToken);
+      APP.token = savedToken;
+      APP.user = me;
+      await enterApp();
+      return;
+    } catch (e) {
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+    }
+  }
+  $('#loginView').classList.remove('hidden');
+  $('#appView').classList.add('hidden');
+}
+
+async function enterApp() {
+  $('#loginView').classList.add('hidden');
+  $('#appView').classList.remove('hidden');
+
+  const u = APP.user;
+  $('#userName').textContent = u.name;
+  $('#userRoleTag').textContent = u.role === 'kho' ? ('Kho: ' + u.domain) : (u.role === 'xi_nghiep' ? 'Xí nghiệp' : 'Admin');
+  $('#ddName').textContent = u.name;
+  $('#ddEmail').textContent = u.email;
+  $('#ddRole').textContent = roleLabel(u.role, u.domain);
+
+  // Ẩn/hiện theo quyền
+  $$('.admin-only').forEach(el => el.classList.toggle('hidden', u.role !== 'admin'));
+  $$('.xn-only').forEach(el => el.classList.toggle('hidden', u.role !== 'xi_nghiep' && u.role !== 'admin'));
+  $$('.kho-only').forEach(el => el.classList.toggle('hidden', u.role !== 'kho' && u.role !== 'admin'));
+
+  // Banner mảng phụ trách cho thủ kho + tự chọn sẵn bộ lọc mảng
+  const banner = $('#khoDomainBanner');
+  if (u.role === 'kho') {
+    banner.innerHTML = '🔐 Bạn đang đăng nhập với quyền <b>Thủ kho phụ trách mảng: ' + esc(u.domain) + '</b>. Bạn chỉ có thể bấm <b>Xác nhận &amp; Khóa</b> hoặc duyệt sửa đối với các mặt hàng thuộc mảng này.';
+    banner.classList.remove('hidden');
+    if (u.domain && u.domain !== 'Tất cả') $('#fDomain').value = u.domain;
+  } else {
+    banner.classList.add('hidden');
+    $('#fDomain').value = 'all';
+  }
+
+  // Khởi tạo ngày mặc định
+  const today = todayISO();
+  const firstDay = today.slice(0, 8) + '01';
+  if (!$('#inDate').value) $('#inDate').value = today;
+  if (!$('#listDefDate').value) $('#listDefDate').value = today;
+  if (!$('#fFromDate').value) $('#fFromDate').value = firstDay;
+  if (!$('#fToDate').value) $('#fToDate').value = today;
+  if (!$('#sumDate').value) $('#sumDate').value = today;
+  if (!$('#sumMonth').value) $('#sumMonth').value = monthISO();
+
+  await refreshData();
+  if ($('#entryRows').children.length === 0) addEntryRow();
+}
+
+async function refreshData() {
+  setSync(true, 'Đang tải dữ liệu…');
+  showError('');
+  try {
+    const res = await callApi('apiGetData', APP.token);
+    APP.catalog = res.catalog || [];
+    APP.records = res.records || [];
+    APP.logs = res.logs || [];
+    APP.users = res.users || [];
+    APP.links = res.links || {};
+    APP.selectedIds.clear();
+
+    if (APP.links.mainSheet) $('#linkMainSheet').href = APP.links.mainSheet;
+    if (APP.links.catalogSheet) $('#linkCatalogSheet').href = APP.links.catalogSheet;
+
+    rebuildDatalist();
+    renderAll();
+    setSync(false);
+  } catch (err) {
+    if (String(err.message).includes('SESSION_EXPIRED')) {
+      doLogout();
+      return;
+    }
+    setSync(false, 'Lỗi đồng bộ');
+    showError('Không tải được dữ liệu: ' + err.message);
+  }
+}
+
+function doLogout() {
+  if (APP.token) callApi('apiLogout', APP.token).catch(() => {});
+  APP.token = null; APP.user = null;
+  localStorage.removeItem(STORAGE_KEY);
+  sessionStorage.removeItem(STORAGE_KEY);
+  $('#appView').classList.add('hidden');
+  $('#loginView').classList.remove('hidden');
+}
+
+function bindGlobalEvents() {
+  $('#loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('#loginBtn');
+    const errEl = $('#loginError');
+    errEl.textContent = '';
+    btn.disabled = true; btn.textContent = 'Đang đăng nhập…';
+    try {
+      const email = $('#loginEmail').value.trim();
+      const pw = $('#loginPassword').value;
+      const res = await callApi('apiLogin', email, pw);
+      APP.token = res.token;
+      APP.user = res.user;
+      if ($('#loginRemember').checked) localStorage.setItem(STORAGE_KEY, res.token);
+      else sessionStorage.setItem(STORAGE_KEY, res.token);
+      await enterApp();
+    } catch (err) {
+      errEl.textContent = err.message;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Đăng nhập';
+    }
+  });
+
+  // Tabs
+  $$('#tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('#tabs button').forEach(b => b.classList.remove('active'));
+      $$('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('#tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'summary') renderSummary();
+    });
+  });
+
+  // User dropdown
+  $('#userBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    $('#userDropdown').classList.toggle('hidden');
+  });
+  document.addEventListener('click', () => $('#userDropdown').classList.add('hidden'));
+  $('#logoutBtn').addEventListener('click', doLogout);
+  $('#refreshBtn').addEventListener('click', refreshData);
+  $('#modalCloseBtn').addEventListener('click', closeModal);
+  $('#modalBg').addEventListener('click', (e) => { if (e.target.id === 'modalBg') closeModal(); });
+
+  // Đổi mật khẩu
+  $('#pwBtn').addEventListener('click', () => {
+    openModal('🔑 Đổi mật khẩu',
+      '<label>Mật khẩu hiện tại<input type="password" id="mOldPw" class="input"></label>' +
+      '<label>Mật khẩu mới (từ 6 ký tự)<input type="password" id="mNewPw" class="input"></label>' +
+      '<div id="mErr" class="form-error"></div>',
+      '<button class="btn" onclick="closeModal()">Hủy</button>' +
+      '<button class="btn primary" id="mSavePwBtn">Lưu mật khẩu</button>'
+    );
+    $('#mSavePwBtn').onclick = async () => {
+      try {
+        await callApi('apiChangePassword', APP.token, $('#mOldPw').value, $('#mNewPw').value);
+        closeModal();
+        showToast('Đã đổi mật khẩu thành công!', 'ok');
+      } catch (err) {
+        $('#mErr').textContent = err.message;
+      }
+    };
+  });
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+
+  <script>
+/**
+ * JsViews.html — Giao diện Nhập liệu theo ca, Đối chiếu & Khóa Kho,
+ * Đề xuất/Duyệt sửa 2 chiều, Tổng hợp Ngày/Tháng, Danh mục MISA, Audit Log, Phân quyền.
+ */
+
+function renderAll() {
+  renderKPIs();
+  renderRecords();
+  renderSummary();
+  renderCatalog();
+  renderLogs();
+  if (APP.entryMode === 'list') renderListEntry();
+  if (APP.user && APP.user.role === 'admin') renderUsers();
+}
+
+/* ------------------------------------------------------------------------ */
+/*  1. FORM NHẬP LIỆU THEO CA (XÍ NGHIỆP)                                   */
+/* ------------------------------------------------------------------------ */
+function rebuildDatalist() {
+  const dom = $('#inDomainFilter').value;
+  const list = APP.catalog.filter(c => dom === 'all' || c.domain === dom);
+  $('#nvlDatalist').innerHTML = list.map(c => {
+    const label = (c.code ? '[' + c.code + '] ' : '') + c.name;
+    return '<option value="' + esc(c.name) + '">' + esc(label + ' · ' + c.domain) + '</option>';
+  }).join('');
+}
+
+function addEntryRow() {
+  const tr = document.createElement('tr');
+  tr.innerHTML =
+    '<td><input type="text" class="input r-name" list="nvlDatalist" placeholder="Gõ tên hoặc mã NVL..."></td>' +
+    '<td><input type="text" class="input r-code mono" readonly tabindex="-1" style="background:#f8fafc"></td>' +
+    '<td><select class="r-domain"><option>Nguyên liệu</option><option>Phụ gia</option><option>Sản phẩm</option><option>Bao bì</option></select></td>' +
+    '<td><input type="text" class="input r-unit" value="Tấn"></td>' +
+    '<td><select class="r-type"><option value="Nhận">Nhận</option><option value="Trả kho">Trả kho (-)</option><option value="Điều chỉnh">Điều chỉnh</option></select></td>' +
+    '<td><input type="number" step="any" class="input r-qty right" placeholder="0"></td>' +
+    '<td><input type="text" class="input r-note" placeholder="Ghi chú..."></td>' +
+    '<td class="center"><button type="button" class="btn sm r-del" title="Xóa dòng">✕</button></td>';
+
+  const nameInput = tr.querySelector('.r-name');
+  nameInput.addEventListener('change', () => {
+    const val = nameInput.value.trim();
+    const found = APP.catalog.find(c => c.name === val || (c.code && c.code === val));
+    if (found) {
+      nameInput.value = found.name;
+      tr.querySelector('.r-code').value = found.code || '';
+      tr.querySelector('.r-domain').value = found.domain || 'Nguyên liệu';
+      tr.querySelector('.r-unit').value = found.unit || 'Tấn';
+    }
+  });
+  tr.querySelector('.r-del').addEventListener('click', () => {
+    if ($('#entryRows').children.length > 1) tr.remove();
+    else {
+      tr.querySelectorAll('input').forEach(i => i.value = i.classList.contains('r-unit') ? 'Tấn' : '');
+    }
+  });
+  $('#entryRows').appendChild(tr);
+}
+
+async function saveEntries() {
+  const date = $('#inDate').value;
+  const shift = $('#inShift').value;
+  const workshop = $('#inWorkshop').value;
+  const rows = Array.from($('#entryRows').children);
+  const payload = [];
+
+  for (let i = 0; i < rows.length; i++) {
+    const tr = rows[i];
+    const itemName = tr.querySelector('.r-name').value.trim();
+    const qtyRaw = tr.querySelector('.r-qty').value.trim();
+    if (!itemName && !qtyRaw) continue;
+    if (!itemName || !qtyRaw || Number(qtyRaw) === 0) {
+      showToast('Dòng ' + (i + 1) + ': Vui lòng nhập đủ tên nguyên liệu và số lượng khác 0.', 'err');
+      return;
+    }
+    payload.push({
+      date, shift, workshop,
+      itemCode: tr.querySelector('.r-code').value.trim(),
+      itemName,
+      domain: tr.querySelector('.r-domain').value,
+      unit: tr.querySelector('.r-unit').value.trim() || 'Tấn',
+      txType: tr.querySelector('.r-type').value,
+      qty: Number(qtyRaw),
+      note: tr.querySelector('.r-note').value.trim()
+    });
+  }
+
+  if (payload.length === 0) {
+    showToast('Chưa có dòng nguyên liệu nào để lưu.', 'err');
+    return;
+  }
+
+  const btn = $('#saveEntriesBtn');
+  btn.disabled = true; btn.textContent = 'Đang lưu…';
+  try {
+    await callApi('apiAddEntries', APP.token, payload);
+    $('#entryRows').innerHTML = '';
+    addEntryRow();
+    showToast('Đã lưu ' + payload.length + ' dòng giao nhận cho ' + workshop + ' (' + shift + ')!', 'ok');
+    await refreshData();
+  } catch (err) {
+    showToast('Lỗi: ' + err.message, 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = '💾 Lưu phiếu ca lên Google Sheet';
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/*  2. KPI & DANH SÁCH ĐỐI CHIẾU                                            */
+/* ------------------------------------------------------------------------ */
+function getFilteredRecords() {
+  const from = $('#fFromDate').value;
+  const to = $('#fToDate').value;
+  const shift = $('#fShift').value;
+  const ws = $('#fWorkshop').value;
+  const dom = $('#fDomain').value;
+  const st = $('#fStatus').value;
+  const q = $('#fSearch').value.trim().toLowerCase();
+
+  return APP.records.filter(r => {
+    if (from && r.date < from) return false;
+    if (to && r.date > to) return false;
+    if (shift !== 'all' && r.shift !== shift) return false;
+    if (ws !== 'all' && r.workshop !== ws) return false;
+    if (dom !== 'all' && r.domain !== dom) return false;
+    if (st === 'req') {
+      if (r.status !== 'Chờ Kho đồng ý sửa' && r.status !== 'Chờ XN đồng ý sửa') return false;
+    } else if (st !== 'all' && r.status !== st) return false;
+    if (q) {
+      const hay = (r.itemCode + ' ' + r.itemName + ' ' + r.note + ' ' + r.id).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderKPIs() {
+  const all = APP.records;
+  const pending = all.filter(r => r.status === 'Chờ xác nhận');
+  const locked = all.filter(r => r.status === 'Đã khóa');
+  const reqs = all.filter(r => r.status === 'Chờ Kho đồng ý sửa' || r.status === 'Chờ XN đồng ý sửa');
+
+  // Đếm badge số việc cần xử lý của chính user hiện tại
+  let myTodo = 0;
+  if (APP.user) {
+    if (APP.user.role === 'kho') {
+      myTodo = pending.filter(r => canKhoManage(r.domain)).length +
+               all.filter(r => r.status === 'Chờ Kho đồng ý sửa' && canKhoManage(r.domain)).length;
+    } else if (APP.user.role === 'xi_nghiep') {
+      myTodo = all.filter(r => r.status === 'Chờ XN đồng ý sửa').length;
+    } else if (APP.user.role === 'admin') {
+      myTodo = pending.length + reqs.length;
+    }
+  }
+  $('#pendingBadge').textContent = myTodo > 0 ? myTodo : '';
+
+  const today = todayISO();
+  const todayCount = all.filter(r => r.date === today).length;
+
+  $('#kpiBar').innerHTML =
+    '<div class="kpi"><div class="k-label">Tổng phiếu giao nhận</div><div class="k-val">' + all.length + '</div><div class="k-sub">Hôm nay: ' + todayCount + ' dòng</div></div>' +
+    '<div class="kpi warn"><div class="k-label">⏳ Chờ Kho xác nhận</div><div class="k-val">' + pending.length + '</div><div class="k-sub">Chưa khóa số liệu</div></div>' +
+    '<div class="kpi success"><div class="k-label">🔒 Đã xác nhận &amp; Khóa</div><div class="k-val">' + locked.length + '</div><div class="k-sub">2 bên đã đối chiếu khớp</div></div>' +
+    '<div class="kpi purple"><div class="k-label">🔄 Đang chờ đồng ý sửa</div><div class="k-val">' + reqs.length + '</div><div class="k-sub">Cần sự đồng ý của bên còn lại</div></div>';
+}
+
+function renderRecords() {
+  const list = getFilteredRecords();
+  const tbody = $('#recordsBody');
+  const u = APP.user || {};
+
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="10" class="center muted" style="padding:26px">Chưa có dòng giao nhận nào khớp bộ lọc.</td></tr>';
+    updateSelCount();
+    return;
+  }
+
+  tbody.innerHTML = list.map(r => {
+    const isPending = r.status === 'Chờ xác nhận';
+    const isLocked = r.status === 'Đã khóa';
+    const isReqKho = r.status === 'Chờ Kho đồng ý sửa';
+    const isReqXN = r.status === 'Chờ XN đồng ý sửa';
+    const canKho = canKhoManage(r.domain);
+
+    // Checkbox chỉ cho chọn dòng Chờ xác nhận thuộc mảng của thủ kho
+    const canSelect = isPending && (u.role === 'admin' || (u.role === 'kho' && canKho));
+    const checked = APP.selectedIds.has(r.id) ? 'checked' : '';
+
+    // Cột trạng thái
+    let stHtml = '';
+    if (isPending) {
+      stHtml = '<span class="pill pending">⏳ Chờ xác nhận</span><div class="small muted">Nhập: ' + esc(r.createdBy.split(' (')[0]) + '</div>';
+    } else if (isLocked) {
+      stHtml = '<span class="pill locked">🔒 Đã khóa</span><div class="small muted">Kho: ' + esc((r.confirmedBy || '').split(' (')[0]) + '<br>' + esc(r.lockedAt) + '</div>';
+    } else {
+      stHtml = '<span class="pill req">🔄 ' + esc(r.status) + '</span><div class="small muted">Đề xuất: ' + esc((r.editReqBy || '').split(' (')[0]) + '</div>';
+    }
+
+    // Cột ghi chú / đề xuất sửa
+    let noteHtml = esc(r.note || '');
+    if (r.txType && r.txType !== 'Nhận') {
+      noteHtml = '<span class="pill" style="background:#fee2e2;color:#b91c1c">' + esc(r.txType) + '</span> ' + noteHtml;
+    }
+    if (isReqKho || isReqXN) {
+      noteHtml += '<div style="margin-top:4px;padding:5px 7px;background:#f3e8ff;border-radius:6px;font-size:12px;">' +
+        '<b>Đề xuất đổi SL:</b> ' + fmtNum(r.qty) + ' ➔ <b style="color:#6d28d9">' + fmtNum(r.proposedQty) + '</b><br>' +
+        '<b>Lý do:</b> ' + esc(r.editReason) + '</div>';
+    }
+
+    // Cột thao tác theo đúng phân quyền & trạng thái
+    let actions = '';
+    if (isPending) {
+      if (u.role === 'kho' && canKho || u.role === 'admin') {
+        actions += '<button class="btn sm success" onclick="confirmOne(\'' + esc(r.id) + '\')">✅ Xác nhận &amp; Khóa</button> ';
+      }
+      if (u.role === 'xi_nghiep' || u.role === 'admin') {
+        actions += '<button class="btn sm" onclick="openEditPending(\'' + esc(r.id) + '\')">✏️ Sửa</button> ';
+        actions += '<button class="btn sm danger" onclick="deletePending(\'' + esc(r.id) + '\')">🗑️</button>';
+      }
+    } else if (isLocked) {
+      // Đã khóa: KHÔNG cho sửa trực tiếp, chỉ cho Đề xuất sửa (XN hoặc Thủ kho đúng mảng)
+      if (u.role === 'xi_nghiep' || u.role === 'admin' || (u.role === 'kho' && canKho)) {
+        actions += '<button class="btn sm warn" onclick="openRequestEdit(\'' + esc(r.id) + '\')">📝 Đề xuất sửa</button>';
+      } else {
+        actions += '<span class="muted small">🔒 Chỉ xem</span>';
+      }
+    } else if (isReqKho) {
+      // XN yêu cầu -> Kho đúng mảng (hoặc Admin) mới được Đồng ý / Từ chối
+      if ((u.role === 'kho' && canKho) || u.role === 'admin') {
+        actions += '<button class="btn sm success" onclick="openResolveEdit(\'' + esc(r.id) + '\', true)">✅ Đồng ý &amp; Khóa lại</button> ';
+        actions += '<button class="btn sm danger" onclick="openResolveEdit(\'' + esc(r.id) + '\', false)">✕ Từ chối</button>';
+      } else {
+        actions += '<span class="muted small">Đang chờ Kho (' + esc(r.domain) + ') duyệt</span>';
+      }
+    } else if (isReqXN) {
+      // Kho yêu cầu -> XN (hoặc Admin) mới được Đồng ý / Từ chối
+      if (u.role === 'xi_nghiep' || u.role === 'admin') {
+        actions += '<button class="btn sm success" onclick="openResolveEdit(\'' + esc(r.id) + '\', true)">✅ Đồng ý &amp; Khóa lại</button> ';
+        actions += '<button class="btn sm danger" onclick="openResolveEdit(\'' + esc(r.id) + '\', false)">✕ Từ chối</button>';
+      } else {
+        actions += '<span class="muted small">Đang chờ Xí nghiệp duyệt</span>';
+      }
+    }
+
+    const rowCls = (isReqKho || isReqXN) ? 'row-req' : (isLocked ? 'row-locked' : '');
+    const qtyCls = r.qty < 0 ? 'qty-neg' : 'qty-pos';
+
+    return '<tr class="' + rowCls + '">' +
+      '<td>' + (canSelect ? '<input type="checkbox" class="row-chk" data-id="' + esc(r.id) + '" ' + checked + '>' : '') + '</td>' +
+      '<td><b>' + esc(r.date) + '</b><div class="small muted">' + esc(r.shift) + '</div></td>' +
+      '<td><span class="pill ws">' + esc(r.workshop) + '</span></td>' +
+      '<td class="mono">' + (r.itemCode ? esc(r.itemCode) : '<span class="muted">—</span>') + '</td>' +
+      '<td><b>' + esc(r.itemName) + '</b></td>' +
+      '<td><span class="pill domain">' + esc(r.domain) + '</span></td>' +
+      '<td class="right ' + qtyCls + '">' + fmtNum(r.qty) + ' <span class="small muted">' + esc(r.unit) + '</span></td>' +
+      '<td>' + stHtml + '</td>' +
+      '<td>' + noteHtml + '</td>' +
+      '<td class="right" style="white-space:nowrap">' + actions + '</td>' +
+    '</tr>';
+  }).join('');
+
+  $$('.row-chk').forEach(chk => {
+    chk.addEventListener('change', () => {
+      if (chk.checked) APP.selectedIds.add(chk.dataset.id);
+      else APP.selectedIds.delete(chk.dataset.id);
+      updateSelCount();
+    });
+  });
+  updateSelCount();
+}
+
+function updateSelCount() {
+  const n = APP.selectedIds.size;
+  $('#selCount').textContent = n;
+  $('#bulkConfirmBtn').disabled = n === 0;
+}
+
+/* --- CÁC HÀNH ĐỘNG ĐỐI CHIẾU & KHÓA --- */
+async function confirmOne(id) {
+  const r = APP.records.find(x => x.id === id);
+  if (!r) return;
+  if (!confirm('Xác nhận khớp & KHÓA số liệu:\n' + r.itemName + ' (' + r.workshop + ' - ' + r.shift + '): ' + fmtNum(r.qty) + ' ' + r.unit + '?\n\nSau khi khóa, cả 2 bộ phận đều không thể tự ý chỉnh sửa!')) return;
+  try {
+    await callApi('apiConfirmEntries', APP.token, [id]);
+    showToast('Đã xác nhận & khóa số liệu!', 'ok');
+    await refreshData();
+  } catch (err) { showToast('Lỗi: ' + err.message, 'err'); }
+}
+
+async function confirmBulk() {
+  const ids = Array.from(APP.selectedIds);
+  if (!ids.length) return;
+  if (!confirm('Xác nhận & KHÓA ' + ids.length + ' dòng giao nhận đã chọn?\nSau khi khóa sẽ không thể tự ý chỉnh sửa.')) return;
+  try {
+    const res = await callApi('apiConfirmEntries', APP.token, ids);
+    showToast('Đã xác nhận & khóa ' + res.count + ' dòng!', 'ok');
+    await refreshData();
+  } catch (err) { showToast('Lỗi: ' + err.message, 'err'); }
+}
+
+function openEditPending(id) {
+  const r = APP.records.find(x => x.id === id);
+  if (!r) return;
+  openModal('✏️ Sửa số liệu (Chưa khóa)',
+    '<div class="info-box"><b>' + esc(r.itemName) + '</b><br>' + esc(r.date) + ' · ' + esc(r.shift) + ' · Xưởng ' + esc(r.workshop) + '</div>' +
+    '<label>Loại giao dịch<select id="mEditType"><option ' + (r.txType === 'Nhận' ? 'selected' : '') + '>Nhận</option><option ' + (r.txType === 'Trả kho' ? 'selected' : '') + '>Trả kho</option><option ' + (r.txType === 'Điều chỉnh' ? 'selected' : '') + '>Điều chỉnh</option></select></label>' +
+    '<label>Số lượng (' + esc(r.unit) + ')<input type="number" step="any" id="mEditQty" class="input" value="' + esc(r.qty) + '"></label>' +
+    '<label>Ghi chú<input type="text" id="mEditNote" class="input" value="' + esc(r.note) + '"></label>' +
+    '<div id="mErr" class="form-error"></div>',
+    '<button class="btn" onclick="closeModal()">Hủy</button><button class="btn primary" id="mSaveBtn">Lưu thay đổi</button>'
+  );
+  $('#mSaveBtn').onclick = async () => {
+    try {
+      await callApi('apiEditPending', APP.token, id, {
+        txType: $('#mEditType').value,
+        qty: Number($('#mEditQty').value),
+        note: $('#mEditNote').value
+      });
+      closeModal();
+      showToast('Đã cập nhật dòng chờ xác nhận!', 'ok');
+      await refreshData();
+    } catch (err) { $('#mErr').textContent = err.message; }
+  };
+}
+
+async function deletePending(id) {
+  if (!confirm('Xóa dòng chờ xác nhận này?')) return;
+  try {
+    await callApi('apiDeletePending', APP.token, id);
+    showToast('Đã xóa dòng!', 'ok');
+    await refreshData();
+  } catch (err) { showToast('Lỗi: ' + err.message, 'err'); }
+}
+
+function openRequestEdit(id) {
+  const r = APP.records.find(x => x.id === id);
+  if (!r) return;
+  const targetSide = (APP.user.role === 'kho') ? 'Xí nghiệp' : ('Thủ kho mảng ' + r.domain);
+  openModal('📝 Đề xuất mở khóa & chỉnh sửa số liệu',
+    '<div class="info-box">Dữ liệu hiện đang <b>🔒 ĐÃ KHÓA</b>.<br>Sau khi gửi đề xuất, cần <b>' + esc(targetSide) + '</b> bấm <b>Đồng ý</b> thì số lượng mới sẽ được cập nhật và <b>tự động khóa lại ngay</b>.</div>' +
+    '<p class="small"><b>Mặt hàng:</b> ' + esc(r.itemName) + ' (' + esc(r.date) + ' · ' + esc(r.shift) + ' · ' + esc(r.workshop) + ')<br><b>Số lượng hiện tại:</b> ' + fmtNum(r.qty) + ' ' + esc(r.unit) + '</p>' +
+    '<label>Số lượng mới đề xuất (' + esc(r.unit) + ')<input type="number" step="any" id="mPropQty" class="input" value="' + esc(r.qty) + '"></label>' +
+    '<label>Lý do chỉnh sửa (bắt buộc)<textarea id="mReason" rows="3" placeholder="VD: Cân lại thực tế thừa/thiếu, nhầm xưởng..."></textarea></label>' +
+    '<div id="mErr" class="form-error"></div>',
+    '<button class="btn" onclick="closeModal()">Hủy</button><button class="btn warn" id="mSendReqBtn">Gửi đề xuất sửa</button>'
+  );
+  $('#mSendReqBtn').onclick = async () => {
+    try {
+      await callApi('apiRequestEdit', APP.token, id, Number($('#mPropQty').value), $('#mReason').value);
+      closeModal();
+      showToast('Đã gửi đề xuất sửa sang ' + targetSide + '!', 'ok');
+      await refreshData();
+    } catch (err) { $('#mErr').textContent = err.message; }
+  };
+}
+
+function openResolveEdit(id, approve) {
+  const r = APP.records.find(x => x.id === id);
+  if (!r) return;
+  openModal(approve ? '✅ Đồng ý sửa & Tự động Khóa lại' : '❌ Từ chối đề xuất sửa',
+    '<div class="info-box">' +
+      '<b>' + esc(r.itemName) + '</b> (' + esc(r.date) + ' · ' + esc(r.shift) + ' · ' + esc(r.workshop) + ')<br>' +
+      'Số lượng cũ: <b>' + fmtNum(r.qty) + '</b> ➔ Số lượng đề xuất: <b style="color:#6d28d9">' + fmtNum(r.proposedQty) + ' ' + esc(r.unit) + '</b><br>' +
+      'Người đề xuất: ' + esc(r.editReqBy) + '<br>' +
+      'Lý do: ' + esc(r.editReason) +
+    '</div>' +
+    '<label>Ghi chú phản hồi (tuỳ chọn)<input type="text" id="mResNote" class="input" placeholder="' + (approve ? 'VD: Đã đối chiếu lại phiếu cân, đồng ý sửa' : 'VD: Số liệu cũ đã đúng') + '"></label>' +
+    '<div id="mErr" class="form-error"></div>',
+    '<button class="btn" onclick="closeModal()">Hủy</button>' +
+    '<button class="btn ' + (approve ? 'success' : 'danger') + '" id="mConfirmResBtn">' + (approve ? '✅ Đồng ý cập nhật & Khóa lại' : '❌ Từ chối & Giữ nguyên') + '</button>'
+  );
+  $('#mConfirmResBtn').onclick = async () => {
+    try {
+      await callApi('apiResolveEdit', APP.token, id, approve, $('#mResNote').value);
+      closeModal();
+      showToast(approve ? 'Đã cập nhật số lượng mới và KHÓA LẠI!' : 'Đã từ chối đề xuất sửa, giữ nguyên số liệu đã khóa.', 'ok');
+      await refreshData();
+    } catch (err) { $('#mErr').textContent = err.message; }
+  };
+}
+
+/* ------------------------------------------------------------------------ */
+/*  3. TỔNG HỢP NGÀY & BẢNG NGANG THÁNG                                     */
+/* ------------------------------------------------------------------------ */
+function renderSummary() {
+  if (APP.sumMode === 'day') renderSummaryDay();
+  else renderSummaryMonth();
+}
+
+function buildDaySummaryData() {
+  const date = $('#sumDate').value;
+  const dom = $('#sumDomain').value;
+  const onlyLocked = $('#sumOnlyLocked').value === 'yes';
+
+  const map = {};
+  APP.records.forEach(r => {
+    if (date && r.date !== date) return;
+    if (dom !== 'all' && r.domain !== dom) return;
+    if (onlyLocked && r.status !== 'Đã khóa') return;
+    const key = r.itemName;
+    if (!map[key]) {
+      map[key] = {
+        code: r.itemCode, name: r.itemName, domain: r.domain, unit: r.unit,
+        F1_1: 0, F1_2: 0, F3_1: 0, F3_2: 0, F4_1: 0, F4_2: 0, F5_1: 0, F5_2: 0, allLocked: true
+      };
+    }
+    const g = map[key];
+    const k = r.workshop + '_' + (r.shift === 'Ca 2' ? '2' : '1');
+    if (g.hasOwnProperty(k)) g[k] = Math.round((g[k] + r.qty) * 1000) / 1000;
+    if (r.status !== 'Đã khóa') g.allLocked = false;
+  });
+  return Object.values(map).sort((a, b) => a.domain.localeCompare(b.domain) || a.name.localeCompare(b.name));
+}
+
+function renderSummaryDay() {
+  const rows = buildDaySummaryData();
+  const wrap = $('#summaryTableWrap');
+  if (!rows.length) {
+    wrap.innerHTML = '<div class="center muted" style="padding:26px">Chưa có dữ liệu tổng hợp cho ngày ' + esc($('#sumDate').value) + '.</div>';
+    return;
+  }
+  const html =
+    '<table class="dt"><thead>' +
+      '<tr>' +
+        '<th rowspan="2">Mã NVL</th><th rowspan="2">Tên nguyên liệu</th><th rowspan="2">Mảng</th><th rowspan="2">ĐVT</th>' +
+        '<th colspan="3" class="center" style="background:#eff6ff">Xưởng F1</th>' +
+        '<th colspan="3" class="center" style="background:#f0fdf4">Xưởng F3</th>' +
+        '<th colspan="3" class="center" style="background:#fefce8">Xưởng F4</th>' +
+        '<th colspan="3" class="center" style="background:#fdf2f8">Xưởng F5</th>' +
+        '<th rowspan="2" class="right" style="background:#1e3a5f;color:#fff">TỔNG XÍ NGHIỆP</th>' +
+        '<th rowspan="2">Đối chiếu</th>' +
+      '</tr>' +
+      '<tr>' +
+        '<th class="right">Ca 1</th><th class="right">Ca 2</th><th class="right"><b>Tổng</b></th>' +
+        '<th class="right">Ca 1</th><th class="right">Ca 2</th><th class="right"><b>Tổng</b></th>' +
+        '<th class="right">Ca 1</th><th class="right">Ca 2</th><th class="right"><b>Tổng</b></th>' +
+        '<th class="right">Ca 1</th><th class="right">Ca 2</th><th class="right"><b>Tổng</b></th>' +
+      '</tr>' +
+    '</thead><tbody>' +
+    rows.map(g => {
+      const t1 = g.F1_1 + g.F1_2, t3 = g.F3_1 + g.F3_2, t4 = g.F4_1 + g.F4_2, t5 = g.F5_1 + g.F5_2;
+      const tot = t1 + t3 + t4 + t5;
+      const c = v => v ? fmtNum(v) : '<span class="muted">·</span>';
+      return '<tr>' +
+        '<td class="mono">' + esc(g.code || '—') + '</td>' +
+        '<td><b>' + esc(g.name) + '</b></td>' +
+        '<td><span class="pill domain">' + esc(g.domain) + '</span></td>' +
+        '<td>' + esc(g.unit) + '</td>' +
+        '<td class="right">' + c(g.F1_1) + '</td><td class="right">' + c(g.F1_2) + '</td><td class="right"><b>' + c(t1) + '</b></td>' +
+        '<td class="right">' + c(g.F3_1) + '</td><td class="right">' + c(g.F3_2) + '</td><td class="right"><b>' + c(t3) + '</b></td>' +
+        '<td class="right">' + c(g.F4_1) + '</td><td class="right">' + c(g.F4_2) + '</td><td class="right"><b>' + c(t4) + '</b></td>' +
+        '<td class="right">' + c(g.F5_1) + '</td><td class="right">' + c(g.F5_2) + '</td><td class="right"><b>' + c(t5) + '</b></td>' +
+        '<td class="right" style="background:#eff6ff;font-weight:700;color:#1d4ed8">' + fmtNum(tot) + '</td>' +
+        '<td>' + (g.allLocked ? '<span class="pill locked">🔒 Khóa đủ</span>' : '<span class="pill pending">⏳ Chờ duyệt</span>') + '</td>' +
+      '</tr>';
+    }).join('') +
+    '</tbody></table>';
+  wrap.innerHTML = html;
+}
+
+function buildMonthMatrixData() {
+  const ym = $('#sumMonth').value; // YYYY-MM
+  const ws = $('#sumMonthWs').value;
+  const dom = $('#sumMonthDomain').value;
+  const [y, m] = ym.split('-').map(Number);
+  const daysInMonth = new Date(y, m, 0).getDate();
+
+  const map = {};
+  APP.records.forEach(r => {
+    if (!r.date || !r.date.startsWith(ym + '-')) return;
+    if (ws !== 'ALL' && r.workshop !== ws) return;
+    if (dom !== 'all' && r.domain !== dom) return;
+    const day = Number(r.date.slice(8, 10));
+    if (!map[r.itemName]) {
+      map[r.itemName] = { code: r.itemCode, name: r.itemName, domain: r.domain, unit: r.unit, days: {}, total: 0 };
+    }
+    const g = map[r.itemName];
+    g.days[day] = Math.round(((g.days[day] || 0) + r.qty) * 1000) / 1000;
+    g.total = Math.round((g.total + r.qty) * 1000) / 1000;
+  });
+  return { daysInMonth, rows: Object.values(map).sort((a, b) => a.domain.localeCompare(b.domain) || a.name.localeCompare(b.name)) };
+}
+
+function renderSummaryMonth() {
+  const { daysInMonth, rows } = buildMonthMatrixData();
+  const wrap = $('#summaryTableWrap');
+  if (!rows.length) {
+    wrap.innerHTML = '<div class="center muted" style="padding:26px">Chưa có dữ liệu giao nhận trong tháng ' + esc($('#sumMonth').value) + '.</div>';
+    return;
+  }
+  let dayCols = '';
+  for (let d = 1; d <= daysInMonth; d++) dayCols += '<th class="right">' + d + '</th>';
+
+  wrap.innerHTML =
+    '<table class="dt"><thead><tr><th>Mã NVL</th><th>Tên nguyên liệu</th><th>Mảng</th>' + dayCols + '<th class="right" style="background:#1e3a5f;color:#fff">TỔNG THÁNG</th></tr></thead><tbody>' +
+    rows.map(g => {
+      let tds = '';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const v = g.days[d];
+        tds += '<td class="right">' + (v ? fmtNum(v) : '<span class="muted">·</span>') + '</td>';
+      }
+      return '<tr><td class="mono">' + esc(g.code || '—') + '</td><td style="white-space:nowrap"><b>' + esc(g.name) + '</b></td><td><span class="pill domain">' + esc(g.domain) + '</span></td>' +
+        tds + '<td class="right" style="background:#eff6ff;font-weight:700;color:#1d4ed8">' + fmtNum(g.total) + '</td></tr>';
+    }).join('') +
+    '</tbody></table>';
+}
+
+/* ------------------------------------------------------------------------ */
+/*  4. DANH MỤC NVL & AUDIT LOG & PHÂN QUYỀN                                */
+/* ------------------------------------------------------------------------ */
+function renderCatalog() {
+  const dom = $('#catDomain').value;
+  const cf = $('#catCodeFilter').value;
+  const q = $('#catSearch').value.trim().toLowerCase();
+
+  const total = APP.catalog.length;
+  const hasCode = APP.catalog.filter(c => c.code).length;
+  $('#catStats').textContent = 'Tổng: ' + total + ' mặt hàng · Đã xác định mã MISA: ' + hasCode + ' · Để trống: ' + (total - hasCode);
+
+  const list = APP.catalog.filter(c => {
+    if (dom !== 'all' && c.domain !== dom) return false;
+    if (cf === 'has' && !c.code) return false;
+    if (cf === 'empty' && c.code) return false;
+    if (q && !(c.code + ' ' + c.name + ' ' + c.misaName + ' ' + c.note).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  $('#catalogBody').innerHTML = list.map((c, idx) =>
+    '<tr>' +
+      '<td class="muted">' + (idx + 1) + '</td>' +
+      '<td class="mono"><b>' + (c.code ? esc(c.code) : '<span class="muted">—</span>') + '</b></td>' +
+      '<td>' + esc(c.name) + '</td>' +
+      '<td><span class="pill domain">' + esc(c.domain) + '</span></td>' +
+      '<td class="small">' + esc(c.misaName || '') + '</td>' +
+      '<td>' + esc(c.unit) + '</td>' +
+      '<td class="small muted">' + esc(c.note || '') + '</td>' +
+    '</tr>'
+  ).join('');
+}
+
+function renderLogs() {
+  const tbody = $('#logsBody');
+  if (!APP.logs.length) {
+    tbody.innerHTML = '<tr><td colspan="9" class="center muted" style="padding:24px">Chưa có lịch sử thao tác nào.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = APP.logs.map(l =>
+    '<tr>' +
+      '<td class="small mono">' + esc(l.at) + '</td>' +
+      '<td class="small">' + esc(l.date) + ' · ' + esc(l.shift) + ' · <b>' + esc(l.workshop) + '</b></td>' +
+      '<td><span class="mono muted">' + esc(l.itemCode) + '</span> <b>' + esc(l.itemName) + '</b></td>' +
+      '<td><span class="pill domain">' + esc(l.domain) + '</span></td>' +
+      '<td><b>' + esc(l.action) + '</b></td>' +
+      '<td class="right">' + esc(l.oldQty) + '</td>' +
+      '<td class="right"><b>' + esc(l.newQty) + '</b></td>' +
+      '<td class="small">' + esc(l.note) + '</td>' +
+      '<td class="small muted">' + esc(l.by) + '</td>' +
+    '</tr>'
+  ).join('');
+}
+
+function renderUsers() {
+  $('#usersBody').innerHTML = APP.users.map(u =>
+    '<tr>' +
+      '<td class="mono">' + esc(u.email) + '</td>' +
+      '<td><b>' + esc(u.name) + '</b></td>' +
+      '<td>' + esc(roleLabel(u.role, u.domain)) + '</td>' +
+      '<td><span class="pill domain">' + esc(u.domain) + '</span></td>' +
+      '<td>' + (u.active ? '<span class="pill locked">Đang hoạt động</span>' : '<span class="pill pending">Vô hiệu hóa</span>') + '</td>' +
+      '<td class="right"><button class="btn sm" onclick="openUserModal(\'' + esc(u.email) + '\')">✏️ Sửa</button></td>' +
+    '</tr>'
+  ).join('');
+}
+
+function openUserModal(email) {
+  const existing = email ? APP.users.find(u => u.email === email) : null;
+  openModal(existing ? '✏️ Cập nhật tài khoản' : '➕ Thêm tài khoản phân quyền',
+    '<label>Email<input type="email" id="uEmail" class="input" value="' + esc(existing ? existing.email : '') + '" ' + (existing ? 'readonly style="background:#f8fafc"' : '') + '></label>' +
+    '<label>Họ tên<input type="text" id="uName" class="input" value="' + esc(existing ? existing.name : '') + '"></label>' +
+    '<label>Bộ phận / Quyền<select id="uRole">' +
+      '<option value="xi_nghiep" ' + (existing && existing.role === 'xi_nghiep' ? 'selected' : '') + '>Xí nghiệp (Nhập số liệu)</option>' +
+      '<option value="kho" ' + (existing && existing.role === 'kho' ? 'selected' : '') + '>Bộ phận Kho (Xác nhận & Khóa)</option>' +
+      '<option value="admin" ' + (existing && existing.role === 'admin' ? 'selected' : '') + '>Quản trị viên (Admin)</option>' +
+    '</select></label>' +
+    '<label>Mảng phụ trách (áp dụng cho Thủ kho)<select id="uDomain">' +
+      '<option ' + (existing && existing.domain === 'Nguyên liệu' ? 'selected' : '') + '>Nguyên liệu</option>' +
+      '<option ' + (existing && existing.domain === 'Phụ gia' ? 'selected' : '') + '>Phụ gia</option>' +
+      '<option ' + (existing && existing.domain === 'Sản phẩm' ? 'selected' : '') + '>Sản phẩm</option>' +
+      '<option ' + (existing && existing.domain === 'Bao bì' ? 'selected' : '') + '>Bao bì</option>' +
+      '<option ' + (!existing || existing.domain === 'Tất cả' ? 'selected' : '') + '>Tất cả</option>' +
+    '</select></label>' +
+    '<label>Mật khẩu ' + (existing ? '(để trống nếu giữ nguyên)' : '(bắt buộc)') + '<input type="text" id="uPw" class="input" placeholder="Nhập mật khẩu..."></label>' +
+    '<label class="check"><input type="checkbox" id="uActive" ' + (!existing || existing.active ? 'checked' : '') + '> Kích hoạt tài khoản</label>' +
+    '<div id="mErr" class="form-error"></div>',
+    '<button class="btn" onclick="closeModal()">Hủy</button><button class="btn primary" id="mSaveUserBtn">Lưu tài khoản</button>'
+  );
+  $('#mSaveUserBtn').onclick = async () => {
+    try {
+      await callApi('apiSaveUser', APP.token, {
+        email: $('#uEmail').value,
+        name: $('#uName').value,
+        role: $('#uRole').value,
+        domain: $('#uDomain').value,
+        password: $('#uPw').value,
+        active: $('#uActive').checked
+      });
+      closeModal();
+      showToast('Đã lưu thông tin phân quyền!', 'ok');
+      await refreshData();
+    } catch (err) { $('#mErr').textContent = err.message; }
+  };
+}
+
+/* ------------------------------------------------------------------------ */
+/*  1B. NHẬP LIỆU THEO LIST (TOÀN BỘ NGUYÊN LIỆU)                           */
+/* ------------------------------------------------------------------------ */
+function getListDraft(key) {
+  const defDate = $('#listDefDate').value || todayISO();
+  const defWs = $('#listDefWs').value || 'F1';
+  const defShift = $('#listDefShift').value || 'Ca 1';
+  return APP.listDraft[key] || { date: defDate, workshop: defWs, shift: defShift, txType: 'Nhận', qty: '', note: '' };
+}
+
+function updateListFilledCount() {
+  const count = Object.values(APP.listDraft).filter(d => d && d.qty !== '' && !isNaN(Number(d.qty)) && Number(d.qty) !== 0).length;
+  $('#listFilledCount').textContent = count;
+  $('#saveListBtn').disabled = count === 0;
+}
+
+function renderListEntry() {
+  const dom = $('#listDomainFilter').value;
+  const q = $('#listSearch').value.trim().toLowerCase();
+  const onlyFilled = $('#listOnlyFilled').checked;
+  const defDate = $('#listDefDate').value || todayISO();
+  const defWs = $('#listDefWs').value || 'F1';
+  const defShift = $('#listDefShift').value || 'Ca 1';
+
+  const list = APP.catalog.filter((c, idx) => {
+    if (dom !== 'all' && c.domain !== dom) return false;
+    if (q && !(c.code + ' ' + c.name + ' ' + c.misaName).toLowerCase().includes(q)) return false;
+    const key = c.name;
+    const d = APP.listDraft[key];
+    const hasQty = d && d.qty !== '' && !isNaN(Number(d.qty)) && Number(d.qty) !== 0;
+    if (onlyFilled && !hasQty) return false;
+    return true;
+  });
+
+  const tbody = $('#listEntryBody');
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="9" class="center muted" style="padding:24px">Không có mặt hàng nào khớp bộ lọc.</td></tr>';
+    updateListFilledCount();
+    return;
+  }
+
+  tbody.innerHTML = list.map((c, idx) => {
+    const key = c.name;
+    const d = APP.listDraft[key] || { date: defDate, workshop: defWs, shift: defShift, txType: 'Nhận', qty: '', note: '' };
+    const filled = d.qty !== '' && !isNaN(Number(d.qty)) && Number(d.qty) !== 0;
+    return '<tr class="' + (filled ? 'list-filled' : '') + '" data-key="' + esc(key) + '">' +
+      '<td class="muted small">' + (idx + 1) + '</td>' +
+      '<td class="mono small">' + (c.code ? esc(c.code) : '<span class="muted">—</span>') + '</td>' +
+      '<td><b>' + esc(c.name) + '</b> <span class="pill domain">' + esc(c.domain) + '</span> <span class="small muted">(' + esc(c.unit) + ')</span></td>' +
+      '<td><input type="date" class="l-date" value="' + esc(d.date || defDate) + '"></td>' +
+      '<td><select class="l-ws">' +
+        ['F1','F3','F4','F5'].map(w => '<option value="' + w + '" ' + ((d.workshop || defWs) === w ? 'selected' : '') + '>' + w + '</option>').join('') +
+      '</select></td>' +
+      '<td><select class="l-shift">' +
+        ['Ca 1','Ca 2'].map(s => '<option value="' + s + '" ' + ((d.shift || defShift) === s ? 'selected' : '') + '>' + s + '</option>').join('') +
+      '</select></td>' +
+      '<td><select class="l-type">' +
+        '<option value="Nhận" ' + (d.txType === 'Nhận' ? 'selected' : '') + '>Nhận</option>' +
+        '<option value="Trả kho" ' + (d.txType === 'Trả kho' ? 'selected' : '') + '>Trả kho (-)</option>' +
+        '<option value="Điều chỉnh" ' + (d.txType === 'Điều chỉnh' ? 'selected' : '') + '>Điều chỉnh</option>' +
+      '</select></td>' +
+      '<td><input type="number" step="any" class="l-qty" placeholder="0" value="' + esc(d.qty) + '"></td>' +
+      '<td><input type="text" class="l-note" placeholder="Ghi chú..." value="' + esc(d.note || '') + '"></td>' +
+    '</tr>';
+  }).join('');
+
+  // Gắn sự kiện lưu nháp trực tiếp & phím Enter nhảy dòng
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  rows.forEach((tr, rIdx) => {
+    const key = tr.dataset.key;
+    const syncRow = () => {
+      const qtyVal = tr.querySelector('.l-qty').value.trim();
+      const noteVal = tr.querySelector('.l-note').value.trim();
+      const dateVal = tr.querySelector('.l-date').value;
+      const wsVal = tr.querySelector('.l-ws').value;
+      const shiftVal = tr.querySelector('.l-shift').value;
+      const typeVal = tr.querySelector('.l-type').value;
+      const hasQty = qtyVal !== '' && !isNaN(Number(qtyVal)) && Number(qtyVal) !== 0;
+
+      if (hasQty || noteVal) {
+        APP.listDraft[key] = { date: dateVal, workshop: wsVal, shift: shiftVal, txType: typeVal, qty: qtyVal, note: noteVal };
+      } else {
+        delete APP.listDraft[key];
+      }
+      tr.classList.toggle('list-filled', hasQty);
+      updateListFilledCount();
+    };
+
+    tr.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', syncRow);
+      el.addEventListener('change', syncRow);
+    });
+
+    const qtyInput = tr.querySelector('.l-qty');
+    qtyInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const nextRow = rows[rIdx + 1];
+        if (nextRow) {
+          const nextQty = nextRow.querySelector('.l-qty');
+          nextQty.focus();
+          nextQty.select();
+        }
+      }
+    });
+  });
+
+  updateListFilledCount();
+}
+
+async function saveListEntries() {
+  const payload = [];
+  const defDate = $('#listDefDate').value || todayISO();
+  const defWs = $('#listDefWs').value || 'F1';
+  const defShift = $('#listDefShift').value || 'Ca 1';
+
+  for (const [key, d] of Object.entries(APP.listDraft)) {
+    if (!d || d.qty === '' || isNaN(Number(d.qty)) || Number(d.qty) === 0) continue;
+    const cat = APP.catalog.find(c => c.name === key);
+    payload.push({
+      date: d.date || defDate,
+      shift: d.shift || defShift,
+      workshop: d.workshop || defWs,
+      itemCode: cat ? cat.code : '',
+      itemName: key,
+      domain: cat ? cat.domain : 'Nguyên liệu',
+      unit: cat ? cat.unit : 'Tấn',
+      txType: d.txType || 'Nhận',
+      qty: Number(d.qty),
+      note: d.note || ''
+    });
+  }
+
+  if (!payload.length) {
+    showToast('Chưa nhập số lượng cho dòng nguyên liệu nào.', 'err');
+    return;
+  }
+
+  const btn = $('#saveListBtn');
+  btn.disabled = true;
+  btn.textContent = 'Đang lưu ' + payload.length + ' dòng…';
+  try {
+    await callApi('apiAddEntries', APP.token, payload);
+    APP.listDraft = {};
+    showToast('Đã lưu ' + payload.length + ' dòng nguyên liệu từ List lên Google Sheet!', 'ok');
+    await refreshData();
+  } catch (err) {
+    showToast('Lỗi: ' + err.message, 'err');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '💾 Lưu tất cả dòng đã nhập (<span id="listFilledCount">0</span>)';
+    updateListFilledCount();
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/*  EVENT BINDINGS                                                           */
+/* ------------------------------------------------------------------------ */
+window.addEventListener('DOMContentLoaded', () => {
+  $('#addRowBtn').addEventListener('click', addEntryRow);
+  $('#saveEntriesBtn').addEventListener('click', saveEntries);
+  $('#inDomainFilter').addEventListener('change', rebuildDatalist);
+  $('#bulkConfirmBtn').addEventListener('click', confirmBulk);
+  $('#addUserBtn').addEventListener('click', () => openUserModal(null));
+
+  // Chuyển đổi giữa Nhập từng dòng và Nhập theo List
+  $$('#entryModeSeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('#entryModeSeg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      APP.entryMode = btn.dataset.emode;
+      $('#entryRowMode').classList.toggle('hidden', APP.entryMode !== 'row');
+      $('#entryListMode').classList.toggle('hidden', APP.entryMode !== 'list');
+      if (APP.entryMode === 'list') renderListEntry();
+    });
+  });
+
+  ['#listDefDate', '#listDefWs', '#listDefShift', '#listDomainFilter', '#listOnlyFilled'].forEach(sel => {
+    $(sel).addEventListener('change', renderListEntry);
+  });
+  $('#listSearch').addEventListener('input', renderListEntry);
+  $('#saveListBtn').addEventListener('click', saveListEntries);
+  $('#listClearBtn').addEventListener('click', () => {
+    if (Object.keys(APP.listDraft).length && !confirm('Xóa toàn bộ số lượng nháp đang nhập trong List?')) return;
+    APP.listDraft = {};
+    renderListEntry();
+  });
+
+  $('#chkAll').addEventListener('change', (e) => {
+    const on = e.target.checked;
+    $$('.row-chk').forEach(chk => {
+      chk.checked = on;
+      if (on) APP.selectedIds.add(chk.dataset.id);
+      else APP.selectedIds.delete(chk.dataset.id);
+    });
+    updateSelCount();
+  });
+
+  ['#fFromDate', '#fToDate', '#fShift', '#fWorkshop', '#fDomain', '#fStatus', '#fSearch'].forEach(sel => {
+    $(sel).addEventListener('input', renderRecords);
+    $(sel).addEventListener('change', renderRecords);
+  });
+
+  $$('#sumModeSeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('#sumModeSeg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      APP.sumMode = btn.dataset.mode;
+      $('#sumDayFilters').classList.toggle('hidden', APP.sumMode !== 'day');
+      $('#sumMonthFilters').classList.toggle('hidden', APP.sumMode !== 'month');
+      renderSummary();
+    });
+  });
+
+  ['#sumDate', '#sumDomain', '#sumOnlyLocked', '#sumMonth', '#sumMonthWs', '#sumMonthDomain'].forEach(sel => {
+    $(sel).addEventListener('change', renderSummary);
+  });
+
+  ['#catDomain', '#catCodeFilter', '#catSearch'].forEach(sel => {
+    $(sel).addEventListener('input', renderCatalog);
+    $(sel).addEventListener('change', renderCatalog);
+  });
+
+  $('#exportEntriesBtn').addEventListener('click', () => {
+    const list = getFilteredRecords();
+    downloadCSV('giao_nhan_ca_' + todayISO() + '.csv', [
+      ['ID', 'Ngày', 'Ca', 'Xưởng', 'Mã NVL', 'Tên NVL', 'Mảng', 'Số lượng', 'ĐVT', 'Loại GD', 'Trạng thái', 'Người nhập', 'Người xác nhận', 'Giờ khóa', 'Ghi chú'],
+      ...list.map(r => [r.id, r.date, r.shift, r.workshop, r.itemCode, r.itemName, r.domain, r.qty, r.unit, r.txType, r.status, r.createdBy, r.confirmedBy, r.lockedAt, r.note])
+    ]);
+  });
+
+  $('#exportSumDayBtn').addEventListener('click', () => {
+    const rows = buildDaySummaryData();
+    downloadCSV('tong_hop_ngay_' + $('#sumDate').value + '.csv', [
+      ['Mã NVL', 'Tên NVL', 'Mảng', 'ĐVT', 'F1 Ca1', 'F1 Ca2', 'Tổng F1', 'F3 Ca1', 'F3 Ca2', 'Tổng F3', 'F4 Ca1', 'F4 Ca2', 'Tổng F4', 'F5 Ca1', 'F5 Ca2', 'Tổng F5', 'TỔNG CẢ XN', 'Trạng thái'],
+      ...rows.map(g => [g.code, g.name, g.domain, g.unit, g.F1_1, g.F1_2, g.F1_1+g.F1_2, g.F3_1, g.F3_2, g.F3_1+g.F3_2, g.F4_1, g.F4_2, g.F4_1+g.F4_2, g.F5_1, g.F5_2, g.F5_1+g.F5_2, g.F1_1+g.F1_2+g.F3_1+g.F3_2+g.F4_1+g.F4_2+g.F5_1+g.F5_2, g.allLocked ? 'Khóa đủ' : 'Chờ duyệt'])
+    ]);
+  });
+
+  $('#exportSumMonthBtn').addEventListener('click', () => {
+    const { daysInMonth, rows } = buildMonthMatrixData();
+    const header = ['Mã NVL', 'Tên NVL', 'Mảng', 'ĐVT'];
+    for (let d = 1; d <= daysInMonth; d++) header.push('Ngày ' + d);
+    header.push('TỔNG THÁNG');
+    downloadCSV('tong_hop_thang_' + $('#sumMonth').value + '_' + $('#sumMonthWs').value + '.csv', [
+      header,
+      ...rows.map(g => {
+        const line = [g.code, g.name, g.domain, g.unit];
+        for (let d = 1; d <= daysInMonth; d++) line.push(g.days[d] || '');
+        line.push(g.total);
+        return line;
+      })
+    ]);
+  });
+});
+</script>
+
+</body>
+</html>

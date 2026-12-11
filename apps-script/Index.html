@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đối chiếu Giao nhận Nguyên liệu – Xí nghiệp &amp; Kho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <?!= include('Styles'); ?>
+</head>
+<body>
+  <!-- ============ LOGIN ============ -->
+  <div id="loginView" class="login-wrap hidden">
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div class="login-logo">📦</div>
+      <h1>Đối chiếu Giao nhận Nguyên liệu</h1>
+      <p class="muted">Xí nghiệp sản xuất (F1 · F3 · F4 · F5) &amp; Bộ phận Kho</p>
+      <label>Email đăng nhập
+        <input id="loginEmail" type="email" required placeholder="ten@congty.com" autocomplete="username">
+      </label>
+      <label>Mật khẩu
+        <input id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password">
+      </label>
+      <label class="check"><input id="loginRemember" type="checkbox" checked> Ghi nhớ đăng nhập trên máy này</label>
+      <button class="btn primary block" type="submit" id="loginBtn">Đăng nhập</button>
+      <div id="loginError" class="form-error"></div>
+      <div id="loginHint" class="muted small"></div>
+    </form>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">📦</span>
+        <div>
+          <b>Đối chiếu Nguyên liệu</b>
+          <small>Xí nghiệp &amp; Kho · F1 · F3 · F4 · F5</small>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="entries" class="active">📝 Giao nhận &amp; Đối chiếu <span class="badge" id="pendingBadge"></span></button>
+        <button data-tab="summary">📊 Tổng hợp Ngày / Tháng</button>
+        <button data-tab="catalog">🗂️ Danh mục NVL (MISA)</button>
+        <button data-tab="logs">📜 Lịch sử Khóa &amp; Sửa</button>
+        <button data-tab="users" class="admin-only hidden">👥 Phân quyền</button>
+      </nav>
+      <div class="top-right">
+        <div class="sync" id="syncInfo" title="Đồng bộ dữ liệu với Google Sheets"><span class="dot"></span><span id="syncText">Sẵn sàng</span></div>
+        <button class="btn icon" id="refreshBtn" title="Đồng bộ ngay">⟳</button>
+        <div class="user-menu">
+          <button class="user-pill" id="userBtn">
+            <span id="userName"></span>
+            <span class="role-tag" id="userRoleTag"></span> ▾
+          </button>
+          <div class="dropdown hidden" id="userDropdown">
+            <div class="dd-head">
+              <b id="ddName"></b>
+              <small id="ddEmail"></small>
+              <small id="ddRole"></small>
+            </div>
+            <button id="pwBtn">🔑 Đổi mật khẩu</button>
+            <a id="linkMainSheet" target="_blank">📄 Mở Google Sheet dữ liệu</a>
+            <a id="linkCatalogSheet" target="_blank">📚 Mở Danh mục chuẩn MISA</a>
+            <button id="logoutBtn">🚪 Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div id="errorBar" class="error-bar hidden"></div>
+
+    <main>
+      <!-- ============ TAB 1: GIAO NHẬN & ĐỐI CHIẾU ============ -->
+      <section id="tab-entries" class="tab-panel active">
+        <div class="kpis" id="kpiBar"></div>
+
+        <!-- Form nhập liệu cho Xí nghiệp / Admin -->
+        <div class="card xn-only hidden" id="entryCard">
+          <div class="card-head">
+            <h3>➕ Xí nghiệp nhập số liệu giao nhận theo ca</h3>
+            <div class="seg" id="entryModeSeg">
+              <button type="button" data-emode="row" class="active">📝 Nhập từng dòng</button>
+              <button type="button" data-emode="list">📋 Nhập theo List (Toàn bộ NVL)</button>
+            </div>
+          </div>
+
+          <!-- CHẾ ĐỘ 1: NHẬP TỪNG DÒNG -->
+          <div id="entryRowMode">
+            <div class="entry-header">
+              <label>Ngày giao nhận
+                <input type="date" id="inDate" class="input">
+              </label>
+              <label>Ca sản xuất
+                <select id="inShift">
+                  <option value="Ca 1">Ca 1</option>
+                  <option value="Ca 2">Ca 2</option>
+                </select>
+              </label>
+              <label>Xưởng nhận
+                <select id="inWorkshop">
+                  <option value="F1">Xưởng F1</option>
+                  <option value="F3">Xưởng F3</option>
+                  <option value="F4">Xưởng F4</option>
+                  <option value="F5">Xưởng F5 - Trộn màu</option>
+                </select>
+              </label>
+              <label>Lọc nhanh danh mục theo mảng
+                <select id="inDomainFilter">
+                  <option value="all">Tất cả 4 mảng</option>
+                  <option value="Nguyên liệu">Nguyên liệu</option>
+                  <option value="Phụ gia">Phụ gia</option>
+                  <option value="Sản phẩm">Sản phẩm</option>
+                  <option value="Bao bì">Bao bì</option>
+                </select>
+              </label>
+              <div style="margin-left:auto; display:flex; gap:8px;">
+                <button type="button" class="btn" id="addRowBtn">+ Thêm dòng</button>
+                <button type="button" class="btn primary" id="saveEntriesBtn">💾 Lưu phiếu ca lên Google Sheet</button>
+              </div>
+            </div>
+
+            <datalist id="nvlDatalist"></datalist>
+            <div class="table-wrap">
+              <table class="entry-table">
+                <thead>
+                  <tr>
+                    <th style="width:34%">Tên nguyên liệu / Mã NVL (gõ để tìm nhanh)</th>
+                    <th style="width:11%">Mã NVL</th>
+                    <th style="width:12%">Mảng (Kho)</th>
+                    <th style="width:7%">ĐVT</th>
+                    <th style="width:11%">Loại GD</th>
+                    <th style="width:11%">Số lượng</th>
+                    <th style="width:11%">Ghi chú</th>
+                    <th style="width:3%"></th>
+                  </tr>
+                </thead>
+                <tbody id="entryRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CHẾ ĐỘ 2: NHẬP THEO LIST (TOÀN BỘ NGUYÊN LIỆU) -->
+          <div id="entryListMode" class="hidden">
+            <div class="entry-header">
+              <label>Ngày mặc định
+                <input type="date" id="listDefDate" class="input">
+              </label>
+              <label>Xưởng mặc định
+                <select id="listDefWs">
+                  <option value="F1">F1</option>
+                  <option value="F3">F3</option>
+                  <option value="F4">F4</option>
+                  <option value="F5">F5</option>
+                </select>
+              </label>
+              <label>Ca mặc định
+                <select id="listDefShift">
+                  <option value="Ca 1">Ca 1</option>
+                  <option value="Ca 2">Ca 2</option>
+                </select>
+              </label>
+              <label>Lọc mảng
+                <select id="listDomainFilter">
+                  <option value="all">Tất cả 4 mảng</option>
+                  <option value="Nguyên liệu">Nguyên liệu</option>
+                  <option value="Phụ gia">Phụ gia</option>
+                  <option value="Sản phẩm">Sản phẩm</option>
+                  <option value="Bao bì">Bao bì</option>
+                </select>
+              </label>
+              <label style="flex:1; min-width:160px;">Tìm nhanh trong List
+                <input type="text" id="listSearch" class="input" placeholder="🔍 Gõ tên hoặc mã NVL...">
+              </label>
+              <label style="flex-direction:row; align-items:center; gap:6px; cursor:pointer; padding-bottom:6px;">
+                <input type="checkbox" id="listOnlyFilled"> Chỉ hiện dòng đã nhập
+              </label>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+              <span class="muted small">💡 Dò từ trên xuống và nhập thẳng vào cột <b>Số lượng</b> (bấm <b>Enter</b> để nhảy nhanh xuống dòng kế tiếp). Có thể đổi riêng Ngày / Xưởng / Ca trên từng dòng.</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn sm" id="listClearBtn">↺ Xóa nháp</button>
+                <button type="button" class="btn primary" id="saveListBtn">💾 Lưu tất cả dòng đã nhập (<span id="listFilledCount">0</span>)</button>
+              </div>
+            </div>
+            <div class="list-scroll">
+              <table class="list-dt">
+                <thead>
+                  <tr>
+                    <th style="width:40px">#</th>
+                    <th style="width:82px">Mã NVL</th>
+                    <th>Tên nguyên liệu</th>
+                    <th style="width:130px">Ngày</th>
+                    <th style="width:76px">Xưởng</th>
+                    <th style="width:78px">Ca</th>
+                    <th style="width:105px">Loại GD</th>
+                    <th style="width:105px" class="right">Số lượng</th>
+                    <th style="width:140px">Ghi chú</th>
+                  </tr>
+                </thead>
+                <tbody id="listEntryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng đối chiếu & xác nhận -->
+        <div class="card">
+          <div class="card-head">
+            <h3>📋 Danh sách Giao nhận &amp; Đối chiếu Kho</h3>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button class="btn success kho-only hidden" id="bulkConfirmBtn">✅ Xác nhận &amp; Khóa các dòng đã chọn (<span id="selCount">0</span>)</button>
+              <button class="btn sm" id="exportEntriesBtn">⬇ Xuất CSV</button>
+            </div>
+          </div>
+
+          <div id="khoDomainBanner" class="info-box hidden"></div>
+
+          <div class="filters">
+            <label>Từ ngày<input type="date" id="fFromDate" class="input"></label>
+            <label>Đến ngày<input type="date" id="fToDate" class="input"></label>
+            <label>Ca
+              <select id="fShift"><option value="all">Tất cả</option><option value="Ca 1">Ca 1</option><option value="Ca 2">Ca 2</option></select>
+            </label>
+            <label>Xưởng
+              <select id="fWorkshop"><option value="all">Tất cả</option><option value="F1">F1</option><option value="F3">F3</option><option value="F4">F4</option><option value="F5">F5</option></select>
+            </label>
+            <label>Mảng phụ trách
+              <select id="fDomain">
+                <option value="all">Tất cả 4 mảng</option>
+                <option value="Nguyên liệu">Nguyên liệu</option>
+                <option value="Phụ gia">Phụ gia</option>
+                <option value="Sản phẩm">Sản phẩm</option>
+                <option value="Bao bì">Bao bì</option>
+              </select>
+            </label>
+            <label>Trạng thái
+              <select id="fStatus">
+                <option value="all">Tất cả</option>
+                <option value="Chờ xác nhận">⏳ Chờ xác nhận</option>
+                <option value="Đã khóa">🔒 Đã khóa</option>
+                <option value="req">🔄 Đang chờ đồng ý sửa</option>
+              </select>
+            </label>
+            <label style="flex:1; min-width:170px;">Tìm kiếm
+              <input type="text" id="fSearch" class="input" placeholder="🔍 Mã NVL, tên nguyên liệu...">
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th style="width:30px"><input type="checkbox" id="chkAll"></th>
+                  <th>Ngày / Ca</th>
+                  <th>Xưởng</th>
+                  <th>Mã NVL</th>
+                  <th>Tên nguyên liệu</th>
+                  <th>Mảng</th>
+                  <th class="right">Số lượng</th>
+                  <th>Trạng thái &amp; Khóa</th>
+                  <th>Ghi chú / Đề xuất sửa</th>
+                  <th class="right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: TỔNG HỢP NGÀY / THÁNG ============ -->
+      <section id="tab-summary" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>📊 Tổng hợp nhận Nguyên liệu theo Xưởng (F1 · F3 · F4 · F5) &amp; Cả Xí nghiệp</h3>
+            <div class="seg" id="sumModeSeg">
+              <button data-mode="day" class="active">Theo Ngày (tách Ca 1 / Ca 2)</button>
+              <button data-mode="month">Bảng ngang theo Tháng (Ngày 1 → 31)</button>
+            </div>
+          </div>
+
+          <!-- Bộ lọc chế độ Ngày -->
+          <div class="filters" id="sumDayFilters">
+            <label>Chọn ngày<input type="date" id="sumDate" class="input"></label>
+            <label>Mảng
+              <select id="sumDomain">
+                <option value="all">Tất cả 4 mảng</option>
+                <option value="Nguyên liệu">Nguyên liệu</option>
+                <option value="Phụ gia">Phụ gia</option>
+                <option value="Sản phẩm">Sản phẩm</option>
+                <option value="Bao bì">Bao bì</option>
+              </select>
+            </label>
+            <label>Chỉ tính dòng đã khóa?
+              <select id="sumOnlyLocked">
+                <option value="no">Tất cả (gồm cả chờ duyệt)</option>
+                <option value="yes">Chỉ dòng Đã khóa</option>
+              </select>
+            </label>
+            <button class="btn sm" id="exportSumDayBtn" style="margin-top:16px">⬇ Xuất CSV ngày</button>
+          </div>
+
+          <!-- Bộ lọc chế độ Tháng -->
+          <div class="filters hidden" id="sumMonthFilters">
+            <label>Chọn tháng<input type="month" id="sumMonth" class="input"></label>
+            <label>Phạm vi xưởng
+              <select id="sumMonthWs">
+                <option value="ALL">Tổng cả Xí nghiệp (F1+F3+F4+F5)</option>
+                <option value="F1">Chỉ Xưởng F1</option>
+                <option value="F3">Chỉ Xưởng F3</option>
+                <option value="F4">Chỉ Xưởng F4</option>
+                <option value="F5">Chỉ Xưởng F5 - Trộn màu</option>
+              </select>
+            </label>
+            <label>Mảng
+              <select id="sumMonthDomain">
+                <option value="all">Tất cả 4 mảng</option>
+                <option value="Nguyên liệu">Nguyên liệu</option>
+                <option value="Phụ gia">Phụ gia</option>
+                <option value="Sản phẩm">Sản phẩm</option>
+                <option value="Bao bì">Bao bì</option>
+              </select>
+            </label>
+            <button class="btn sm" id="exportSumMonthBtn" style="margin-top:16px">⬇ Xuất bảng tháng CSV (Excel)</button>
+          </div>
+
+          <div class="table-wrap" id="summaryTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 3: DANH MỤC NVL ============ -->
+      <section id="tab-catalog" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>🗂️ Danh mục Nguyên liệu đã chuẩn hóa theo Mã hàng hoá MISA</h3>
+            <span class="muted small" id="catStats"></span>
+          </div>
+          <div class="filters">
+            <label>Mảng phụ trách
+              <select id="catDomain">
+                <option value="all">Tất cả 4 mảng</option>
+                <option value="Nguyên liệu">Nguyên liệu</option>
+                <option value="Phụ gia">Phụ gia</option>
+                <option value="Sản phẩm">Sản phẩm</option>
+                <option value="Bao bì">Bao bì</option>
+              </select>
+            </label>
+            <label>Trạng thái mã MISA
+              <select id="catCodeFilter">
+                <option value="all">Tất cả</option>
+                <option value="has">Đã xác định Mã NVL</option>
+                <option value="empty">Chưa có mã (để trống)</option>
+              </select>
+            </label>
+            <label style="flex:1; min-width:200px;">Tìm kiếm
+              <input type="text" id="catSearch" class="input" placeholder="🔍 Mã NVL, tên cũ hoặc tên chuẩn MISA...">
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Mã NVL (MISA)</th>
+                  <th>Tên trên file theo dõi</th>
+                  <th>Mảng phụ trách</th>
+                  <th>Tên chuẩn theo MISA</th>
+                  <th>ĐVT</th>
+                  <th>Ghi chú đối chiếu</th>
+                </tr>
+              </thead>
+              <tbody id="catalogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 4: LỊCH SỬ KHÓA & SỬA ============ -->
+      <section id="tab-logs" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>📜 Nhật ký Kiểm toán (Lịch sử Nhập · Xác nhận Khóa · Mở khóa Sửa)</h3>
+            <span class="muted small">Lưu vết bất biến trên tab LICH_SU_SUA của Google Sheets</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th>Thời điểm</th>
+                  <th>Ngày / Ca / Xưởng</th>
+                  <th>Mã &amp; Tên NVL</th>
+                  <th>Mảng</th>
+                  <th>Hành động</th>
+                  <th class="right">SL cũ</th>
+                  <th class="right">SL mới</th>
+                  <th>Lý do / Ghi chú</th>
+                  <th>Người thực hiện</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 5: PHÂN QUYỀN (ADMIN) ============ -->
+      <section id="tab-users" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>👥 Quản lý Phân quyền Tài khoản (Xí nghiệp &amp; 4 Thủ kho)</h3>
+            <button class="btn primary sm" id="addUserBtn">+ Thêm / Cập nhật tài khoản</button>
+          </div>
+          <div class="info-box">
+            <b>Quy tắc phân quyền:</b>
+            <b>Xí nghiệp (1–2 tài khoản)</b> chỉ nhập số liệu &amp; duyệt đề xuất sửa từ Kho.
+            <b>Bộ phận Kho (3–4 tài khoản)</b> mỗi thủ kho gắn 1 mảng (<code>Nguyên liệu</code>, <code>Phụ gia</code>, <code>Sản phẩm</code>, <code>Bao bì</code>) và chỉ được Xác nhận/Khóa đúng mảng mình phụ trách.
+          </div>
+          <div class="table-wrap">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Họ tên</th>
+                  <th>Bộ phận / Quyền</th>
+                  <th>Mảng phụ trách</th>
+                  <th>Trạng thái</th>
+                  <th class="right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ MODAL CHUNG ============ -->
+  <div id="modalBg" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button class="btn sm" id="modalCloseBtn">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <?!= include('JsCore'); ?>
+  <?!= include('JsViews'); ?>
+</body>
+</html>

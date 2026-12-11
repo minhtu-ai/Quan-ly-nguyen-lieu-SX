@@ -31,7 +31,28 @@ function esc(s) {
 function fmtNum(n) {
   if (n === null || n === undefined || n === '' || isNaN(Number(n))) return '';
   const v = Math.round(Number(n) * 1000) / 1000;
-  return v === 0 ? '0' : v.toLocaleString('vi-VN', { maximumFractionDigits: 3 });
+  return v === 0 ? '0' : v.toLocaleString('en-US', { maximumFractionDigits: 3 });
+}
+
+/**
+ * Phân tích & tính số lượng từ số thuần hoặc công thức toán học (VD: "4*0.5" -> 2, "=10+2.5*3" -> 17.5).
+ * Hỗ trợ cả dấu "." và "," khi gõ, chữ "x"/"X" thay cho "*".
+ */
+function evalQtyExpr(raw) {
+  let s = String(raw == null ? '' : raw).trim();
+  if (!s) return { ok: false, empty: true, value: NaN };
+  if (s.startsWith('=')) s = s.slice(1).trim();
+  s = s.replace(/\s+/g, '').replace(/[xX×]/g, '*').replace(/÷/g, '/').replace(/,/g, '.');
+  if (!/^[0-9+\-*/().]+$/.test(s)) return { ok: false, empty: false, value: NaN };
+  try {
+    const val = Function('"use strict"; return (' + s + ');')();
+    if (typeof val !== 'number' || !isFinite(val)) return { ok: false, empty: false, value: NaN };
+    const rounded = Math.round(val * 1000) / 1000;
+    const isFormula = /[+\-*/()]/.test(s.replace(/^-/, ''));
+    return { ok: true, empty: false, value: rounded, isFormula };
+  } catch (e) {
+    return { ok: false, empty: false, value: NaN };
+  }
 }
 
 function todayISO() {

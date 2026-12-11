@@ -5,6 +5,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { writeAccountsFile } = require('./scripts/sync-accounts');
 
 const PORT = process.env.PORT || 3001;
 const DIR = __dirname;
@@ -126,6 +127,7 @@ const server = http.createServer((req, res) => {
           if (target.password !== args[1]) throw new Error('Mật khẩu hiện tại không đúng.');
           target.password = args[2];
           saveStore();
+          try { writeAccountsFile(store.users); } catch (e) {}
           result = true;
         } else if (action === 'apiGetData') {
           const u = getUser(args[0]);
@@ -169,10 +171,21 @@ const server = http.createServer((req, res) => {
           const u = getUser(args[0]);
           const rec = store.records.find(r => r.id === args[1]);
           if (!rec || rec.status !== STATUS.PENDING) throw new Error('Dữ liệu đã khóa, không thể tự ý sửa!');
+          const p = args[2] || {};
           const oldQty = rec.qty;
-          let qty = Number(args[2].qty);
-          if (args[2].txType === 'Trả kho' && qty > 0) qty = -qty;
-          rec.qty = qty; rec.txType = args[2].txType; rec.note = args[2].note; rec.updatedAt = nowStr();
+          let qty = Number(p.qty);
+          if (isNaN(qty) || qty === 0) throw new Error('Số lượng không hợp lệ.');
+          const txType = p.txType || rec.txType;
+          if (txType === 'Trả kho' && qty > 0) qty = -qty;
+          if (p.date) rec.date = p.date;
+          if (p.shift) rec.shift = p.shift;
+          if (p.workshop) rec.workshop = p.workshop;
+          if (p.itemName) {
+            rec.itemName = p.itemName;
+            const cat = CATALOG.find(c => c.name === p.itemName);
+            if (cat) { rec.itemCode = cat.code; rec.domain = cat.domain; rec.unit = cat.unit; }
+          }
+          rec.qty = qty; rec.txType = txType; rec.note = p.note !== undefined ? p.note : rec.note; rec.updatedAt = nowStr();
           store.logs.unshift({
             at: rec.updatedAt, id: rec.id, date: rec.date, shift: rec.shift, workshop: rec.workshop,
             itemCode: rec.itemCode, itemName: rec.itemName, domain: rec.domain,
@@ -273,6 +286,7 @@ const server = http.createServer((req, res) => {
             store.users.push({ email: nu.email.toLowerCase(), password: nu.password, name: nu.name, role: nu.role, domain: nu.domain, active: nu.active });
           }
           saveStore();
+          try { writeAccountsFile(store.users); } catch (e) {}
           result = { ok: true };
         }
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });

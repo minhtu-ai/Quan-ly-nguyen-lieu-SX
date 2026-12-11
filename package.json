@@ -6,7 +6,8 @@
     "build": "node scripts/build.js",
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "gas:update": "node scripts/deploy-gas.js"
+    "gas:update": "node scripts/deploy-gas.js",
+    "sync:accounts": "node scripts/sync-accounts.js"
   },
   "engines": {
     "node": ">=20"

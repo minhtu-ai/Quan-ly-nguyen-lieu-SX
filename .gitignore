@@ -1,5 +1,8 @@
 node_modules/
 local_store.json
+TAI_KHOAN_MAT_KHAU.md
+*.xlsx
+~$*
 .env
 .env.local
 .vercel/

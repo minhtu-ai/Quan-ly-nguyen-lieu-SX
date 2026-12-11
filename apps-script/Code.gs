@@ -322,14 +322,34 @@ function apiEditPending(token, id, payload) {
     if (isNaN(qty) || qty === 0) throw new Error('Số lượng không hợp lệ.');
     if (txType === 'Trả kho' && qty > 0) qty = -qty;
 
+    const dateStr = String(payload.date || row[1]).trim();
+    const shift = String(payload.shift || row[2]).trim();
+    const workshop = String(payload.workshop || row[3]).trim();
+    const itemName = String(payload.itemName || row[5]).trim();
+    const note = payload.note !== undefined ? String(payload.note).trim() : String(row[10] || '');
+
+    if (!dateStr || !CONFIG.SHIFTS.includes(shift) || !CONFIG.WORKSHOPS.includes(workshop)) {
+      throw new Error('Ngày / Ca / Xưởng không hợp lệ.');
+    }
+    if (!itemName) throw new Error('Chưa chọn nguyên liệu.');
+
+    const catalog = readCatalog_(ss);
+    const cat = catalog.find(c => c.name === itemName);
+    const itemCode = cat ? cat.code : String(payload.itemCode !== undefined ? payload.itemCode : row[4]).trim();
+    const domain = cat ? cat.domain : String(payload.domain || row[6] || 'Nguyên liệu').trim();
+    const unit = cat ? cat.unit : String(payload.unit || row[7] || 'Tấn').trim();
+
     const oldQty = row[8];
     const nowStr = formatNow_();
-    sh.getRange(found.rowIndex, 9, 1, 3).setValues([[qty, txType, String(payload.note || '').trim()]]);
+    sh.getRange(found.rowIndex, 2, 1, 10).setValues([[
+      "'" + dateStr, shift, workshop, itemCode ? ("'" + itemCode) : '',
+      itemName, domain, unit, qty, txType, note
+    ]]);
     sh.getRange(found.rowIndex, 21).setValue(nowStr);
 
     appendLogs_(ss, [[
-      nowStr, id, "'" + row[1], row[2], row[3], row[4] ? ("'" + row[4]) : '',
-      row[5], row[6], 'Sửa trước khi khóa', oldQty, qty, String(payload.note || ''), user.email
+      nowStr, id, "'" + dateStr, shift, workshop, itemCode ? ("'" + itemCode) : '',
+      itemName, domain, 'Sửa trước khi khóa', oldQty, qty, note, user.email
     ]]);
     rebuildSummarySheet_(ss);
     return { ok: true };
@@ -621,7 +641,12 @@ function rebuildSummarySheet_(ss) {
 /*  HELPERS                                                                  */
 /* ------------------------------------------------------------------------ */
 function getSS_() {
-  return SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
+  const ss = SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
+  // Tự động đảm bảo Google Sheets dùng locale vi_VN để số thập phân hiển thị dấu "," (VD: 2,5)
+  try {
+    if (ss.getSpreadsheetLocale() !== 'vi_VN') ss.setSpreadsheetLocale('vi_VN');
+  } catch (e) {}
+  return ss;
 }
 
 function ensureSheet_(ss, name, headers) {
@@ -652,30 +677,58 @@ function readCatalog_(ss) {
 function readRecords_(ss) {
   const sh = ss.getSheetByName(CONFIG.TAB_GIAO_NHAN);
   if (!sh || sh.getLastRow() < 2) return [];
-  const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 21).getDisplayValues();
-  return vals.filter(r => r[0]).map(r => ({
-    id: r[0],
-    date: r[1],
-    shift: r[2],
-    workshop: r[3],
-    itemCode: r[4],
-    itemName: r[5],
-    domain: r[6],
-    unit: r[7],
-    qty: Number(String(r[8]).replace(/,/g, '')) || 0,
-    txType: r[9],
-    note: r[10],
-    createdBy: r[11],
-    createdAt: r[12],
-    status: r[13],
-    confirmedBy: r[14],
-    lockedAt: r[15],
-    editReqBy: r[16],
-    editReason: r[17],
-    proposedQty: r[18] !== '' ? Number(String(r[18]).replace(/,/g, '')) : null,
-    resolvedBy: r[19],
-    updatedAt: r[20]
-  })).reverse();
+  const numRows = sh.getLastRow() - 1;
+  const rng = sh.getRange(2, 1, numRows, 21);
+  const vals = rng.getDisplayValues();
+  const rawVals = rng.getValues();
+  const out = [];
+  for (let i = 0; i < vals.length; i++) {
+    const r = vals[i];
+    if (!r[0]) continue;
+    const raw = rawVals[i];
+    const numQty = (typeof raw[8] === 'number') ? raw[8] : parseViOrEnNumber_(r[8]);
+    const propVal = raw[18] !== '' && raw[18] !== null && raw[18] !== undefined
+      ? ((typeof raw[18] === 'number') ? raw[18] : parseViOrEnNumber_(r[18]))
+      : null;
+    out.push({
+      id: r[0],
+      date: r[1],
+      shift: r[2],
+      workshop: r[3],
+      itemCode: r[4],
+      itemName: r[5],
+      domain: r[6],
+      unit: r[7],
+      qty: numQty || 0,
+      txType: r[9],
+      note: r[10],
+      createdBy: r[11],
+      createdAt: r[12],
+      status: r[13],
+      confirmedBy: r[14],
+      lockedAt: r[15],
+      editReqBy: r[16],
+      editReason: r[17],
+      proposedQty: propVal,
+      resolvedBy: r[19],
+      updatedAt: r[20]
+    });
+  }
+  return out.reverse();
+}
+
+function parseViOrEnNumber_(v) {
+  if (typeof v === 'number') return v;
+  let s = String(v || '').trim();
+  if (!s) return 0;
+  // Nếu dạng Việt Nam (có dấu phẩy thập phân, VD 1.250,5 hoặc 18,5)
+  if (s.includes(',') && (!s.includes('.') || s.lastIndexOf(',') > s.lastIndexOf('.'))) {
+    s = s.replace(/\./g, '').replace(',', '.');
+  } else {
+    s = s.replace(/,/g, '');
+  }
+  const n = Number(s);
+  return isNaN(n) ? 0 : n;
 }
 
 function readLogs_(ss) {

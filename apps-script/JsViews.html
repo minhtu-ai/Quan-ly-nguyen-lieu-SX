@@ -34,7 +34,7 @@ function addEntryRow() {
     '<td><select class="r-domain"><option>Nguyên liệu</option><option>Phụ gia</option><option>Sản phẩm</option><option>Bao bì</option></select></td>' +
     '<td><input type="text" class="input r-unit" value="Tấn"></td>' +
     '<td><select class="r-type"><option value="Nhận">Nhận</option><option value="Trả kho">Trả kho (-)</option><option value="Điều chỉnh">Điều chỉnh</option></select></td>' +
-    '<td><input type="number" step="any" class="input r-qty right" placeholder="0"></td>' +
+    '<td><input type="text" inputmode="decimal" class="input r-qty right" placeholder="VD: 2.5 hoặc 4*0.5"></td>' +
     '<td><input type="text" class="input r-note" placeholder="Ghi chú..."></td>' +
     '<td class="center"><button type="button" class="btn sm r-del" title="Xóa dòng">✕</button></td>';
 
@@ -49,6 +49,25 @@ function addEntryRow() {
       tr.querySelector('.r-unit').value = found.unit || 'Tấn';
     }
   });
+
+  const qtyInput = tr.querySelector('.r-qty');
+  const applyFormula = () => {
+    const raw = qtyInput.value.trim();
+    if (!raw) return;
+    const ev = evalQtyExpr(raw);
+    if (ev.ok) {
+      qtyInput.value = String(ev.value);
+      qtyInput.style.borderColor = '';
+      if (ev.isFormula) qtyInput.title = 'Công thức: ' + raw + ' = ' + ev.value;
+    } else {
+      qtyInput.style.borderColor = '#dc2626';
+    }
+  };
+  qtyInput.addEventListener('blur', applyFormula);
+  qtyInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); applyFormula(); }
+  });
+
   tr.querySelector('.r-del').addEventListener('click', () => {
     if ($('#entryRows').children.length > 1) tr.remove();
     else {
@@ -70,10 +89,12 @@ async function saveEntries() {
     const itemName = tr.querySelector('.r-name').value.trim();
     const qtyRaw = tr.querySelector('.r-qty').value.trim();
     if (!itemName && !qtyRaw) continue;
-    if (!itemName || !qtyRaw || Number(qtyRaw) === 0) {
-      showToast('Dòng ' + (i + 1) + ': Vui lòng nhập đủ tên nguyên liệu và số lượng khác 0.', 'err');
+    const ev = evalQtyExpr(qtyRaw);
+    if (!itemName || !ev.ok || ev.value === 0) {
+      showToast('Dòng ' + (i + 1) + ': Vui lòng nhập đủ tên nguyên liệu và số lượng/công thức hợp lệ khác 0.', 'err');
       return;
     }
+    tr.querySelector('.r-qty').value = String(ev.value);
     payload.push({
       date, shift, workshop,
       itemCode: tr.querySelector('.r-code').value.trim(),
@@ -81,7 +102,7 @@ async function saveEntries() {
       domain: tr.querySelector('.r-domain').value,
       unit: tr.querySelector('.r-unit').value.trim() || 'Tấn',
       txType: tr.querySelector('.r-type').value,
-      qty: Number(qtyRaw),
+      qty: ev.value,
       note: tr.querySelector('.r-note').value.trim()
     });
   }
@@ -216,7 +237,7 @@ function renderRecords() {
       }
       if (u.role === 'xi_nghiep' || u.role === 'admin') {
         actions += '<button class="btn sm" onclick="openEditPending(\'' + esc(r.id) + '\')">✏️ Sửa</button> ';
-        actions += '<button class="btn sm danger" onclick="deletePending(\'' + esc(r.id) + '\')">🗑️</button>';
+        actions += '<button class="btn sm danger" onclick="deletePending(\'' + esc(r.id) + '\')">🗑️ Xóa</button>';
       }
     } else if (isLocked) {
       // Đã khóa: KHÔNG cho sửa trực tiếp, chỉ cho Đề xuất sửa (XN hoặc Thủ kho đúng mảng)
@@ -302,19 +323,41 @@ async function confirmBulk() {
 function openEditPending(id) {
   const r = APP.records.find(x => x.id === id);
   if (!r) return;
-  openModal('✏️ Sửa số liệu (Chưa khóa)',
-    '<div class="info-box"><b>' + esc(r.itemName) + '</b><br>' + esc(r.date) + ' · ' + esc(r.shift) + ' · Xưởng ' + esc(r.workshop) + '</div>' +
-    '<label>Loại giao dịch<select id="mEditType"><option ' + (r.txType === 'Nhận' ? 'selected' : '') + '>Nhận</option><option ' + (r.txType === 'Trả kho' ? 'selected' : '') + '>Trả kho</option><option ' + (r.txType === 'Điều chỉnh' ? 'selected' : '') + '>Điều chỉnh</option></select></label>' +
-    '<label>Số lượng (' + esc(r.unit) + ')<input type="number" step="any" id="mEditQty" class="input" value="' + esc(r.qty) + '"></label>' +
+  openModal('✏️ Sửa số liệu (Kho chưa xác nhận)',
+    '<div class="info-box">Dòng này đang <b>⏳ Chờ Kho xác nhận</b> nên Xí nghiệp vẫn có thể chỉnh sửa mọi thông tin hoặc xóa. Khi Kho bấm <b>Xác nhận</b> dữ liệu mới bị khóa.</div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">' +
+      '<label>Ngày<input type="date" id="mEditDate" class="input" value="' + esc(r.date) + '"></label>' +
+      '<label>Ca<select id="mEditShift"><option ' + (r.shift === 'Ca 1' ? 'selected' : '') + '>Ca 1</option><option ' + (r.shift === 'Ca 2' ? 'selected' : '') + '>Ca 2</option></select></label>' +
+      '<label>Xưởng<select id="mEditWs">' + ['F1','F3','F4','F5'].map(w => '<option ' + (r.workshop === w ? 'selected' : '') + '>' + w + '</option>').join('') + '</select></label>' +
+    '</div>' +
+    '<label>Tên nguyên liệu<input type="text" id="mEditName" class="input" list="nvlDatalist" value="' + esc(r.itemName) + '"></label>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+      '<label>Loại giao dịch<select id="mEditType"><option ' + (r.txType === 'Nhận' ? 'selected' : '') + '>Nhận</option><option ' + (r.txType === 'Trả kho' ? 'selected' : '') + '>Trả kho</option><option ' + (r.txType === 'Điều chỉnh' ? 'selected' : '') + '>Điều chỉnh</option></select></label>' +
+      '<label>Số lượng (' + esc(r.unit) + ' · hỗ trợ công thức VD 4*0.5)<input type="text" inputmode="decimal" id="mEditQty" class="input" value="' + esc(r.qty) + '"></label>' +
+    '</div>' +
     '<label>Ghi chú<input type="text" id="mEditNote" class="input" value="' + esc(r.note) + '"></label>' +
     '<div id="mErr" class="form-error"></div>',
     '<button class="btn" onclick="closeModal()">Hủy</button><button class="btn primary" id="mSaveBtn">Lưu thay đổi</button>'
   );
+  const qEl = $('#mEditQty');
+  const calcEdit = () => {
+    const ev = evalQtyExpr(qEl.value);
+    if (ev.ok) qEl.value = String(ev.value);
+  };
+  qEl.addEventListener('blur', calcEdit);
+  qEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); calcEdit(); } });
+
   $('#mSaveBtn').onclick = async () => {
     try {
+      const ev = evalQtyExpr($('#mEditQty').value);
+      if (!ev.ok || ev.value === 0) throw new Error('Số lượng / công thức không hợp lệ hoặc bằng 0.');
       await callApi('apiEditPending', APP.token, id, {
+        date: $('#mEditDate').value,
+        shift: $('#mEditShift').value,
+        workshop: $('#mEditWs').value,
+        itemName: $('#mEditName').value.trim(),
         txType: $('#mEditType').value,
-        qty: Number($('#mEditQty').value),
+        qty: ev.value,
         note: $('#mEditNote').value
       });
       closeModal();
@@ -340,14 +383,21 @@ function openRequestEdit(id) {
   openModal('📝 Đề xuất mở khóa & chỉnh sửa số liệu',
     '<div class="info-box">Dữ liệu hiện đang <b>🔒 ĐÃ KHÓA</b>.<br>Sau khi gửi đề xuất, cần <b>' + esc(targetSide) + '</b> bấm <b>Đồng ý</b> thì số lượng mới sẽ được cập nhật và <b>tự động khóa lại ngay</b>.</div>' +
     '<p class="small"><b>Mặt hàng:</b> ' + esc(r.itemName) + ' (' + esc(r.date) + ' · ' + esc(r.shift) + ' · ' + esc(r.workshop) + ')<br><b>Số lượng hiện tại:</b> ' + fmtNum(r.qty) + ' ' + esc(r.unit) + '</p>' +
-    '<label>Số lượng mới đề xuất (' + esc(r.unit) + ')<input type="number" step="any" id="mPropQty" class="input" value="' + esc(r.qty) + '"></label>' +
+    '<label>Số lượng mới đề xuất (' + esc(r.unit) + ' · hỗ trợ công thức VD 4*0.5)<input type="text" inputmode="decimal" id="mPropQty" class="input" value="' + esc(r.qty) + '"></label>' +
     '<label>Lý do chỉnh sửa (bắt buộc)<textarea id="mReason" rows="3" placeholder="VD: Cân lại thực tế thừa/thiếu, nhầm xưởng..."></textarea></label>' +
     '<div id="mErr" class="form-error"></div>',
     '<button class="btn" onclick="closeModal()">Hủy</button><button class="btn warn" id="mSendReqBtn">Gửi đề xuất sửa</button>'
   );
+  const pEl = $('#mPropQty');
+  const calcProp = () => { const ev = evalQtyExpr(pEl.value); if (ev.ok) pEl.value = String(ev.value); };
+  pEl.addEventListener('blur', calcProp);
+  pEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); calcProp(); } });
+
   $('#mSendReqBtn').onclick = async () => {
     try {
-      await callApi('apiRequestEdit', APP.token, id, Number($('#mPropQty').value), $('#mReason').value);
+      const ev = evalQtyExpr($('#mPropQty').value);
+      if (!ev.ok) throw new Error('Số lượng / công thức đề xuất không hợp lệ.');
+      await callApi('apiRequestEdit', APP.token, id, ev.value, $('#mReason').value);
       closeModal();
       showToast('Đã gửi đề xuất sửa sang ' + targetSide + '!', 'ok');
       await refreshData();
@@ -623,7 +673,11 @@ function getListDraft(key) {
 }
 
 function updateListFilledCount() {
-  const count = Object.values(APP.listDraft).filter(d => d && d.qty !== '' && !isNaN(Number(d.qty)) && Number(d.qty) !== 0).length;
+  const count = Object.values(APP.listDraft).filter(d => {
+    if (!d || !d.qty) return false;
+    const ev = evalQtyExpr(d.qty);
+    return ev.ok && ev.value !== 0;
+  }).length;
   $('#listFilledCount').textContent = count;
   $('#saveListBtn').disabled = count === 0;
 }
@@ -641,7 +695,8 @@ function renderListEntry() {
     if (q && !(c.code + ' ' + c.name + ' ' + c.misaName).toLowerCase().includes(q)) return false;
     const key = c.name;
     const d = APP.listDraft[key];
-    const hasQty = d && d.qty !== '' && !isNaN(Number(d.qty)) && Number(d.qty) !== 0;
+    const ev = d && d.qty ? evalQtyExpr(d.qty) : { ok: false, value: 0 };
+    const hasQty = ev.ok && ev.value !== 0;
     if (onlyFilled && !hasQty) return false;
     return true;
   });
@@ -656,7 +711,8 @@ function renderListEntry() {
   tbody.innerHTML = list.map((c, idx) => {
     const key = c.name;
     const d = APP.listDraft[key] || { date: defDate, workshop: defWs, shift: defShift, txType: 'Nhận', qty: '', note: '' };
-    const filled = d.qty !== '' && !isNaN(Number(d.qty)) && Number(d.qty) !== 0;
+    const ev = d.qty ? evalQtyExpr(d.qty) : { ok: false, value: 0 };
+    const filled = ev.ok && ev.value !== 0;
     return '<tr class="' + (filled ? 'list-filled' : '') + '" data-key="' + esc(key) + '">' +
       '<td class="muted small">' + (idx + 1) + '</td>' +
       '<td class="mono small">' + (c.code ? esc(c.code) : '<span class="muted">—</span>') + '</td>' +
@@ -673,31 +729,45 @@ function renderListEntry() {
         '<option value="Trả kho" ' + (d.txType === 'Trả kho' ? 'selected' : '') + '>Trả kho (-)</option>' +
         '<option value="Điều chỉnh" ' + (d.txType === 'Điều chỉnh' ? 'selected' : '') + '>Điều chỉnh</option>' +
       '</select></td>' +
-      '<td><input type="number" step="any" class="l-qty" placeholder="0" value="' + esc(d.qty) + '"></td>' +
+      '<td><input type="text" inputmode="decimal" class="l-qty" placeholder="0 hoặc 4*0.5" value="' + esc(d.qty) + '"></td>' +
       '<td><input type="text" class="l-note" placeholder="Ghi chú..." value="' + esc(d.note || '') + '"></td>' +
     '</tr>';
   }).join('');
 
-  // Gắn sự kiện lưu nháp trực tiếp & phím Enter nhảy dòng
+  // Gắn sự kiện lưu nháp trực tiếp, tự tính công thức & phím Enter nhảy dòng
   const rows = Array.from(tbody.querySelectorAll('tr'));
   rows.forEach((tr, rIdx) => {
     const key = tr.dataset.key;
+    const qtyInput = tr.querySelector('.l-qty');
     const syncRow = () => {
-      const qtyVal = tr.querySelector('.l-qty').value.trim();
+      const qtyVal = qtyInput.value.trim();
       const noteVal = tr.querySelector('.l-note').value.trim();
       const dateVal = tr.querySelector('.l-date').value;
       const wsVal = tr.querySelector('.l-ws').value;
       const shiftVal = tr.querySelector('.l-shift').value;
       const typeVal = tr.querySelector('.l-type').value;
-      const hasQty = qtyVal !== '' && !isNaN(Number(qtyVal)) && Number(qtyVal) !== 0;
+      const ev = evalQtyExpr(qtyVal);
+      const hasQty = ev.ok && ev.value !== 0;
 
-      if (hasQty || noteVal) {
+      if (qtyVal || noteVal) {
         APP.listDraft[key] = { date: dateVal, workshop: wsVal, shift: shiftVal, txType: typeVal, qty: qtyVal, note: noteVal };
       } else {
         delete APP.listDraft[key];
       }
       tr.classList.toggle('list-filled', hasQty);
+      qtyInput.style.borderColor = (qtyVal && !ev.ok) ? '#dc2626' : '';
       updateListFilledCount();
+    };
+
+    const resolveFormula = () => {
+      const raw = qtyInput.value.trim();
+      if (!raw) return;
+      const ev = evalQtyExpr(raw);
+      if (ev.ok) {
+        qtyInput.value = String(ev.value);
+        if (ev.isFormula) qtyInput.title = 'Công thức: ' + raw + ' = ' + ev.value;
+        syncRow();
+      }
     };
 
     tr.querySelectorAll('input, select').forEach(el => {
@@ -705,10 +775,11 @@ function renderListEntry() {
       el.addEventListener('change', syncRow);
     });
 
-    const qtyInput = tr.querySelector('.l-qty');
+    qtyInput.addEventListener('blur', resolveFormula);
     qtyInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
+        resolveFormula();
         const nextRow = rows[rIdx + 1];
         if (nextRow) {
           const nextQty = nextRow.querySelector('.l-qty');
@@ -729,7 +800,13 @@ async function saveListEntries() {
   const defShift = $('#listDefShift').value || 'Ca 1';
 
   for (const [key, d] of Object.entries(APP.listDraft)) {
-    if (!d || d.qty === '' || isNaN(Number(d.qty)) || Number(d.qty) === 0) continue;
+    if (!d || !d.qty) continue;
+    const ev = evalQtyExpr(d.qty);
+    if (!ev.ok) {
+      showToast('Công thức số lượng không hợp lệ ở mặt hàng: ' + key + ' (' + d.qty + ')', 'err');
+      return;
+    }
+    if (ev.value === 0) continue;
     const cat = APP.catalog.find(c => c.name === key);
     payload.push({
       date: d.date || defDate,
@@ -740,7 +817,7 @@ async function saveListEntries() {
       domain: cat ? cat.domain : 'Nguyên liệu',
       unit: cat ? cat.unit : 'Tấn',
       txType: d.txType || 'Nhận',
-      qty: Number(d.qty),
+      qty: ev.value,
       note: d.note || ''
     });
   }

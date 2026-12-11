@@ -7,7 +7,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "gas:update": "node scripts/deploy-gas.js",
-    "sync:accounts": "node scripts/sync-accounts.js"
+    "sync:accounts": "node scripts/sync-accounts.js",
+    "watch:deploy": "node scripts/auto-watch.js"
   },
   "engines": {
     "node": ">=20"

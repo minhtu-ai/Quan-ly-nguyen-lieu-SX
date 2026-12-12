@@ -131,6 +131,21 @@
     td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
     tr:nth-child(even) td { background: #f8fafc; }
     .c { text-align: center; }
+    @media (max-width: 680px) {
+      .toolbar { padding: 8px 12px; gap: 8px; }
+      .role-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+      .role-tabs button { white-space: nowrap; font-size: 12px; padding: 6px 10px; }
+      .print-btn { width: 100%; }
+      .page { margin: 0; border-radius: 0; }
+      .hero { padding: 22px 16px; }
+      .hero h1 { font-size: 20px; }
+      .hero .link-pill { width: 100%; text-align: center; font-size: 13px; }
+      .content { padding: 18px 14px 36px; }
+      h2 { font-size: 16.5px; }
+      .flow { flex-direction: column; align-items: stretch; padding: 12px; }
+      .flow-arrow { text-align: center; transform: rotate(90deg); font-size: 16px; }
+      table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
     @media print {
       body { background: #fff; }
       .toolbar, .copy-btn { display: none !important; }

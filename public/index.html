@@ -277,6 +277,185 @@
     padding: 5px 7px; font-size: 12.5px; border-radius: 6px; width: 100%;
   }
   table.list-dt .l-qty { font-weight: 700; text-align: right; }
+
+  /* ===================================================================== */
+  /*  MOBILE & TABLET RESPONSIVE (GIỮ NGUYÊN 100% GIAO DIỆN MÁY TÍNH)      */
+  /* ===================================================================== */
+  @media (max-width: 768px) {
+    body { font-size: 14px; }
+    main { padding: 10px 10px 64px; }
+    .card { padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+    .card-head { flex-direction: column; align-items: stretch; gap: 8px; }
+    .card-head h3 { font-size: 14.5px; }
+
+    /* Topbar 2 tầng gọn gàng trên điện thoại — không bao giờ chồng chữ */
+    .topbar { padding: 8px 10px 4px; gap: 6px; }
+    .brand { padding: 2px 0; gap: 6px; flex: 1 1 0; min-width: 0; overflow: hidden; }
+    .brand > div { min-width: 0; overflow: hidden; }
+    .brand-icon { font-size: 19px; flex-shrink: 0; }
+    .brand b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand small { display: none; }
+    .top-right { gap: 4px; flex-shrink: 0; }
+    .sync #syncText { display: none; }
+    #guideBtn { padding: 5px 8px !important; font-size: 11.5px !important; min-height: 30px; }
+    .btn.icon { min-height: 30px; padding: 5px 8px; }
+    .user-pill { padding: 5px 8px; font-size: 12px; max-width: 118px; min-height: 30px; }
+    .user-pill #userName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 78px; }
+    .user-pill .role-tag { display: none; }
+    .tabs {
+      order: 3; width: 100%; flex: none; padding: 4px 0 6px; gap: 4px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs button { padding: 7px 10px; font-size: 12.5px; }
+
+    /* KPI 2 cột gọn mắt */
+    .kpis { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { padding: 10px 12px; }
+    .kpi .k-label { font-size: 11.5px; }
+    .kpi .k-val { font-size: 20px; margin-top: 2px; }
+    .kpi .k-sub { font-size: 11px; }
+
+    /* Segmented control & nút hành động dễ chạm bằng ngón tay */
+    .seg { display: flex; width: 100%; }
+    .seg button { flex: 1; text-align: center; padding: 7px 6px; font-size: 12px; }
+    .btn { min-height: 36px; justify-content: center; white-space: normal; text-align: center; }
+    .btn.sm { min-height: 32px; padding: 5px 10px; font-size: 12.5px; }
+    .input, select, textarea { font-size: 15px; min-height: 36px; }
+
+    /* Bộ lọc xếp lưới 2 cột gọn gàng */
+    .filters, .entry-header {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; padding: 10px;
+    }
+    .filters label, .entry-header label { width: 100%; min-width: 0 !important; }
+    .filters label:last-child { grid-column: 1 / -1; }
+    .entry-header > div {
+      grid-column: 1 / -1; margin-left: 0 !important;
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .entry-header > div .btn { flex: 1 1 140px; }
+    #saveEntriesBtn { flex: 1 1 100%; }
+    #entryListMode .entry-header label:nth-last-child(2),
+    #entryListMode .entry-header label:last-child { grid-column: 1 / -1; }
+
+    /* Các nút xác nhận hàng loạt trên card-head xếp rộng dễ bấm */
+    #reconfirmCard .card-head > div,
+    #tab-entries > .card:last-child .card-head > div {
+      width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    #confirmFilteredBtn, #batchResolveBtn { grid-column: 1 / -1; width: 100%; }
+    #reconfirmFilter { grid-column: 1 / -1; width: 100%; }
+
+    /* Chuyển 2 bảng Đối chiếu & Xác nhận lại thành dạng Thẻ (Card) không cần cuộn ngang */
+    .table-wrap { border: none; background: transparent; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.mobile-cards { border-collapse: separate; border-spacing: 0 8px; width: 100%; }
+    table.mobile-cards thead { display: none; }
+    table.mobile-cards tbody, table.mobile-cards tr { display: block; width: 100%; }
+    table.mobile-cards tbody tr {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(15,23,42,.06);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+    }
+    table.mobile-cards tbody tr.row-req { background: #faf5ff; border-color: #c4b5fd; }
+    table.mobile-cards tbody tr.row-locked { background: #f8fff9; border-color: #bbf7d0; }
+    table.mobile-cards tbody td {
+      display: block; border: none; padding: 0; text-align: left !important;
+      background: transparent !important;
+    }
+    table.mobile-cards tbody td:empty { display: none; }
+
+    /* Bố cục từng ô trong Card của Bảng Giao nhận lần đầu (#recordsTable) */
+    #recordsTable tbody td:nth-child(1) { order: 1; flex: 0 0 auto; } /* Checkbox */
+    #recordsTable tbody td:nth-child(5) { order: 2; flex: 1 1 60%; font-size: 14.5px; } /* Tên NVL */
+    #recordsTable tbody td:nth-child(3) { order: 3; flex: 0 0 auto; } /* Xưởng */
+    #recordsTable tbody td:nth-child(2) { order: 4; flex: 0 0 auto; font-size: 12px; color: var(--muted); } /* Ngày/Ca */
+    #recordsTable tbody td:nth-child(4) { order: 5; flex: 0 0 auto; font-size: 12px; color: var(--muted); } /* Mã NVL */
+    #recordsTable tbody td:nth-child(6) { order: 6; flex: 0 0 auto; } /* Mảng */
+    #recordsTable tbody td:nth-child(7) {
+      order: 7; flex: 1 1 45%; font-size: 16px; padding-top: 4px;
+    } /* Số lượng nổi bật */
+    #recordsTable tbody td:nth-child(8) { order: 8; flex: 1 1 48%; padding-top: 4px; } /* Trạng thái */
+    #recordsTable tbody td:nth-child(9) { order: 9; flex: 1 1 100%; font-size: 12.5px; } /* Ghi chú */
+    #recordsTable tbody td:nth-child(10) {
+      order: 10; flex: 1 1 100%; padding-top: 8px; margin-top: 4px;
+      border-top: 1px dashed #e2e8f0; display: flex; flex-wrap: wrap; gap: 6px;
+      white-space: normal !important;
+    }
+    #recordsTable tbody td:nth-child(10) .btn { flex: 1 1 auto; }
+
+    /* Bố cục từng ô trong Card của Bảng Xác nhận lại (#reconfirmTable) */
+    #reconfirmTable tbody td:nth-child(3) { order: 1; flex: 1 1 70%; font-size: 14.5px; } /* Tên NVL */
+    #reconfirmTable tbody td:nth-child(2) { order: 2; flex: 0 0 auto; } /* Xưởng */
+    #reconfirmTable tbody td:nth-child(1) { order: 3; flex: 0 0 auto; font-size: 12px; } /* Ngày/Ca */
+    #reconfirmTable tbody td:nth-child(4) { order: 4; flex: 0 0 auto; } /* Mảng */
+    #reconfirmTable tbody td:nth-child(5) {
+      order: 5; flex: 1 1 100%; font-size: 15px; background: #f3e8ff !important;
+      padding: 6px 8px; border-radius: 6px;
+    } /* SL cũ -> SL đề xuất */
+    #reconfirmTable tbody td:nth-child(6) { order: 6; flex: 1 1 100%; } /* Lý do */
+    #reconfirmTable tbody td:nth-child(7) { order: 7; flex: 1 1 100%; } /* Trạng thái */
+    #reconfirmTable tbody td:nth-child(8) {
+      order: 8; flex: 1 1 100%; padding-top: 8px; border-top: 1px dashed #ddd6fe;
+      display: flex; gap: 6px; white-space: normal !important;
+    }
+    #reconfirmTable tbody td:nth-child(8) .btn { flex: 1; }
+
+    /* Nhập từng dòng & Nhập theo List dạng Card gọn cho điện thoại */
+    .list-scroll { max-height: 62vh; border: none; background: transparent; }
+    table.list-dt thead, table.entry-table thead { display: none; }
+    table.list-dt tbody, table.entry-table tbody { display: block; }
+    table.list-dt tbody tr {
+      display: grid; grid-template-columns: 1.55fr 0.72fr 0.73fr;
+      gap: 6px; background: #fff; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-bottom: 8px;
+    }
+    table.entry-table tbody tr {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px; background: #fff; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-bottom: 8px;
+    }
+    table.list-dt tbody tr.list-filled { background: #eff6ff; border-color: #93c5fd; }
+    table.list-dt tbody td, table.entry-table tbody td { display: block; padding: 0; border: none; }
+    table.list-dt input, table.list-dt select { min-height: 36px; font-size: 14px; }
+    table.list-dt tbody td:nth-child(1) { display: none; }
+    table.list-dt tbody td:nth-child(2) { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); }
+    table.list-dt tbody td:nth-child(3) { grid-column: 1 / -1; font-size: 14px; margin-bottom: 2px; }
+    table.list-dt tbody td:nth-child(4) { grid-column: 1 / 2; }
+    table.list-dt tbody td:nth-child(5) { grid-column: 2 / 3; }
+    table.list-dt tbody td:nth-child(6) { grid-column: 3 / 4; }
+    table.list-dt tbody td:nth-child(7) { grid-column: 1 / 2; }
+    table.list-dt tbody td:nth-child(8) { grid-column: 2 / 4; }
+    table.list-dt tbody td:nth-child(9) { grid-column: 1 / -1; }
+    table.list-dt .l-qty { font-size: 16px; border-color: #93c5fd; background: #fff; }
+
+    table.entry-table tbody td:nth-child(1) { grid-column: 1 / -1; }
+    table.entry-table tbody td:nth-child(2) { grid-column: 1 / 2; }
+    table.entry-table tbody td:nth-child(3) { grid-column: 2 / 3; }
+    table.entry-table tbody td:nth-child(4) { grid-column: 3 / 4; }
+    table.entry-table tbody td:nth-child(5) { grid-column: 1 / 2; }
+    table.entry-table tbody td:nth-child(6) { grid-column: 2 / 4; }
+    table.entry-table tbody td:nth-child(7) { grid-column: 1 / 3; }
+    table.entry-table tbody td:nth-child(8) { grid-column: 3 / 4; }
+
+    /* Cố định cột Tên NVL khi vuốt ngang bảng Tổng hợp Ngày/Tháng */
+    #summaryTableWrap { border: 1px solid var(--border); background: #fff; }
+    #summaryTableWrap table.dt th:nth-child(2),
+    #summaryTableWrap table.dt td:nth-child(2) {
+      position: sticky; left: 0; z-index: 1; background: #fff;
+      box-shadow: 2px 0 4px rgba(15,23,42,.08); max-width: 155px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #summaryTableWrap table.dt thead th:nth-child(2) { background: #f8fafc; z-index: 2; }
+
+    /* Modal & Toast vừa khít màn hình nhỏ */
+    .modal { max-height: 92vh; display: flex; flex-direction: column; }
+    .modal-body { overflow-y: auto; padding: 14px; }
+    .modal-foot { padding: 10px 14px; }
+    .modal-foot .btn { flex: 1; }
+    .toast { left: 12px; right: 12px; bottom: 14px; text-align: center; }
+    .login-card { padding: 22px 20px; }
+  }
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -497,7 +676,7 @@
             </div>
           </div>
           <div class="table-wrap" style="background:#fff;">
-            <table class="dt">
+            <table class="dt mobile-cards" id="reconfirmTable">
               <thead>
                 <tr>
                   <th>Ngày / Ca</th>
@@ -560,7 +739,7 @@
           </div>
 
           <div class="table-wrap">
-            <table class="dt">
+            <table class="dt mobile-cards" id="recordsTable">
               <thead>
                 <tr>
                   <th style="width:30px"><input type="checkbox" id="chkAll"></th>
@@ -669,7 +848,7 @@
               <input type="text" id="catSearch" class="input" placeholder="🔍 Mã NVL, tên cũ hoặc tên chuẩn MISA...">
             </label>
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap" style="background:#fff; border:1px solid var(--border);">
             <table class="dt">
               <thead>
                 <tr>
@@ -695,7 +874,7 @@
             <h3>📜 Nhật ký Kiểm toán (Lịch sử Nhập · Xác nhận Khóa · Mở khóa Sửa)</h3>
             <span class="muted small">Lưu vết bất biến trên tab LICH_SU_SUA của Google Sheets</span>
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap" style="background:#fff; border:1px solid var(--border);">
             <table class="dt">
               <thead>
                 <tr>
@@ -728,7 +907,7 @@
             <b>Xí nghiệp (1–2 tài khoản)</b> chỉ nhập số liệu &amp; duyệt đề xuất sửa từ Kho.
             <b>Bộ phận Kho (3–4 tài khoản)</b> mỗi thủ kho gắn 1 mảng (<code>Nguyên liệu</code>, <code>Phụ gia</code>, <code>Sản phẩm</code>, <code>Bao bì</code>) và chỉ được Xác nhận/Khóa đúng mảng mình phụ trách.
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap" style="background:#fff; border:1px solid var(--border);">
             <table class="dt">
               <thead>
                 <tr>

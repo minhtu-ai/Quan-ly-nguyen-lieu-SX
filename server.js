@@ -105,6 +105,22 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (url.pathname === '/huong-dan.html') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(fs.readFileSync(path.join(DIR, 'HUONG_DAN_SU_DUNG_APP.html'), 'utf8'));
+    return;
+  }
+
+  if (url.pathname.startsWith('/huong-dan-images/')) {
+    const imgName = path.basename(url.pathname);
+    const imgPath = path.join(DIR, 'huong-dan-images', imgName);
+    if (fs.existsSync(imgPath)) {
+      res.writeHead(200, { 'Content-Type': 'image/png' });
+      res.end(fs.readFileSync(imgPath));
+      return;
+    }
+  }
+
   if (url.pathname.startsWith('/api/')) {
     const action = url.pathname.replace('/api/', '');
     let body = '';

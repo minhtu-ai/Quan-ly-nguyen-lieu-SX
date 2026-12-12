@@ -209,6 +209,14 @@ async function enterApp() {
   $('#ddEmail').textContent = u.email;
   $('#ddRole').textContent = roleLabel(u.role, u.domain);
 
+  // Gắn link Hướng dẫn lọc đúng theo bộ phận của tài khoản đang đăng nhập
+  const guideBtn = $('#guideBtn');
+  if (guideBtn) {
+    const isGas = (typeof google !== 'undefined' && google.script && google.script.run);
+    const baseGuide = isGas ? 'https://quan-ly-nguyen-lieu-sx.vercel.app/huong-dan.html' : '/huong-dan.html';
+    guideBtn.href = baseGuide + '?role=' + encodeURIComponent(u.role || 'all');
+  }
+
   // Ẩn/hiện theo quyền
   $$('.admin-only').forEach(el => el.classList.toggle('hidden', u.role !== 'admin'));
   $$('.xn-only').forEach(el => el.classList.toggle('hidden', u.role !== 'xi_nghiep' && u.role !== 'admin'));

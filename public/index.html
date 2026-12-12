@@ -326,6 +326,7 @@
       </nav>
       <div class="top-right">
         <div class="sync" id="syncInfo" title="Đồng bộ dữ liệu với Google Sheets"><span class="dot"></span><span id="syncText">Sẵn sàng</span></div>
+        <a class="btn icon" id="guideBtn" href="/huong-dan.html" target="_blank" title="Mở hướng dẫn sử dụng dành cho bộ phận của bạn" style="text-decoration:none; font-size:12.5px;">📖 Hướng dẫn</a>
         <button class="btn icon" id="refreshBtn" title="Đồng bộ ngay">⟳</button>
         <div class="user-menu">
           <button class="user-pill" id="userBtn">
@@ -971,6 +972,14 @@ async function enterApp() {
   $('#ddName').textContent = u.name;
   $('#ddEmail').textContent = u.email;
   $('#ddRole').textContent = roleLabel(u.role, u.domain);
+
+  // Gắn link Hướng dẫn lọc đúng theo bộ phận của tài khoản đang đăng nhập
+  const guideBtn = $('#guideBtn');
+  if (guideBtn) {
+    const isGas = (typeof google !== 'undefined' && google.script && google.script.run);
+    const baseGuide = isGas ? 'https://quan-ly-nguyen-lieu-sx.vercel.app/huong-dan.html' : '/huong-dan.html';
+    guideBtn.href = baseGuide + '?role=' + encodeURIComponent(u.role || 'all');
+  }
 
   // Ẩn/hiện theo quyền
   $$('.admin-only').forEach(el => el.classList.toggle('hidden', u.role !== 'admin'));

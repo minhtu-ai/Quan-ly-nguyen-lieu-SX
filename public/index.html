@@ -273,6 +273,21 @@
   table.list-dt tbody tr:hover { background: #f8fafc; }
   table.list-dt tbody tr.list-filled { background: #eff6ff; }
   table.list-dt tbody tr.list-filled:hover { background: #dbeafe; }
+  table.list-dt tbody tr.list-extra td:nth-child(3) { padding-left: 16px; }
+  table.list-dt tbody tr.list-extra { background: #f8fafc; }
+  table.list-dt tbody tr.list-extra.list-filled { background: #eff6ff; }
+  .btn-add-extra {
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd;
+    padding: 3px 8px; border-radius: 6px; font-weight: 700; cursor: pointer;
+    font-size: 13px; line-height: 1.2;
+  }
+  .btn-add-extra:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .btn-del-extra {
+    background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5;
+    padding: 3px 7px; border-radius: 6px; font-weight: 700; cursor: pointer;
+    font-size: 12px; line-height: 1.2; margin-left: 3px;
+  }
+  .btn-del-extra:hover { background: #b91c1c; color: #fff; }
   table.list-dt input, table.list-dt select {
     padding: 5px 7px; font-size: 12.5px; border-radius: 6px; width: 100%;
   }
@@ -426,7 +441,11 @@
     table.list-dt tbody td:nth-child(6) { grid-column: 3 / 4; }
     table.list-dt tbody td:nth-child(7) { grid-column: 1 / 2; }
     table.list-dt tbody td:nth-child(8) { grid-column: 2 / 4; }
-    table.list-dt tbody td:nth-child(9) { grid-column: 1 / -1; }
+    table.list-dt tbody td:nth-child(9) { grid-column: 1 / 3; }
+    table.list-dt tbody td:nth-child(10) { grid-column: 3 / 4; display: flex; justify-content: flex-end; align-items: center; gap: 4px; }
+    table.list-dt tbody tr.list-extra { border-left: 3px solid #2563eb; }
+    table.list-dt tbody tr.list-extra td:nth-child(3) { padding-left: 0; }
+    .btn-add-extra, .btn-del-extra { min-height: 34px; padding: 4px 10px; }
     table.list-dt .l-qty { font-size: 16px; border-color: #93c5fd; background: #fff; }
 
     table.entry-table tbody td:nth-child(1) { grid-column: 1 / -1; }
@@ -636,7 +655,7 @@
               </label>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
-              <span class="muted small">💡 Dò từ trên xuống và nhập thẳng vào cột <b>Số lượng</b> (bấm <b>Enter</b> để nhảy nhanh xuống dòng kế tiếp). Có thể đổi riêng Ngày / Xưởng / Ca trên từng dòng.</span>
+              <span class="muted small">💡 Dò từ trên xuống và nhập thẳng vào cột <b>Số lượng</b> (bấm <b>Enter</b> để nhảy nhanh xuống dòng kế tiếp). Bấm dấu <b>+</b> ở cuối dòng để thêm dòng cho xưởng khác hoặc ca khác của cùng nguyên liệu.</span>
               <div style="display:flex; gap:8px;">
                 <button type="button" class="btn sm" id="listClearBtn">↺ Xóa nháp</button>
                 <button type="button" class="btn primary" id="saveListBtn">💾 Lưu tất cả dòng đã nhập (<span id="listFilledCount">0</span>)</button>
@@ -646,15 +665,16 @@
               <table class="list-dt">
                 <thead>
                   <tr>
-                    <th style="width:40px">#</th>
-                    <th style="width:82px">Mã NVL</th>
+                    <th style="width:36px">#</th>
+                    <th style="width:80px">Mã NVL</th>
                     <th>Tên nguyên liệu</th>
-                    <th style="width:130px">Ngày</th>
-                    <th style="width:76px">Xưởng</th>
-                    <th style="width:78px">Ca</th>
-                    <th style="width:105px">Loại GD</th>
+                    <th style="width:128px">Ngày</th>
+                    <th style="width:74px">Xưởng</th>
+                    <th style="width:76px">Ca</th>
+                    <th style="width:102px">Loại GD</th>
                     <th style="width:105px" class="right">Số lượng</th>
-                    <th style="width:140px">Ghi chú</th>
+                    <th style="width:130px">Ghi chú</th>
+                    <th style="width:68px" class="center">Thêm</th>
                   </tr>
                 </thead>
                 <tbody id="listEntryBody"></tbody>
@@ -957,6 +977,8 @@ const APP = {
   sumMode: 'day',
   entryMode: 'row',
   listDraft: {},
+  listExtras: {},
+  listExtraSeq: 0,
   selectedIds: new Set()
 };
 
@@ -2166,13 +2188,13 @@ function openUserModal(email) {
 }
 
 /* ------------------------------------------------------------------------ */
-/*  1B. NHẬP LIỆU THEO LIST (TOÀN BỘ NGUYÊN LIỆU)                           */
+/*  1B. NHẬP LIỆU THEO LIST (TOÀN BỘ NGUYÊN LIỆU + NÚT "+" THÊM XƯỞNG/CA)   */
 /* ------------------------------------------------------------------------ */
-function getListDraft(key) {
-  const defDate = $('#listDefDate').value || todayISO();
-  const defWs = $('#listDefWs').value || 'F1';
-  const defShift = $('#listDefShift').value || 'Ca 1';
-  return APP.listDraft[key] || { date: defDate, workshop: defWs, shift: defShift, txType: 'Nhận', qty: '', note: '' };
+const WS_CYCLE = ['F1', 'F3', 'F4', 'F5'];
+
+function nextWorkshop(ws) {
+  const idx = WS_CYCLE.indexOf(ws);
+  return WS_CYCLE[(idx >= 0 ? idx + 1 : 0) % WS_CYCLE.length];
 }
 
 function updateListFilledCount() {
@@ -2185,6 +2207,59 @@ function updateListFilledCount() {
   $('#saveListBtn').disabled = count === 0;
 }
 
+function addListExtraRow(itemName, sourceRowKey) {
+  const scrollBox = document.querySelector('.list-scroll');
+  const prevScroll = scrollBox ? scrollBox.scrollTop : 0;
+
+  if (!APP.listExtras[itemName]) APP.listExtras[itemName] = [];
+  const exId = 'ex_' + (++APP.listExtraSeq);
+  APP.listExtras[itemName].push(exId);
+
+  const defDate = $('#listDefDate').value || todayISO();
+  const defWs = $('#listDefWs').value || 'F1';
+  const defShift = $('#listDefShift').value || 'Ca 1';
+  const srcDraft = APP.listDraft[sourceRowKey];
+  const baseWs = (srcDraft && srcDraft.workshop) ? srcDraft.workshop : defWs;
+  const baseDate = (srcDraft && srcDraft.date) ? srcDraft.date : defDate;
+  const baseShift = (srcDraft && srcDraft.shift) ? srcDraft.shift : defShift;
+
+  const newKey = itemName + '::' + exId;
+  // Gợi ý sẵn Xưởng kế tiếp (F1 -> F3 -> F4 -> F5) để nhập nhanh không cần chọn lại nhiều
+  APP.listDraft[newKey] = {
+    itemName: itemName,
+    date: baseDate,
+    workshop: nextWorkshop(baseWs),
+    shift: baseShift,
+    txType: 'Nhận',
+    qty: '',
+    note: ''
+  };
+
+  renderListEntry();
+  if (scrollBox) scrollBox.scrollTop = prevScroll;
+
+  // Tự focus vào ô Số lượng của dòng mới thêm
+  const newTr = $('#listEntryBody tr[data-row-key="' + CSS.escape(newKey) + '"]');
+  if (newTr) {
+    const qIn = newTr.querySelector('.l-qty');
+    if (qIn) qIn.focus();
+  }
+}
+
+function removeListExtraRow(itemName, exId) {
+  const scrollBox = document.querySelector('.list-scroll');
+  const prevScroll = scrollBox ? scrollBox.scrollTop : 0;
+
+  if (APP.listExtras[itemName]) {
+    APP.listExtras[itemName] = APP.listExtras[itemName].filter(id => id !== exId);
+    if (APP.listExtras[itemName].length === 0) delete APP.listExtras[itemName];
+  }
+  delete APP.listDraft[itemName + '::' + exId];
+
+  renderListEntry();
+  if (scrollBox) scrollBox.scrollTop = prevScroll;
+}
+
 function renderListEntry() {
   const dom = $('#listDomainFilter').value;
   const q = $('#listSearch').value.trim().toLowerCase();
@@ -2193,33 +2268,51 @@ function renderListEntry() {
   const defWs = $('#listDefWs').value || 'F1';
   const defShift = $('#listDefShift').value || 'Ca 1';
 
-  const list = APP.catalog.filter((c, idx) => {
-    if (dom !== 'all' && c.domain !== dom) return false;
-    if (q && !(c.code + ' ' + c.name + ' ' + c.misaName).toLowerCase().includes(q)) return false;
-    const key = c.name;
-    const d = APP.listDraft[key];
-    const ev = d && d.qty ? evalQtyExpr(d.qty) : { ok: false, value: 0 };
-    const hasQty = ev.ok && ev.value !== 0;
-    if (onlyFilled && !hasQty) return false;
-    return true;
+  // Xây dựng danh sách phẳng gồm dòng chính + các dòng phụ (bấm dấu +) của từng nguyên liệu
+  const flatRows = [];
+  let stt = 0;
+  APP.catalog.forEach(c => {
+    if (dom !== 'all' && c.domain !== dom) return;
+    if (q && !(c.code + ' ' + c.name + ' ' + c.misaName).toLowerCase().includes(q)) return;
+    stt++;
+
+    const extras = APP.listExtras[c.name] || [];
+    const subKeys = ['0', ...extras];
+    subKeys.forEach((subId, subIdx) => {
+      const rowKey = c.name + '::' + subId;
+      const d = APP.listDraft[rowKey] || { itemName: c.name, date: defDate, workshop: defWs, shift: defShift, txType: 'Nhận', qty: '', note: '' };
+      const ev = d.qty ? evalQtyExpr(d.qty) : { ok: false, value: 0 };
+      const hasQty = ev.ok && ev.value !== 0;
+      if (onlyFilled && !hasQty) return;
+      flatRows.push({
+        cat: c, stt: stt, subId: subId, isExtra: subIdx > 0, rowKey: rowKey, draft: d, filled: hasQty
+      });
+    });
   });
 
   const tbody = $('#listEntryBody');
-  if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="9" class="center muted" style="padding:24px">Không có mặt hàng nào khớp bộ lọc.</td></tr>';
+  if (!flatRows.length) {
+    tbody.innerHTML = '<tr><td colspan="10" class="center muted" style="padding:24px">Không có mặt hàng nào khớp bộ lọc.</td></tr>';
     updateListFilledCount();
     return;
   }
 
-  tbody.innerHTML = list.map((c, idx) => {
-    const key = c.name;
-    const d = APP.listDraft[key] || { date: defDate, workshop: defWs, shift: defShift, txType: 'Nhận', qty: '', note: '' };
-    const ev = d.qty ? evalQtyExpr(d.qty) : { ok: false, value: 0 };
-    const filled = ev.ok && ev.value !== 0;
-    return '<tr class="' + (filled ? 'list-filled' : '') + '" data-key="' + esc(key) + '">' +
-      '<td class="muted small">' + (idx + 1) + '</td>' +
+  tbody.innerHTML = flatRows.map(item => {
+    const c = item.cat;
+    const d = item.draft;
+    const trCls = (item.filled ? 'list-filled ' : '') + (item.isExtra ? 'list-extra' : '');
+    const nameCell = item.isExtra
+      ? '<span class="muted small">↳ Thêm xưởng/ca:</span> <b>' + esc(c.name) + '</b> <span class="small muted">(' + esc(c.unit) + ')</span>'
+      : '<b>' + esc(c.name) + '</b> <span class="pill domain">' + esc(c.domain) + '</span> <span class="small muted">(' + esc(c.unit) + ')</span>';
+
+    const actionBtns =
+      '<button type="button" class="btn-add-extra" title="Thêm 1 dòng nữa cho nguyên liệu này (nhập xưởng khác / ca khác)">+</button>' +
+      (item.isExtra ? '<button type="button" class="btn-del-extra" title="Xóa dòng thêm này">✕</button>' : '');
+
+    return '<tr class="' + trCls.trim() + '" data-row-key="' + esc(item.rowKey) + '" data-item="' + esc(c.name) + '" data-sub="' + esc(item.subId) + '">' +
+      '<td class="muted small">' + (item.isExtra ? '↳' : item.stt) + '</td>' +
       '<td class="mono small">' + (c.code ? esc(c.code) : '<span class="muted">—</span>') + '</td>' +
-      '<td><b>' + esc(c.name) + '</b> <span class="pill domain">' + esc(c.domain) + '</span> <span class="small muted">(' + esc(c.unit) + ')</span></td>' +
+      '<td>' + nameCell + '</td>' +
       '<td><input type="date" class="l-date" value="' + esc(d.date || defDate) + '"></td>' +
       '<td><select class="l-ws">' +
         ['F1','F3','F4','F5'].map(w => '<option value="' + w + '" ' + ((d.workshop || defWs) === w ? 'selected' : '') + '>' + w + '</option>').join('') +
@@ -2234,14 +2327,19 @@ function renderListEntry() {
       '</select></td>' +
       '<td><input type="text" inputmode="decimal" class="l-qty" placeholder="0 hoặc 4*0.5" value="' + esc(d.qty) + '"></td>' +
       '<td><input type="text" class="l-note" placeholder="Ghi chú..." value="' + esc(d.note || '') + '"></td>' +
+      '<td class="center" style="white-space:nowrap">' + actionBtns + '</td>' +
     '</tr>';
   }).join('');
 
-  // Gắn sự kiện lưu nháp trực tiếp, tự tính công thức & phím Enter nhảy dòng
+  // Gắn sự kiện lưu nháp trực tiếp, nút +/-, tự tính công thức & phím Enter nhảy dòng
   const rows = Array.from(tbody.querySelectorAll('tr'));
   rows.forEach((tr, rIdx) => {
-    const key = tr.dataset.key;
+    const rowKey = tr.dataset.rowKey;
+    const itemName = tr.dataset.item;
+    const subId = tr.dataset.sub;
+    const isExtra = subId !== '0';
     const qtyInput = tr.querySelector('.l-qty');
+
     const syncRow = () => {
       const qtyVal = qtyInput.value.trim();
       const noteVal = tr.querySelector('.l-note').value.trim();
@@ -2252,10 +2350,12 @@ function renderListEntry() {
       const ev = evalQtyExpr(qtyVal);
       const hasQty = ev.ok && ev.value !== 0;
 
-      if (qtyVal || noteVal) {
-        APP.listDraft[key] = { date: dateVal, workshop: wsVal, shift: shiftVal, txType: typeVal, qty: qtyVal, note: noteVal };
+      if (qtyVal || noteVal || isExtra) {
+        APP.listDraft[rowKey] = {
+          itemName: itemName, date: dateVal, workshop: wsVal, shift: shiftVal, txType: typeVal, qty: qtyVal, note: noteVal
+        };
       } else {
-        delete APP.listDraft[key];
+        delete APP.listDraft[rowKey];
       }
       tr.classList.toggle('list-filled', hasQty);
       qtyInput.style.borderColor = (qtyVal && !ev.ok) ? '#dc2626' : '';
@@ -2277,6 +2377,18 @@ function renderListEntry() {
       el.addEventListener('input', syncRow);
       el.addEventListener('change', syncRow);
     });
+
+    const addBtn = tr.querySelector('.btn-add-extra');
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        syncRow();
+        addListExtraRow(itemName, rowKey);
+      });
+    }
+    const delBtn = tr.querySelector('.btn-del-extra');
+    if (delBtn) {
+      delBtn.addEventListener('click', () => removeListExtraRow(itemName, subId));
+    }
 
     qtyInput.addEventListener('blur', resolveFormula);
     qtyInput.addEventListener('keydown', (e) => {
@@ -2302,21 +2414,22 @@ async function saveListEntries() {
   const defWs = $('#listDefWs').value || 'F1';
   const defShift = $('#listDefShift').value || 'Ca 1';
 
-  for (const [key, d] of Object.entries(APP.listDraft)) {
+  for (const [rowKey, d] of Object.entries(APP.listDraft)) {
     if (!d || !d.qty) continue;
+    const itemName = d.itemName || rowKey.split('::')[0];
     const ev = evalQtyExpr(d.qty);
     if (!ev.ok) {
-      showToast('Công thức số lượng không hợp lệ ở mặt hàng: ' + key + ' (' + d.qty + ')', 'err');
+      showToast('Công thức số lượng không hợp lệ ở mặt hàng: ' + itemName + ' (' + d.qty + ')', 'err');
       return;
     }
     if (ev.value === 0) continue;
-    const cat = APP.catalog.find(c => c.name === key);
+    const cat = APP.catalog.find(c => c.name === itemName);
     payload.push({
       date: d.date || defDate,
       shift: d.shift || defShift,
       workshop: d.workshop || defWs,
       itemCode: cat ? cat.code : '',
-      itemName: key,
+      itemName: itemName,
       domain: cat ? cat.domain : 'Nguyên liệu',
       unit: cat ? cat.unit : 'Tấn',
       txType: d.txType || 'Nhận',
@@ -2336,6 +2449,7 @@ async function saveListEntries() {
   try {
     await callApi('apiAddEntries', APP.token, payload);
     APP.listDraft = {};
+    APP.listExtras = {};
     showToast('Đã lưu ' + payload.length + ' dòng nguyên liệu từ List lên Google Sheet!', 'ok');
     await refreshData();
   } catch (err) {
@@ -2378,8 +2492,9 @@ window.addEventListener('DOMContentLoaded', () => {
   $('#listSearch').addEventListener('input', renderListEntry);
   $('#saveListBtn').addEventListener('click', saveListEntries);
   $('#listClearBtn').addEventListener('click', () => {
-    if (Object.keys(APP.listDraft).length && !confirm('Xóa toàn bộ số lượng nháp đang nhập trong List?')) return;
+    if ((Object.keys(APP.listDraft).length || Object.keys(APP.listExtras).length) && !confirm('Xóa toàn bộ số lượng nháp và các dòng thêm phụ trong List?')) return;
     APP.listDraft = {};
+    APP.listExtras = {};
     renderListEntry();
   });
 

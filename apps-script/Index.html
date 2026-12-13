@@ -179,7 +179,7 @@
               </label>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
-              <span class="muted small">💡 Dò từ trên xuống và nhập thẳng vào cột <b>Số lượng</b> (bấm <b>Enter</b> để nhảy nhanh xuống dòng kế tiếp). Có thể đổi riêng Ngày / Xưởng / Ca trên từng dòng.</span>
+              <span class="muted small">💡 Dò từ trên xuống và nhập thẳng vào cột <b>Số lượng</b> (bấm <b>Enter</b> để nhảy nhanh xuống dòng kế tiếp). Bấm dấu <b>+</b> ở cuối dòng để thêm dòng cho xưởng khác hoặc ca khác của cùng nguyên liệu.</span>
               <div style="display:flex; gap:8px;">
                 <button type="button" class="btn sm" id="listClearBtn">↺ Xóa nháp</button>
                 <button type="button" class="btn primary" id="saveListBtn">💾 Lưu tất cả dòng đã nhập (<span id="listFilledCount">0</span>)</button>
@@ -189,15 +189,16 @@
               <table class="list-dt">
                 <thead>
                   <tr>
-                    <th style="width:40px">#</th>
-                    <th style="width:82px">Mã NVL</th>
+                    <th style="width:36px">#</th>
+                    <th style="width:80px">Mã NVL</th>
                     <th>Tên nguyên liệu</th>
-                    <th style="width:130px">Ngày</th>
-                    <th style="width:76px">Xưởng</th>
-                    <th style="width:78px">Ca</th>
-                    <th style="width:105px">Loại GD</th>
+                    <th style="width:128px">Ngày</th>
+                    <th style="width:74px">Xưởng</th>
+                    <th style="width:76px">Ca</th>
+                    <th style="width:102px">Loại GD</th>
                     <th style="width:105px" class="right">Số lượng</th>
-                    <th style="width:140px">Ghi chú</th>
+                    <th style="width:130px">Ghi chú</th>
+                    <th style="width:68px" class="center">Thêm</th>
                   </tr>
                 </thead>
                 <tbody id="listEntryBody"></tbody>

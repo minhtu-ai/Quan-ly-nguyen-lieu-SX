@@ -82,7 +82,8 @@ function doPost(e) {
       apiResolveEdit: apiResolveEdit,
       apiBatchResolveEdit: apiBatchResolveEdit,
       apiSaveUser: apiSaveUser,
-      apiProtectSheets: apiProtectSheets
+      apiProtectSheets: apiProtectSheets,
+      apiSyncCatalog: apiSyncCatalog
     };
     const fn = handlers[body.action];
     if (!fn) throw new Error('Không hỗ trợ API: ' + body.action);
@@ -236,7 +237,8 @@ function apiGetData(token) {
   const user = requireUser_(token);
   const ss = getSS_();
 
-  let catalog = readCatalog_(ss);
+  // Tự động đồng bộ từ file GGS Danh mục MISA (có cache 5 phút)
+  let catalog = getSyncedCatalog_(ss, false);
   let records = readRecords_(ss);
   let logs = readLogs_(ss);
   const users = (user.role === 'admin') ? readUsersSafe_(ss) : [];
@@ -262,6 +264,17 @@ function apiGetData(token) {
     users: users,
     links: links
   };
+}
+
+/**
+ * Admin bấm đồng bộ ngay lập tức từ file GGS Danh mục chuẩn hóa MISA (bỏ qua cache 5 phút)
+ */
+function apiSyncCatalog(token) {
+  const me = requireUser_(token);
+  if (me.role !== 'admin') throw new Error('Chỉ Quản trị viên mới được đồng bộ danh mục MISA.');
+  const ss = getSS_();
+  const catalog = getSyncedCatalog_(ss, true);
+  return { ok: true, count: catalog.length, catalog: catalog };
 }
 
 /**
@@ -304,25 +317,33 @@ function apiAddEntries(token, entries) {
       // Nếu chọn loại "Trả kho" mà người dùng nhập số dương -> tự động đổi thành số âm
       if (txType === 'Trả kho' && qty > 0) qty = -qty;
 
-      // Tìm thông tin chuẩn từ danh mục
-      const cat = catalog.find(c => c.name === itemName || (e.itemCode && c.code === e.itemCode));
-      const itemCode = cat ? cat.code : String(e.itemCode || '').trim();
+      // Tìm thông tin chuẩn từ danh mục MISA (trừ khi là dòng Tùy nhập / Phát sinh mới)
+      const isCustom = !!e.isCustom;
+      const cat = isCustom ? null : catalog.find(c => (e.itemCode && c.code === String(e.itemCode).trim()) || c.name === itemName);
+      if (!isCustom && !cat) {
+        throw new Error('Dòng ' + (i + 1) + ': "' + itemName + '" không có trong Danh mục chuẩn MISA. Vui lòng chọn đúng danh mục hoặc dùng dòng "Tùy nhập / Phát sinh mới".');
+      }
+      const itemCode = cat ? cat.code : '';
+      const finalName = cat ? cat.name : itemName;
       const domain = cat ? cat.domain : String(e.domain || 'Nguyên liệu').trim();
       const unit = cat ? cat.unit : String(e.unit || 'Tấn').trim();
-      const note = String(e.note || '').trim();
+      let note = String(e.note || '').trim();
+      if (isCustom && note.indexOf('[MỚI]') === -1) {
+        note = '[MỚI - Chưa có mã MISA]' + (note ? ' ' + note : '');
+      }
 
       const id = 'GN' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMddHHmmss') + '-' + Math.floor(100 + Math.random() * 900);
 
       newRows.push([
         id, "'" + dateStr, shift, workshop, itemCode ? ("'" + itemCode) : '',
-        itemName, domain, unit, qty, txType, note,
+        finalName, domain, unit, qty, txType, note,
         user.name + ' (' + user.email + ')', nowStr,
         STATUS.PENDING, '', '', '', '', '', '', nowStr
       ]);
 
       logRows.push([
         nowStr, id, "'" + dateStr, shift, workshop, itemCode ? ("'" + itemCode) : '',
-        itemName, domain, 'Nhập mới', '', qty, txType + (note ? ' - ' + note : ''), user.email
+        finalName, domain, 'Nhập mới', '', qty, txType + (note ? ' - ' + note : ''), user.email
       ]);
     }
 
@@ -801,6 +822,123 @@ function ensureSheet_(ss, name, headers) {
   return sh;
 }
 
+/**
+ * Đồng bộ trực tiếp danh mục chuẩn hóa MISA từ file 16ZokxgbCtZwTT3HadzOFTlyH_ecuPAFGzJLC_rejBDc
+ * (cache 5 phút, tự ghi bản sao về tab DANH_MUC_NVL; nếu file nguồn lỗi thì fallback đọc từ DANH_MUC_NVL)
+ */
+function getSyncedCatalog_(ss, force) {
+  const cache = CacheService.getScriptCache();
+  if (!force && cache.get('misa_cat_synced')) {
+    return readCatalog_(ss);
+  }
+  try {
+    const items = fetchMisaCatalogFromSource_();
+    if (items && items.length > 0) {
+      writeCatalogToSheet_(ss, items);
+      cache.put('misa_cat_synced', '1', 300); // Cache 5 phút
+      return items;
+    }
+  } catch (e) {
+    Logger.log('Không đọc được file danh mục MISA nguồn, dùng bản sao DANH_MUC_NVL: ' + e.message);
+  }
+  return readCatalog_(ss);
+}
+
+function fetchMisaCatalogFromSource_() {
+  const srcSS = SpreadsheetApp.openById(CONFIG.CATALOG_SHEET_ID);
+  const readTab = function(tabName) {
+    const sh = srcSS.getSheetByName(tabName);
+    if (!sh || sh.getLastRow() < 2) return [];
+    return sh.getRange(1, 1, sh.getLastRow(), Math.min(5, sh.getLastColumn())).getDisplayValues();
+  };
+  const isCode = function(s) { return /^\d{2}\.\d{3,5}$/.test(String(s || '').trim()); };
+  const out = [];
+
+  // 1. Nguyên liệu (2. Danh mục NLPB)
+  readTab('2. Danh mục NLPB').forEach(r => {
+    const code = String(r[1] || '').trim();
+    const name = String(r[2] || '').trim();
+    if (!isCode(code) || !name) return;
+    out.push({
+      group: 'NLPB', code: code, name: name, domain: 'Nguyên liệu',
+      spec: String(r[3] || '').trim(), unit: 'Tấn', note: String(r[4] || '').trim()
+    });
+  });
+
+  // 2. Phụ gia (3. Danh mục PGPB)
+  readTab('3. Danh mục PGPB').forEach(r => {
+    const code = String(r[1] || '').trim();
+    const name = String(r[2] || '').trim();
+    if (!isCode(code) || !name) return;
+    out.push({
+      group: 'PGPB', code: code, name: name, domain: 'Phụ gia',
+      spec: String(r[3] || '').trim(), unit: 'Tấn', note: String(r[4] || '').trim()
+    });
+  });
+
+  // 3. Sản phẩm (1. Danh mục SPPB) — tự ghép tên khách hàng cho Hàng xuất khẩu
+  let spSub = 'Nội địa';
+  readTab('1. Danh mục SPPB').forEach(r => {
+    const c0 = String(r[0] || '').trim();
+    if (/^I\.\s*/.test(c0)) spSub = 'Nội địa';
+    else if (/^II\.\s*/.test(c0)) spSub = 'Xuất khẩu';
+    else if (/^III\.\s*/.test(c0)) spSub = 'Hữu cơ';
+
+    const code = String(r[1] || '').trim();
+    let name = String(r[2] || '').trim();
+    const customer = String(r[3] || '').trim();
+    if (!isCode(code) || !name) return;
+    if (customer && name.toLowerCase().indexOf(customer.toLowerCase()) === -1) {
+      name = name + ' - ' + customer;
+    }
+    out.push({
+      group: 'SPPB - ' + spSub, code: code, name: name, domain: 'Sản phẩm',
+      spec: customer, unit: 'Tấn', note: ''
+    });
+  });
+
+  // 4. Bao bì (4. Danh mục BBPB) — tự tách Bộ và Kg (Túi PE lẻ, chỉ may bao)
+  let bbSub = 'Nội địa';
+  let isKgSection = false;
+  readTab('4. Danh mục BBPB').forEach(r => {
+    const c0 = String(r[0] || '').trim();
+    const c0Up = c0.toUpperCase();
+    if (c0Up.indexOf('TÚI PE LẺ') !== -1 || c0Up.indexOf('CHỈ MAY BAO') !== -1 || c0Up.indexOf('ĐVT: KG') !== -1) {
+      bbSub = 'Túi PE lẻ & Chỉ may';
+      isKgSection = true;
+    } else if (/^I\.\s*/.test(c0)) { bbSub = 'Nội địa'; isKgSection = false; }
+    else if (/^II\.\s*/.test(c0)) { bbSub = 'Xuất khẩu'; isKgSection = false; }
+    else if (/^III\.\s*/.test(c0)) { bbSub = 'Hữu cơ'; isKgSection = false; }
+    else if (/^IV\.\s*/.test(c0)) { bbSub = 'Bao trắng & VT khác'; isKgSection = false; }
+
+    const code = String(r[1] || '').trim();
+    const name = String(r[2] || '').trim();
+    if (!isCode(code) || !name) return;
+    out.push({
+      group: 'BBPB - ' + bbSub, code: code, name: name, domain: 'Bao bì',
+      spec: '', unit: isKgSection ? 'Kg' : 'Bộ', note: String(r[3] || '').trim()
+    });
+  });
+
+  return out;
+}
+
+function writeCatalogToSheet_(ss, items) {
+  const sh = ss.getSheetByName(CONFIG.TAB_DANH_MUC);
+  if (!sh) return;
+  const headers = [['NHÓM HÀNG', 'MÃ HÀNG HOÁ (MISA)', 'TÊN HÀNG HOÁ CHUẨN MISA', 'MẢNG PHỤ TRÁCH', 'QUY CÁCH / KHÁCH HÀNG', 'ĐVT', 'GHI CHÚ']];
+  const rows = items.map(c => [
+    c.group || '', c.code ? ("'" + c.code) : '', c.name || '', c.domain || '',
+    c.spec || '', c.unit || 'Tấn', c.note || ''
+  ]);
+  sh.getRange(1, 1, 1, 7).setValues(headers);
+  if (rows.length > 0) sh.getRange(2, 1, rows.length, 7).setValues(rows);
+  const lastRow = sh.getLastRow();
+  if (lastRow > rows.length + 1) {
+    sh.getRange(rows.length + 2, 1, lastRow - rows.length - 1, 7).clearContent();
+  }
+}
+
 function readCatalog_(ss) {
   const sh = ss.getSheetByName(CONFIG.TAB_DANH_MUC);
   if (!sh || sh.getLastRow() < 2) return [];
@@ -810,7 +948,7 @@ function readCatalog_(ss) {
     code: r[1],
     name: r[2],
     domain: r[3] || 'Nguyên liệu',
-    misaName: r[4],
+    spec: r[4],
     unit: r[5] || 'Tấn',
     note: r[6]
   }));

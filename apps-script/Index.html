@@ -64,6 +64,7 @@
             <button id="pwBtn">🔑 Đổi mật khẩu</button>
             <a id="linkMainSheet" class="admin-only hidden" target="_blank">📄 Mở Google Sheet dữ liệu</a>
             <a id="linkCatalogSheet" class="admin-only hidden" target="_blank">📚 Mở Danh mục chuẩn MISA</a>
+            <button id="syncCatalogBtn" class="admin-only hidden">🔄 Đồng bộ Danh mục MISA ngay</button>
             <button id="protectSheetBtn" class="admin-only hidden">🛡️ Khóa bảo vệ tab Google Sheet</button>
             <button id="logoutBtn">🚪 Đăng xuất</button>
           </div>
@@ -116,8 +117,9 @@
                   <option value="Bao bì">Bao bì</option>
                 </select>
               </label>
-              <div style="margin-left:auto; display:flex; gap:8px;">
-                <button type="button" class="btn" id="addRowBtn">+ Thêm dòng</button>
+              <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn" id="addRowBtn">+ Thêm dòng MISA</button>
+                <button type="button" class="btn warn" id="addCustomRowBtn" title="Dùng khi có vật tư phát sinh mới chưa kịp cấp mã MISA">+ Tùy nhập (Mới)</button>
                 <button type="button" class="btn primary" id="saveEntriesBtn">💾 Lưu phiếu ca lên Google Sheet</button>
               </div>
             </div>
@@ -142,8 +144,15 @@
             </div>
           </div>
 
-          <!-- CHẾ ĐỘ 2: NHẬP THEO LIST (TOÀN BỘ NGUYÊN LIỆU) -->
+          <!-- CHẾ ĐỘ 2: NHẬP THEO LIST (DANH MỤC CHUẨN MISA) -->
           <div id="entryListMode" class="hidden">
+            <div class="domain-pills" id="listDomainTabs">
+              <button type="button" data-dom="Nguyên liệu" class="active">🧱 Nguyên liệu <span class="d-cnt" data-cnt="Nguyên liệu"></span></button>
+              <button type="button" data-dom="Phụ gia">🧪 Phụ gia <span class="d-cnt" data-cnt="Phụ gia"></span></button>
+              <button type="button" data-dom="Sản phẩm">📦 Sản phẩm <span class="d-cnt" data-cnt="Sản phẩm"></span></button>
+              <button type="button" data-dom="Bao bì">🛍️ Bao bì <span class="d-cnt" data-cnt="Bao bì"></span></button>
+              <button type="button" data-dom="all">📚 Tất cả <span class="d-cnt" data-cnt="all"></span></button>
+            </div>
             <div class="entry-header">
               <label>Ngày mặc định
                 <input type="date" id="listDefDate" class="input">
@@ -162,17 +171,8 @@
                   <option value="Ca 2">Ca 2</option>
                 </select>
               </label>
-              <label>Lọc mảng
-                <select id="listDomainFilter">
-                  <option value="all">Tất cả 4 mảng</option>
-                  <option value="Nguyên liệu">Nguyên liệu</option>
-                  <option value="Phụ gia">Phụ gia</option>
-                  <option value="Sản phẩm">Sản phẩm</option>
-                  <option value="Bao bì">Bao bì</option>
-                </select>
-              </label>
-              <label style="flex:1; min-width:160px;">Tìm nhanh trong List
-                <input type="text" id="listSearch" class="input" placeholder="🔍 Gõ tên hoặc mã NVL...">
+              <label style="flex:1; min-width:180px;">Tìm nhanh trong List (Mã hoặc Tên MISA)
+                <input type="text" id="listSearch" class="input" placeholder="🔍 VD: 02.4000, DAP, Urea, CB42...">
               </label>
               <label style="flex-direction:row; align-items:center; gap:6px; cursor:pointer; padding-bottom:6px;">
                 <input type="checkbox" id="listOnlyFilled"> Chỉ hiện dòng đã nhập
@@ -368,8 +368,11 @@
       <section id="tab-catalog" class="tab-panel">
         <div class="card">
           <div class="card-head">
-            <h3>🗂️ Danh mục Nguyên liệu đã chuẩn hóa theo Mã hàng hoá MISA</h3>
-            <span class="muted small" id="catStats"></span>
+            <h3>🗂️ Danh mục Hàng hoá chuẩn hóa theo MISA (Tự động đồng bộ từ file GGS nguồn)</h3>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="muted small" id="catStats"></span>
+              <button class="btn sm primary admin-only hidden" id="catSyncBtn">🔄 Đồng bộ từ file MISA ngay</button>
+            </div>
           </div>
           <div class="filters">
             <label>Mảng phụ trách
@@ -381,15 +384,8 @@
                 <option value="Bao bì">Bao bì</option>
               </select>
             </label>
-            <label>Trạng thái mã MISA
-              <select id="catCodeFilter">
-                <option value="all">Tất cả</option>
-                <option value="has">Đã xác định Mã NVL</option>
-                <option value="empty">Chưa có mã (để trống)</option>
-              </select>
-            </label>
-            <label style="flex:1; min-width:200px;">Tìm kiếm
-              <input type="text" id="catSearch" class="input" placeholder="🔍 Mã NVL, tên cũ hoặc tên chuẩn MISA...">
+            <label style="flex:1; min-width:220px;">Tìm kiếm
+              <input type="text" id="catSearch" class="input" placeholder="🔍 Mã hàng hoá MISA, tên chuẩn, quy cách, khách hàng...">
             </label>
           </div>
           <div class="table-wrap" style="background:#fff; border:1px solid var(--border);">
@@ -397,12 +393,13 @@
               <thead>
                 <tr>
                   <th>STT</th>
-                  <th>Mã NVL (MISA)</th>
-                  <th>Tên trên file theo dõi</th>
+                  <th>Mã hàng hoá (MISA)</th>
+                  <th>Tên hàng hoá chuẩn MISA</th>
                   <th>Mảng phụ trách</th>
-                  <th>Tên chuẩn theo MISA</th>
+                  <th>Nhóm hàng</th>
+                  <th>Quy cách / KH</th>
                   <th>ĐVT</th>
-                  <th>Ghi chú đối chiếu</th>
+                  <th>Ghi chú</th>
                 </tr>
               </thead>
               <tbody id="catalogBody"></tbody>

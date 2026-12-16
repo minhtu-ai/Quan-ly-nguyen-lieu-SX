@@ -262,6 +262,24 @@
   }
 
   /* LIST ENTRY MODE */
+  .domain-pills {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .domain-pills button {
+    border: 1px solid #cbd5e1; background: #fff; color: #334155;
+    padding: 6px 12px; border-radius: 99px; font-family: inherit; font-size: 12.5px;
+    font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: .12s;
+  }
+  .domain-pills button:hover { background: #f1f5f9; }
+  .domain-pills button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .domain-pills .d-cnt {
+    background: #16a34a; color: #fff; font-size: 11px; padding: 1px 6px;
+    border-radius: 99px; font-weight: 700;
+  }
+  .domain-pills .d-cnt:empty { display: none; }
+  table.list-dt tbody tr.list-custom { background: #fffbeb; }
+  table.list-dt tbody tr.list-custom td:nth-child(2) { color: #b45309; font-weight: 700; }
   .list-scroll { max-height: 520px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
   table.list-dt { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.list-dt thead th {
@@ -540,6 +558,7 @@
             <button id="pwBtn">🔑 Đổi mật khẩu</button>
             <a id="linkMainSheet" class="admin-only hidden" target="_blank">📄 Mở Google Sheet dữ liệu</a>
             <a id="linkCatalogSheet" class="admin-only hidden" target="_blank">📚 Mở Danh mục chuẩn MISA</a>
+            <button id="syncCatalogBtn" class="admin-only hidden">🔄 Đồng bộ Danh mục MISA ngay</button>
             <button id="protectSheetBtn" class="admin-only hidden">🛡️ Khóa bảo vệ tab Google Sheet</button>
             <button id="logoutBtn">🚪 Đăng xuất</button>
           </div>
@@ -592,8 +611,9 @@
                   <option value="Bao bì">Bao bì</option>
                 </select>
               </label>
-              <div style="margin-left:auto; display:flex; gap:8px;">
-                <button type="button" class="btn" id="addRowBtn">+ Thêm dòng</button>
+              <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn" id="addRowBtn">+ Thêm dòng MISA</button>
+                <button type="button" class="btn warn" id="addCustomRowBtn" title="Dùng khi có vật tư phát sinh mới chưa kịp cấp mã MISA">+ Tùy nhập (Mới)</button>
                 <button type="button" class="btn primary" id="saveEntriesBtn">💾 Lưu phiếu ca lên Google Sheet</button>
               </div>
             </div>
@@ -618,8 +638,15 @@
             </div>
           </div>
 
-          <!-- CHẾ ĐỘ 2: NHẬP THEO LIST (TOÀN BỘ NGUYÊN LIỆU) -->
+          <!-- CHẾ ĐỘ 2: NHẬP THEO LIST (DANH MỤC CHUẨN MISA) -->
           <div id="entryListMode" class="hidden">
+            <div class="domain-pills" id="listDomainTabs">
+              <button type="button" data-dom="Nguyên liệu" class="active">🧱 Nguyên liệu <span class="d-cnt" data-cnt="Nguyên liệu"></span></button>
+              <button type="button" data-dom="Phụ gia">🧪 Phụ gia <span class="d-cnt" data-cnt="Phụ gia"></span></button>
+              <button type="button" data-dom="Sản phẩm">📦 Sản phẩm <span class="d-cnt" data-cnt="Sản phẩm"></span></button>
+              <button type="button" data-dom="Bao bì">🛍️ Bao bì <span class="d-cnt" data-cnt="Bao bì"></span></button>
+              <button type="button" data-dom="all">📚 Tất cả <span class="d-cnt" data-cnt="all"></span></button>
+            </div>
             <div class="entry-header">
               <label>Ngày mặc định
                 <input type="date" id="listDefDate" class="input">
@@ -638,17 +665,8 @@
                   <option value="Ca 2">Ca 2</option>
                 </select>
               </label>
-              <label>Lọc mảng
-                <select id="listDomainFilter">
-                  <option value="all">Tất cả 4 mảng</option>
-                  <option value="Nguyên liệu">Nguyên liệu</option>
-                  <option value="Phụ gia">Phụ gia</option>
-                  <option value="Sản phẩm">Sản phẩm</option>
-                  <option value="Bao bì">Bao bì</option>
-                </select>
-              </label>
-              <label style="flex:1; min-width:160px;">Tìm nhanh trong List
-                <input type="text" id="listSearch" class="input" placeholder="🔍 Gõ tên hoặc mã NVL...">
+              <label style="flex:1; min-width:180px;">Tìm nhanh trong List (Mã hoặc Tên MISA)
+                <input type="text" id="listSearch" class="input" placeholder="🔍 VD: 02.4000, DAP, Urea, CB42...">
               </label>
               <label style="flex-direction:row; align-items:center; gap:6px; cursor:pointer; padding-bottom:6px;">
                 <input type="checkbox" id="listOnlyFilled"> Chỉ hiện dòng đã nhập
@@ -844,8 +862,11 @@
       <section id="tab-catalog" class="tab-panel">
         <div class="card">
           <div class="card-head">
-            <h3>🗂️ Danh mục Nguyên liệu đã chuẩn hóa theo Mã hàng hoá MISA</h3>
-            <span class="muted small" id="catStats"></span>
+            <h3>🗂️ Danh mục Hàng hoá chuẩn hóa theo MISA (Tự động đồng bộ từ file GGS nguồn)</h3>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="muted small" id="catStats"></span>
+              <button class="btn sm primary admin-only hidden" id="catSyncBtn">🔄 Đồng bộ từ file MISA ngay</button>
+            </div>
           </div>
           <div class="filters">
             <label>Mảng phụ trách
@@ -857,15 +878,8 @@
                 <option value="Bao bì">Bao bì</option>
               </select>
             </label>
-            <label>Trạng thái mã MISA
-              <select id="catCodeFilter">
-                <option value="all">Tất cả</option>
-                <option value="has">Đã xác định Mã NVL</option>
-                <option value="empty">Chưa có mã (để trống)</option>
-              </select>
-            </label>
-            <label style="flex:1; min-width:200px;">Tìm kiếm
-              <input type="text" id="catSearch" class="input" placeholder="🔍 Mã NVL, tên cũ hoặc tên chuẩn MISA...">
+            <label style="flex:1; min-width:220px;">Tìm kiếm
+              <input type="text" id="catSearch" class="input" placeholder="🔍 Mã hàng hoá MISA, tên chuẩn, quy cách, khách hàng...">
             </label>
           </div>
           <div class="table-wrap" style="background:#fff; border:1px solid var(--border);">
@@ -873,12 +887,13 @@
               <thead>
                 <tr>
                   <th>STT</th>
-                  <th>Mã NVL (MISA)</th>
-                  <th>Tên trên file theo dõi</th>
+                  <th>Mã hàng hoá (MISA)</th>
+                  <th>Tên hàng hoá chuẩn MISA</th>
                   <th>Mảng phụ trách</th>
-                  <th>Tên chuẩn theo MISA</th>
+                  <th>Nhóm hàng</th>
+                  <th>Quy cách / KH</th>
                   <th>ĐVT</th>
-                  <th>Ghi chú đối chiếu</th>
+                  <th>Ghi chú</th>
                 </tr>
               </thead>
               <tbody id="catalogBody"></tbody>
@@ -976,6 +991,7 @@ const APP = {
   links: {},
   sumMode: 'day',
   entryMode: 'row',
+  listDomain: 'Nguyên liệu',
   listDraft: {},
   listExtras: {},
   listExtraSeq: 0,
@@ -1310,6 +1326,29 @@ function bindGlobalEvents() {
   $('#modalCloseBtn').addEventListener('click', closeModal);
   $('#modalBg').addEventListener('click', (e) => { if (e.target.id === 'modalBg') closeModal(); });
 
+  // Đồng bộ trực tiếp Danh mục MISA mới nhất (chỉ Admin)
+  const runSyncCatalog = async () => {
+    setSync(true, 'Đang đồng bộ danh mục MISA…');
+    try {
+      const res = await callApi('apiSyncCatalog', APP.token);
+      if (res && Array.isArray(res.catalog)) {
+        APP.catalog = res.catalog;
+        rebuildDatalist();
+        renderCatalog();
+        if (APP.entryMode === 'list') renderListEntry();
+        showToast('Đã đồng bộ ' + res.count + ' mã hàng hóa chuẩn MISA mới nhất!', 'ok');
+      }
+      setSync(false);
+    } catch (err) {
+      setSync(false, 'Lỗi đồng bộ');
+      showToast('Lỗi đồng bộ MISA: ' + err.message, 'err');
+    }
+  };
+  const syncCatBtn = $('#syncCatalogBtn');
+  if (syncCatBtn) syncCatBtn.addEventListener('click', runSyncCatalog);
+  const catSyncBtn = $('#catSyncBtn');
+  if (catSyncBtn) catSyncBtn.addEventListener('click', runSyncCatalog);
+
   // Khóa bảo vệ các tab trên Google Sheets (chỉ Admin)
   const protBtn = $('#protectSheetBtn');
   if (protBtn) {
@@ -1372,34 +1411,55 @@ function rebuildDatalist() {
   const dom = $('#inDomainFilter').value;
   const list = APP.catalog.filter(c => dom === 'all' || c.domain === dom);
   $('#nvlDatalist').innerHTML = list.map(c => {
-    const label = (c.code ? '[' + c.code + '] ' : '') + c.name;
-    return '<option value="' + esc(c.name) + '">' + esc(label + ' · ' + c.domain) + '</option>';
+    const label = (c.code ? '[' + c.code + '] ' : '') + c.name + ' · ' + c.domain + ' (' + c.unit + ')';
+    return '<option value="' + esc(c.name) + '">' + esc(label) + '</option>';
   }).join('');
 }
 
-function addEntryRow() {
+function addEntryRow(isCustom) {
   const tr = document.createElement('tr');
+  tr.dataset.custom = isCustom ? '1' : '0';
+  if (isCustom) tr.style.background = '#fffbeb';
+
+  const domSel = $('#inDomainFilter') ? $('#inDomainFilter').value : 'all';
+  const defDom = (domSel && domSel !== 'all') ? domSel : 'Nguyên liệu';
+
   tr.innerHTML =
-    '<td><input type="text" class="input r-name" list="nvlDatalist" placeholder="Gõ tên hoặc mã NVL..."></td>' +
-    '<td><input type="text" class="input r-code mono" readonly tabindex="-1" style="background:#f8fafc"></td>' +
-    '<td><select class="r-domain"><option>Nguyên liệu</option><option>Phụ gia</option><option>Sản phẩm</option><option>Bao bì</option></select></td>' +
-    '<td><input type="text" class="input r-unit" value="Tấn"></td>' +
+    '<td>' + (isCustom
+      ? '<input type="text" class="input r-name" placeholder="🆕 Nhập tên vật tư phát sinh mới (chưa có mã MISA)...">'
+      : '<input type="text" class="input r-name" list="nvlDatalist" placeholder="Gõ Mã MISA hoặc Tên hàng hoá...">') + '</td>' +
+    '<td><input type="text" class="input r-code mono" readonly tabindex="-1" style="background:#f8fafc" value="' + (isCustom ? 'MỚI' : '') + '"></td>' +
+    '<td><select class="r-domain" ' + (isCustom ? '' : 'disabled style="background:#f8fafc"') + '>' +
+      ['Nguyên liệu','Phụ gia','Sản phẩm','Bao bì'].map(d => '<option ' + (d === defDom ? 'selected' : '') + '>' + d + '</option>').join('') +
+    '</select></td>' +
+    '<td><input type="text" class="input r-unit" value="' + (defDom === 'Bao bì' ? 'Bộ' : 'Tấn') + '" ' + (isCustom ? '' : 'readonly style="background:#f8fafc"') + '></td>' +
     '<td><select class="r-type"><option value="Nhận">Nhận</option><option value="Trả kho">Trả kho (-)</option><option value="Điều chỉnh">Điều chỉnh</option></select></td>' +
     '<td><input type="text" inputmode="decimal" class="input r-qty right" placeholder="VD: 2.5 hoặc 4*0.5"></td>' +
-    '<td><input type="text" class="input r-note" placeholder="Ghi chú..."></td>' +
+    '<td><input type="text" class="input r-note" placeholder="' + (isCustom ? 'Ghi chú (phát sinh mới)...' : 'Ghi chú...') + '"></td>' +
     '<td class="center"><button type="button" class="btn sm r-del" title="Xóa dòng">✕</button></td>';
 
   const nameInput = tr.querySelector('.r-name');
-  nameInput.addEventListener('change', () => {
-    const val = nameInput.value.trim();
-    const found = APP.catalog.find(c => c.name === val || (c.code && c.code === val));
-    if (found) {
-      nameInput.value = found.name;
-      tr.querySelector('.r-code').value = found.code || '';
-      tr.querySelector('.r-domain').value = found.domain || 'Nguyên liệu';
-      tr.querySelector('.r-unit').value = found.unit || 'Tấn';
-    }
-  });
+  if (!isCustom) {
+    nameInput.addEventListener('change', () => {
+      const val = nameInput.value.trim();
+      const found = APP.catalog.find(c => c.name === val || (c.code && c.code === val));
+      if (found) {
+        nameInput.value = found.name;
+        nameInput.style.borderColor = '';
+        tr.querySelector('.r-code').value = found.code || '';
+        tr.querySelector('.r-domain').value = found.domain || 'Nguyên liệu';
+        tr.querySelector('.r-unit').value = found.unit || 'Tấn';
+      } else {
+        tr.querySelector('.r-code').value = '';
+        if (val) nameInput.style.borderColor = '#dc2626';
+        else nameInput.style.borderColor = '';
+      }
+    });
+  } else {
+    tr.querySelector('.r-domain').addEventListener('change', (e) => {
+      tr.querySelector('.r-unit').value = (e.target.value === 'Bao bì') ? 'Bộ' : 'Tấn';
+    });
+  }
 
   const qtyInput = tr.querySelector('.r-qty');
   const applyFormula = () => {
@@ -1422,7 +1482,7 @@ function addEntryRow() {
   tr.querySelector('.r-del').addEventListener('click', () => {
     if ($('#entryRows').children.length > 1) tr.remove();
     else {
-      tr.querySelectorAll('input').forEach(i => i.value = i.classList.contains('r-unit') ? 'Tấn' : '');
+      tr.querySelectorAll('input').forEach(i => i.value = i.classList.contains('r-unit') ? 'Tấn' : (isCustom && i.classList.contains('r-code') ? 'MỚI' : ''));
     }
   });
   $('#entryRows').appendChild(tr);
@@ -1437,19 +1497,33 @@ async function saveEntries() {
 
   for (let i = 0; i < rows.length; i++) {
     const tr = rows[i];
+    const isCustom = tr.dataset.custom === '1';
     const itemName = tr.querySelector('.r-name').value.trim();
     const qtyRaw = tr.querySelector('.r-qty').value.trim();
     if (!itemName && !qtyRaw) continue;
+
+    let itemCode = '';
+    if (!isCustom) {
+      const cat = APP.catalog.find(c => c.name === itemName || (c.code && c.code === itemName));
+      if (!cat) {
+        showToast('Dòng ' + (i + 1) + ': Vui lòng chọn đúng Tên/Mã trong Danh mục MISA, hoặc bấm "+ Tùy nhập (Mới)" cho vật tư phát sinh mới.', 'err');
+        tr.querySelector('.r-name').focus();
+        return;
+      }
+      itemCode = cat.code;
+    }
+
     const ev = evalQtyExpr(qtyRaw);
     if (!itemName || !ev.ok || ev.value === 0) {
-      showToast('Dòng ' + (i + 1) + ': Vui lòng nhập đủ tên nguyên liệu và số lượng/công thức hợp lệ khác 0.', 'err');
+      showToast('Dòng ' + (i + 1) + ': Vui lòng nhập đủ tên hàng hoá và số lượng/công thức hợp lệ khác 0.', 'err');
       return;
     }
     tr.querySelector('.r-qty').value = String(ev.value);
     payload.push({
       date, shift, workshop,
-      itemCode: tr.querySelector('.r-code').value.trim(),
-      itemName,
+      isCustom: isCustom,
+      itemCode: itemCode,
+      itemName: itemName,
       domain: tr.querySelector('.r-domain').value,
       unit: tr.querySelector('.r-unit').value.trim() || 'Tấn',
       txType: tr.querySelector('.r-type').value,
@@ -2085,28 +2159,27 @@ function renderSummaryMonth() {
 /* ------------------------------------------------------------------------ */
 function renderCatalog() {
   const dom = $('#catDomain').value;
-  const cf = $('#catCodeFilter').value;
   const q = $('#catSearch').value.trim().toLowerCase();
 
   const total = APP.catalog.length;
-  const hasCode = APP.catalog.filter(c => c.code).length;
-  $('#catStats').textContent = 'Tổng: ' + total + ' mặt hàng · Đã xác định mã MISA: ' + hasCode + ' · Để trống: ' + (total - hasCode);
+  const byDom = { 'Nguyên liệu': 0, 'Phụ gia': 0, 'Sản phẩm': 0, 'Bao bì': 0 };
+  APP.catalog.forEach(c => { if (byDom[c.domain] !== undefined) byDom[c.domain]++; });
+  $('#catStats').textContent = 'Tổng: ' + total + ' mã chuẩn MISA (NL: ' + byDom['Nguyên liệu'] + ' · PG: ' + byDom['Phụ gia'] + ' · SP: ' + byDom['Sản phẩm'] + ' · BB: ' + byDom['Bao bì'] + ')';
 
   const list = APP.catalog.filter(c => {
     if (dom !== 'all' && c.domain !== dom) return false;
-    if (cf === 'has' && !c.code) return false;
-    if (cf === 'empty' && c.code) return false;
-    if (q && !(c.code + ' ' + c.name + ' ' + c.misaName + ' ' + c.note).toLowerCase().includes(q)) return false;
+    if (q && !(c.code + ' ' + c.name + ' ' + (c.group || '') + ' ' + (c.spec || '') + ' ' + (c.note || '')).toLowerCase().includes(q)) return false;
     return true;
   });
 
   $('#catalogBody').innerHTML = list.map((c, idx) =>
     '<tr>' +
       '<td class="muted">' + (idx + 1) + '</td>' +
-      '<td class="mono"><b>' + (c.code ? esc(c.code) : '<span class="muted">—</span>') + '</b></td>' +
-      '<td>' + esc(c.name) + '</td>' +
+      '<td class="mono"><b>' + esc(c.code || '—') + '</b></td>' +
+      '<td><b>' + esc(c.name) + '</b></td>' +
       '<td><span class="pill domain">' + esc(c.domain) + '</span></td>' +
-      '<td class="small">' + esc(c.misaName || '') + '</td>' +
+      '<td class="small muted">' + esc(c.group || '') + '</td>' +
+      '<td class="small">' + esc(c.spec || '') + '</td>' +
       '<td>' + esc(c.unit) + '</td>' +
       '<td class="small muted">' + esc(c.note || '') + '</td>' +
     '</tr>'
@@ -2188,9 +2261,10 @@ function openUserModal(email) {
 }
 
 /* ------------------------------------------------------------------------ */
-/*  1B. NHẬP LIỆU THEO LIST (TOÀN BỘ NGUYÊN LIỆU + NÚT "+" THÊM XƯỞNG/CA)   */
+/*  1B. NHẬP LIỆU THEO LIST (DANH MỤC MISA + DÒNG TÙY NHẬP + NÚT "+")       */
 /* ------------------------------------------------------------------------ */
 const WS_CYCLE = ['F1', 'F3', 'F4', 'F5'];
+const CUSTOM_PREFIX = '__CUSTOM__::';
 
 function nextWorkshop(ws) {
   const idx = WS_CYCLE.indexOf(ws);
@@ -2198,22 +2272,36 @@ function nextWorkshop(ws) {
 }
 
 function updateListFilledCount() {
-  const count = Object.values(APP.listDraft).filter(d => {
-    if (!d || !d.qty) return false;
+  const byDom = { 'Nguyên liệu': 0, 'Phụ gia': 0, 'Sản phẩm': 0, 'Bao bì': 0 };
+  let total = 0;
+  Object.entries(APP.listDraft).forEach(([rowKey, d]) => {
+    if (!d || !d.qty) return;
     const ev = evalQtyExpr(d.qty);
-    return ev.ok && ev.value !== 0;
-  }).length;
-  $('#listFilledCount').textContent = count;
-  $('#saveListBtn').disabled = count === 0;
+    if (!ev.ok || ev.value === 0) return;
+    if (d.isCustom && !String(d.customName || '').trim()) return;
+    total++;
+    const dom = d.domain || (APP.catalog.find(c => c.name === (d.itemName || rowKey.split('::')[0])) || {}).domain || 'Nguyên liệu';
+    if (byDom[dom] !== undefined) byDom[dom]++;
+  });
+
+  $('#listFilledCount').textContent = total;
+  $('#saveListBtn').disabled = total === 0;
+
+  $$('#listDomainTabs .d-cnt').forEach(el => {
+    const k = el.dataset.cnt;
+    const val = (k === 'all') ? total : (byDom[k] || 0);
+    el.textContent = val > 0 ? val : '';
+  });
 }
 
-function addListExtraRow(itemName, sourceRowKey) {
+function addListExtraRow(itemName, sourceRowKey, isCustom, customDom) {
   const scrollBox = document.querySelector('.list-scroll');
   const prevScroll = scrollBox ? scrollBox.scrollTop : 0;
 
-  if (!APP.listExtras[itemName]) APP.listExtras[itemName] = [];
+  const groupKey = isCustom ? (CUSTOM_PREFIX + customDom) : itemName;
+  if (!APP.listExtras[groupKey]) APP.listExtras[groupKey] = [];
   const exId = 'ex_' + (++APP.listExtraSeq);
-  APP.listExtras[itemName].push(exId);
+  APP.listExtras[groupKey].push(exId);
 
   const defDate = $('#listDefDate').value || todayISO();
   const defWs = $('#listDefWs').value || 'F1';
@@ -2223,10 +2311,13 @@ function addListExtraRow(itemName, sourceRowKey) {
   const baseDate = (srcDraft && srcDraft.date) ? srcDraft.date : defDate;
   const baseShift = (srcDraft && srcDraft.shift) ? srcDraft.shift : defShift;
 
-  const newKey = itemName + '::' + exId;
-  // Gợi ý sẵn Xưởng kế tiếp (F1 -> F3 -> F4 -> F5) để nhập nhanh không cần chọn lại nhiều
+  const newKey = groupKey + '::' + exId;
   APP.listDraft[newKey] = {
-    itemName: itemName,
+    isCustom: !!isCustom,
+    itemName: isCustom ? '' : itemName,
+    customName: '',
+    domain: isCustom ? customDom : ((APP.catalog.find(c => c.name === itemName) || {}).domain || 'Nguyên liệu'),
+    unit: isCustom ? (customDom === 'Bao bì' ? 'Bộ' : 'Tấn') : ((APP.catalog.find(c => c.name === itemName) || {}).unit || 'Tấn'),
     date: baseDate,
     workshop: nextWorkshop(baseWs),
     shift: baseShift,
@@ -2238,54 +2329,85 @@ function addListExtraRow(itemName, sourceRowKey) {
   renderListEntry();
   if (scrollBox) scrollBox.scrollTop = prevScroll;
 
-  // Tự focus vào ô Số lượng của dòng mới thêm
   const newTr = $('#listEntryBody tr[data-row-key="' + CSS.escape(newKey) + '"]');
   if (newTr) {
-    const qIn = newTr.querySelector('.l-qty');
-    if (qIn) qIn.focus();
+    const focusEl = isCustom ? newTr.querySelector('.l-custom-name') : newTr.querySelector('.l-qty');
+    if (focusEl) focusEl.focus();
   }
 }
 
-function removeListExtraRow(itemName, exId) {
+function removeListExtraRow(groupKey, exId) {
   const scrollBox = document.querySelector('.list-scroll');
   const prevScroll = scrollBox ? scrollBox.scrollTop : 0;
 
-  if (APP.listExtras[itemName]) {
-    APP.listExtras[itemName] = APP.listExtras[itemName].filter(id => id !== exId);
-    if (APP.listExtras[itemName].length === 0) delete APP.listExtras[itemName];
+  if (APP.listExtras[groupKey]) {
+    APP.listExtras[groupKey] = APP.listExtras[groupKey].filter(id => id !== exId);
+    if (APP.listExtras[groupKey].length === 0) delete APP.listExtras[groupKey];
   }
-  delete APP.listDraft[itemName + '::' + exId];
+  delete APP.listDraft[groupKey + '::' + exId];
 
   renderListEntry();
   if (scrollBox) scrollBox.scrollTop = prevScroll;
 }
 
 function renderListEntry() {
-  const dom = $('#listDomainFilter').value;
+  const dom = APP.listDomain || 'Nguyên liệu';
   const q = $('#listSearch').value.trim().toLowerCase();
   const onlyFilled = $('#listOnlyFilled').checked;
   const defDate = $('#listDefDate').value || todayISO();
   const defWs = $('#listDefWs').value || 'F1';
   const defShift = $('#listDefShift').value || 'Ca 1';
 
-  // Xây dựng danh sách phẳng gồm dòng chính + các dòng phụ (bấm dấu +) của từng nguyên liệu
+  $$('#listDomainTabs button').forEach(b => b.classList.toggle('active', b.dataset.dom === dom));
+
   const flatRows = [];
+
+  // 1. Luôn đặt dòng "🆕 Tùy nhập / Phát sinh mới (chưa có mã MISA)" ở đầu danh sách của mảng đang xem
+  const customDomains = (dom === 'all') ? ['Nguyên liệu', 'Phụ gia', 'Sản phẩm', 'Bao bì'] : [dom];
+  if (!q) {
+    customDomains.forEach(cDom => {
+      const gKey = CUSTOM_PREFIX + cDom;
+      const extras = APP.listExtras[gKey] || [];
+      const subKeys = ['0', ...extras];
+      subKeys.forEach((subId, subIdx) => {
+        const rowKey = gKey + '::' + subId;
+        const d = APP.listDraft[rowKey] || {
+          isCustom: true, customName: '', domain: cDom,
+          unit: (cDom === 'Bao bì' ? 'Bộ' : 'Tấn'),
+          date: defDate, workshop: defWs, shift: defShift, txType: 'Nhận', qty: '', note: ''
+        };
+        const ev = d.qty ? evalQtyExpr(d.qty) : { ok: false, value: 0 };
+        const hasQty = ev.ok && ev.value !== 0 && !!String(d.customName || '').trim();
+        if (onlyFilled && !hasQty) return;
+        flatRows.push({
+          isCustom: true, groupKey: gKey, customDom: cDom,
+          subId: subId, isExtra: subIdx > 0, rowKey: rowKey, draft: d, filled: hasQty
+        });
+      });
+    });
+  }
+
+  // 2. Các mặt hàng chuẩn hóa từ Danh mục MISA
   let stt = 0;
   APP.catalog.forEach(c => {
     if (dom !== 'all' && c.domain !== dom) return;
-    if (q && !(c.code + ' ' + c.name + ' ' + c.misaName).toLowerCase().includes(q)) return;
+    if (q && !(c.code + ' ' + c.name + ' ' + (c.group || '') + ' ' + (c.spec || '')).toLowerCase().includes(q)) return;
     stt++;
 
     const extras = APP.listExtras[c.name] || [];
     const subKeys = ['0', ...extras];
     subKeys.forEach((subId, subIdx) => {
       const rowKey = c.name + '::' + subId;
-      const d = APP.listDraft[rowKey] || { itemName: c.name, date: defDate, workshop: defWs, shift: defShift, txType: 'Nhận', qty: '', note: '' };
+      const d = APP.listDraft[rowKey] || {
+        isCustom: false, itemName: c.name, domain: c.domain, unit: c.unit,
+        date: defDate, workshop: defWs, shift: defShift, txType: 'Nhận', qty: '', note: ''
+      };
       const ev = d.qty ? evalQtyExpr(d.qty) : { ok: false, value: 0 };
       const hasQty = ev.ok && ev.value !== 0;
       if (onlyFilled && !hasQty) return;
       flatRows.push({
-        cat: c, stt: stt, subId: subId, isExtra: subIdx > 0, rowKey: rowKey, draft: d, filled: hasQty
+        isCustom: false, cat: c, groupKey: c.name, stt: stt,
+        subId: subId, isExtra: subIdx > 0, rowKey: rowKey, draft: d, filled: hasQty
       });
     });
   });
@@ -2298,8 +2420,38 @@ function renderListEntry() {
   }
 
   tbody.innerHTML = flatRows.map(item => {
-    const c = item.cat;
     const d = item.draft;
+    if (item.isCustom) {
+      const trCls = 'list-custom ' + (item.filled ? 'list-filled ' : '') + (item.isExtra ? 'list-extra' : '');
+      const actionBtns =
+        '<button type="button" class="btn-add-extra" title="Thêm 1 dòng phát sinh mới nữa">+</button>' +
+        (item.isExtra ? '<button type="button" class="btn-del-extra" title="Xóa dòng này">✕</button>' : '');
+      return '<tr class="' + trCls.trim() + '" data-row-key="' + esc(item.rowKey) + '" data-group="' + esc(item.groupKey) + '" data-sub="' + esc(item.subId) + '" data-custom="1" data-cdom="' + esc(item.customDom) + '">' +
+        '<td class="small">🆕</td>' +
+        '<td class="mono small">MỚI</td>' +
+        '<td><div style="display:flex;gap:5px;align-items:center;">' +
+          '<input type="text" class="l-custom-name" placeholder="Tùy nhập / Phát sinh mới (' + esc(item.customDom) + ' chưa có mã MISA)..." value="' + esc(d.customName || '') + '" style="flex:1;border-color:#f59e0b;">' +
+          '<input type="text" class="l-custom-unit" value="' + esc(d.unit || (item.customDom === 'Bao bì' ? 'Bộ' : 'Tấn')) + '" title="Đơn vị tính" style="width:52px;text-align:center;">' +
+        '</div></td>' +
+        '<td><input type="date" class="l-date" value="' + esc(d.date || defDate) + '"></td>' +
+        '<td><select class="l-ws">' +
+          ['F1','F3','F4','F5'].map(w => '<option value="' + w + '" ' + ((d.workshop || defWs) === w ? 'selected' : '') + '>' + w + '</option>').join('') +
+        '</select></td>' +
+        '<td><select class="l-shift">' +
+          ['Ca 1','Ca 2'].map(s => '<option value="' + s + '" ' + ((d.shift || defShift) === s ? 'selected' : '') + '>' + s + '</option>').join('') +
+        '</select></td>' +
+        '<td><select class="l-type">' +
+          '<option value="Nhận" ' + (d.txType === 'Nhận' ? 'selected' : '') + '>Nhận</option>' +
+          '<option value="Trả kho" ' + (d.txType === 'Trả kho' ? 'selected' : '') + '>Trả kho (-)</option>' +
+          '<option value="Điều chỉnh" ' + (d.txType === 'Điều chỉnh' ? 'selected' : '') + '>Điều chỉnh</option>' +
+        '</select></td>' +
+        '<td><input type="text" inputmode="decimal" class="l-qty" placeholder="0 hoặc 4*0.5" value="' + esc(d.qty) + '"></td>' +
+        '<td><input type="text" class="l-note" placeholder="Ghi chú phát sinh..." value="' + esc(d.note || '') + '"></td>' +
+        '<td class="center" style="white-space:nowrap">' + actionBtns + '</td>' +
+      '</tr>';
+    }
+
+    const c = item.cat;
     const trCls = (item.filled ? 'list-filled ' : '') + (item.isExtra ? 'list-extra' : '');
     const nameCell = item.isExtra
       ? '<span class="muted small">↳ Thêm xưởng/ca:</span> <b>' + esc(c.name) + '</b> <span class="small muted">(' + esc(c.unit) + ')</span>'
@@ -2309,9 +2461,9 @@ function renderListEntry() {
       '<button type="button" class="btn-add-extra" title="Thêm 1 dòng nữa cho nguyên liệu này (nhập xưởng khác / ca khác)">+</button>' +
       (item.isExtra ? '<button type="button" class="btn-del-extra" title="Xóa dòng thêm này">✕</button>' : '');
 
-    return '<tr class="' + trCls.trim() + '" data-row-key="' + esc(item.rowKey) + '" data-item="' + esc(c.name) + '" data-sub="' + esc(item.subId) + '">' +
+    return '<tr class="' + trCls.trim() + '" data-row-key="' + esc(item.rowKey) + '" data-group="' + esc(item.groupKey) + '" data-item="' + esc(c.name) + '" data-sub="' + esc(item.subId) + '" data-custom="0">' +
       '<td class="muted small">' + (item.isExtra ? '↳' : item.stt) + '</td>' +
-      '<td class="mono small">' + (c.code ? esc(c.code) : '<span class="muted">—</span>') + '</td>' +
+      '<td class="mono small">' + esc(c.code || '—') + '</td>' +
       '<td>' + nameCell + '</td>' +
       '<td><input type="date" class="l-date" value="' + esc(d.date || defDate) + '"></td>' +
       '<td><select class="l-ws">' +
@@ -2335,7 +2487,10 @@ function renderListEntry() {
   const rows = Array.from(tbody.querySelectorAll('tr'));
   rows.forEach((tr, rIdx) => {
     const rowKey = tr.dataset.rowKey;
-    const itemName = tr.dataset.item;
+    const groupKey = tr.dataset.group;
+    const isCustom = tr.dataset.custom === '1';
+    const customDom = tr.dataset.cdom || 'Nguyên liệu';
+    const itemName = tr.dataset.item || '';
     const subId = tr.dataset.sub;
     const isExtra = subId !== '0';
     const qtyInput = tr.querySelector('.l-qty');
@@ -2347,12 +2502,20 @@ function renderListEntry() {
       const wsVal = tr.querySelector('.l-ws').value;
       const shiftVal = tr.querySelector('.l-shift').value;
       const typeVal = tr.querySelector('.l-type').value;
+      const customName = isCustom ? tr.querySelector('.l-custom-name').value.trim() : '';
+      const customUnit = isCustom ? (tr.querySelector('.l-custom-unit').value.trim() || 'Tấn') : '';
       const ev = evalQtyExpr(qtyVal);
-      const hasQty = ev.ok && ev.value !== 0;
+      const hasQty = ev.ok && ev.value !== 0 && (!isCustom || !!customName);
 
-      if (qtyVal || noteVal || isExtra) {
+      if (qtyVal || noteVal || customName || isExtra) {
+        const cat = isCustom ? null : APP.catalog.find(c => c.name === itemName);
         APP.listDraft[rowKey] = {
-          itemName: itemName, date: dateVal, workshop: wsVal, shift: shiftVal, txType: typeVal, qty: qtyVal, note: noteVal
+          isCustom: isCustom,
+          itemName: isCustom ? customName : itemName,
+          customName: customName,
+          domain: isCustom ? customDom : (cat ? cat.domain : 'Nguyên liệu'),
+          unit: isCustom ? customUnit : (cat ? cat.unit : 'Tấn'),
+          date: dateVal, workshop: wsVal, shift: shiftVal, txType: typeVal, qty: qtyVal, note: noteVal
         };
       } else {
         delete APP.listDraft[rowKey];
@@ -2382,12 +2545,12 @@ function renderListEntry() {
     if (addBtn) {
       addBtn.addEventListener('click', () => {
         syncRow();
-        addListExtraRow(itemName, rowKey);
+        addListExtraRow(itemName, rowKey, isCustom, customDom);
       });
     }
     const delBtn = tr.querySelector('.btn-del-extra');
     if (delBtn) {
-      delBtn.addEventListener('click', () => removeListExtraRow(itemName, subId));
+      delBtn.addEventListener('click', () => removeListExtraRow(groupKey, subId));
     }
 
     qtyInput.addEventListener('blur', resolveFormula);
@@ -2416,26 +2579,49 @@ async function saveListEntries() {
 
   for (const [rowKey, d] of Object.entries(APP.listDraft)) {
     if (!d || !d.qty) continue;
-    const itemName = d.itemName || rowKey.split('::')[0];
     const ev = evalQtyExpr(d.qty);
     if (!ev.ok) {
-      showToast('Công thức số lượng không hợp lệ ở mặt hàng: ' + itemName + ' (' + d.qty + ')', 'err');
+      showToast('Công thức số lượng không hợp lệ ở dòng: ' + (d.customName || d.itemName || rowKey) + ' (' + d.qty + ')', 'err');
       return;
     }
     if (ev.value === 0) continue;
-    const cat = APP.catalog.find(c => c.name === itemName);
-    payload.push({
-      date: d.date || defDate,
-      shift: d.shift || defShift,
-      workshop: d.workshop || defWs,
-      itemCode: cat ? cat.code : '',
-      itemName: itemName,
-      domain: cat ? cat.domain : 'Nguyên liệu',
-      unit: cat ? cat.unit : 'Tấn',
-      txType: d.txType || 'Nhận',
-      qty: ev.value,
-      note: d.note || ''
-    });
+
+    if (d.isCustom) {
+      const cName = String(d.customName || '').trim();
+      if (!cName) {
+        showToast('Bạn đã nhập số lượng ở dòng "Tùy nhập / Phát sinh mới" nhưng chưa gõ tên vật tư!', 'err');
+        return;
+      }
+      payload.push({
+        isCustom: true,
+        date: d.date || defDate,
+        shift: d.shift || defShift,
+        workshop: d.workshop || defWs,
+        itemCode: '',
+        itemName: cName,
+        domain: d.domain || 'Nguyên liệu',
+        unit: d.unit || 'Tấn',
+        txType: d.txType || 'Nhận',
+        qty: ev.value,
+        note: d.note || ''
+      });
+    } else {
+      const itemName = d.itemName || rowKey.split('::')[0];
+      const cat = APP.catalog.find(c => c.name === itemName);
+      payload.push({
+        isCustom: false,
+        date: d.date || defDate,
+        shift: d.shift || defShift,
+        workshop: d.workshop || defWs,
+        itemCode: cat ? cat.code : '',
+        itemName: itemName,
+        domain: cat ? cat.domain : (d.domain || 'Nguyên liệu'),
+        unit: cat ? cat.unit : (d.unit || 'Tấn'),
+        txType: d.txType || 'Nhận',
+        qty: ev.value,
+        note: d.note || ''
+      });
+    }
   }
 
   if (!payload.length) {
@@ -2465,7 +2651,8 @@ async function saveListEntries() {
 /*  EVENT BINDINGS                                                           */
 /* ------------------------------------------------------------------------ */
 window.addEventListener('DOMContentLoaded', () => {
-  $('#addRowBtn').addEventListener('click', addEntryRow);
+  $('#addRowBtn').addEventListener('click', () => addEntryRow(false));
+  $('#addCustomRowBtn').addEventListener('click', () => addEntryRow(true));
   $('#saveEntriesBtn').addEventListener('click', saveEntries);
   $('#inDomainFilter').addEventListener('change', rebuildDatalist);
   $('#bulkConfirmBtn').addEventListener('click', confirmBulk);
@@ -2486,7 +2673,15 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  ['#listDefDate', '#listDefWs', '#listDefShift', '#listDomainFilter', '#listOnlyFilled'].forEach(sel => {
+  // Thanh nút chọn nhanh mảng trong Nhập theo List
+  $$('#listDomainTabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      APP.listDomain = btn.dataset.dom;
+      renderListEntry();
+    });
+  });
+
+  ['#listDefDate', '#listDefWs', '#listDefShift', '#listOnlyFilled'].forEach(sel => {
     $(sel).addEventListener('change', renderListEntry);
   });
   $('#listSearch').addEventListener('input', renderListEntry);
@@ -2528,7 +2723,7 @@ window.addEventListener('DOMContentLoaded', () => {
     $(sel).addEventListener('change', renderSummary);
   });
 
-  ['#catDomain', '#catCodeFilter', '#catSearch'].forEach(sel => {
+  ['#catDomain', '#catSearch'].forEach(sel => {
     $(sel).addEventListener('input', renderCatalog);
     $(sel).addEventListener('change', renderCatalog);
   });

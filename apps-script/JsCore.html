@@ -13,6 +13,7 @@ const APP = {
   links: {},
   sumMode: 'day',
   entryMode: 'row',
+  listDomain: 'Nguyên liệu',
   listDraft: {},
   listExtras: {},
   listExtraSeq: 0,
@@ -346,6 +347,29 @@ function bindGlobalEvents() {
   $('#refreshBtn').addEventListener('click', refreshData);
   $('#modalCloseBtn').addEventListener('click', closeModal);
   $('#modalBg').addEventListener('click', (e) => { if (e.target.id === 'modalBg') closeModal(); });
+
+  // Đồng bộ trực tiếp Danh mục MISA mới nhất (chỉ Admin)
+  const runSyncCatalog = async () => {
+    setSync(true, 'Đang đồng bộ danh mục MISA…');
+    try {
+      const res = await callApi('apiSyncCatalog', APP.token);
+      if (res && Array.isArray(res.catalog)) {
+        APP.catalog = res.catalog;
+        rebuildDatalist();
+        renderCatalog();
+        if (APP.entryMode === 'list') renderListEntry();
+        showToast('Đã đồng bộ ' + res.count + ' mã hàng hóa chuẩn MISA mới nhất!', 'ok');
+      }
+      setSync(false);
+    } catch (err) {
+      setSync(false, 'Lỗi đồng bộ');
+      showToast('Lỗi đồng bộ MISA: ' + err.message, 'err');
+    }
+  };
+  const syncCatBtn = $('#syncCatalogBtn');
+  if (syncCatBtn) syncCatBtn.addEventListener('click', runSyncCatalog);
+  const catSyncBtn = $('#catSyncBtn');
+  if (catSyncBtn) catSyncBtn.addEventListener('click', runSyncCatalog);
 
   // Khóa bảo vệ các tab trên Google Sheets (chỉ Admin)
   const protBtn = $('#protectSheetBtn');

@@ -1,0 +1,4376 @@
+[
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4000",
+    "name": "DAP 16-45, Vàng, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4001",
+    "name": "DAP 16-45, Đen, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4002",
+    "name": "DAP 16-45, Nâu, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4003",
+    "name": "DAP 16-45, Xanh, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0862",
+    "name": "DAP 16-45, Vàng, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4004",
+    "name": "DAP 16-45, Đen, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4005",
+    "name": "DAP 16-45, Nâu, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.1022",
+    "name": "DAP 16-45, Xanh, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0852",
+    "name": "DAP 15-45, Vàng, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0888",
+    "name": "DAP 15-45, Đen, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0986",
+    "name": "DAP 15-45, Nâu, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0856",
+    "name": "DAP 15-45, Xanh, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4006",
+    "name": "DAP 15-45, Vàng, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4007",
+    "name": "DAP 15-45, Đen, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4008",
+    "name": "DAP 15-45, Nâu, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4009",
+    "name": "DAP 15-45, Xanh, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4010",
+    "name": "DAP 16-44, Vàng, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4011",
+    "name": "DAP 16-44, Đen, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4012",
+    "name": "DAP 16-44, Nâu, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4013",
+    "name": "DAP 16-44, Xanh, Lào Cai",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2964",
+    "name": "DAP 16-44, Vàng, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4014",
+    "name": "DAP 16-44, Đen, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4015",
+    "name": "DAP 16-44, Nâu, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4016",
+    "name": "DAP 16-44, Xanh, Đình Vũ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.3021",
+    "name": "DAP 18-46, Vàng, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Tên NL DAP 18-46 trên Misa chưa cập nhật xuất xứ"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0958",
+    "name": "DAP 18-46, Đen, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Tên NL DAP 18-46 trên Misa chưa cập nhật xuất xứ"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.3026",
+    "name": "DAP 18-46, Nâu, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Tên NL DAP 18-46 trên Misa chưa cập nhật xuất xứ"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0068",
+    "name": "DAP 18-46, Xanh, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Tên NL DAP 18-46 trên Misa chưa cập nhật xuất xứ"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4017",
+    "name": "DAP 18-46, Nâu, Maaden",
+    "unit": "Tấn",
+    "spec": "Jumbo",
+    "group": "NLPB",
+    "note": "Sắp nhập về"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4018",
+    "name": "MAP/NP 10-50, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa theo dõi chung NL MAP 10-50 mua của Long Hải"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0040",
+    "name": "MAP/NP 10-50, Đức Giang",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa theo dõi chung NL MAP 10-50 mua của Long Hải"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0039",
+    "name": "MAP/NP 12-61, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2984",
+    "name": "NP 8-40, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0972",
+    "name": "NP 8-40, Long Hải",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2847",
+    "name": "NP 28-6 (Nitrate), Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0759",
+    "name": "NK 42-5, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0772",
+    "name": "Phân bón Urea Đục, Cà Mau",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Xem lại vấn đề đầu mua nhập theo tên HĐ Misa hiện tại có 2 mã hàng\n\"02.0772 - Urea Cà Mau\"\n\"02.1045 - Phân bón Urea Cà Mau\""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0048",
+    "name": "Phân bón Urea Trong, Phú Mỹ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.1866",
+    "name": "Phân bón Urea Trong, Ninh Bình",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4019",
+    "name": "Phân bón Urea Trong, Hà Bắc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.1018",
+    "name": "Phân bón Urea Đục, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa theo dõi chung NL Urea TQ ko tách đục hay trong"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4020",
+    "name": "Phân bón Urea Trong, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa theo dõi chung NL Urea TQ ko tách đục hay trong"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0044",
+    "name": "Phân bón SA, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "NL SA trên Misa còn \n\"02.0847 - Phân SA\"\n\"02.0851 - Phân SA trắng Indonesia\""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4021",
+    "name": "Phân bón SA, Bảo Hiểm",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.0044"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2174",
+    "name": "Phân bón KCl Trắng, Lào",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0072",
+    "name": "Phân bón KCl Đỏ, Nga (Belarus)",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4022",
+    "name": "Phân bón KCl Đỏ, Canada",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.0072"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.1968",
+    "name": "Phân bón KCl Miễng, Canada",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4023",
+    "name": "Phân bón K2SO4, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Jumbo",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.0146"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0146",
+    "name": "Phân bón K2SO4, Phú Mỹ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0941",
+    "name": "Phân bón K2SO4-Loại B, Phú Mỹ",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4024",
+    "name": "Phân bón K2SO4, Taiwan",
+    "unit": "Tấn",
+    "spec": "Bao 50kg, Jumbo",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.0146"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4025",
+    "name": "Phân bón K2SO4, Philippine",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.0146"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4026",
+    "name": "NH4Cl, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Jumbo",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.0042"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0042",
+    "name": "NH4Cl, Việt Nam",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4027",
+    "name": "NH4Cl Hạt, Việt Nam",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.0042"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.1706",
+    "name": "Apatite, Việt Nam",
+    "unit": "Tấn",
+    "spec": "Jumbo",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4028",
+    "name": "Apatite, Việt Nam (Ẩm)",
+    "unit": "Tấn",
+    "spec": "Jumbo",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.1706"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4029",
+    "name": "Apatite, Nhập Khẩu",
+    "unit": "Tấn",
+    "spec": "Jumbo",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.1706"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2594",
+    "name": "Lân Trắng, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4030",
+    "name": "Lân Trắng, Đức Giang",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.2594"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0075",
+    "name": "Lân nung chảy, Việt Nam",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4031",
+    "name": "Lân nung chảy, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.0075"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0832",
+    "name": "Serpentine, Việt Nam",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.1859",
+    "name": "MgSO4.1H2O, Việt Nam",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0147",
+    "name": "MgSO4.7H2O, Việt Nam",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4032",
+    "name": "MgSO4.7H2O, Long Hải",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": "Misa nhập chung mã hàng 02.0147"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.1824",
+    "name": "Bột MgO, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2331",
+    "name": "Borax, Thổ Nhĩ Kỳ",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": "Misa còn mã Borax 5H2O nước 02.1865"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4083",
+    "name": "Borax, USA",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.1823",
+    "name": "ZnSO4.1H2O",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": "Misa còn mã ZNSO4.7H2O mã 02.0145"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "03.7990",
+    "name": "FeSO4.1H2O",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2304",
+    "name": "CuSO4.5H2O",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "03.7992",
+    "name": "MnSO4.1H2O",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.0142",
+    "name": "Cao lanh trắng",
+    "unit": "Tấn",
+    "spec": "Jumbo",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2941",
+    "name": "Bột Talc S",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2764",
+    "name": "Bột Talc NB",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "03.9085",
+    "name": "Bột Talc M",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2636",
+    "name": "Bột đá vôi",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "04.0015",
+    "name": "Bán sản phẩm Tím",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2419",
+    "name": "Acid Humic, Việt Nam",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": "Misa tên VT Acid Humic 50%"
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2995",
+    "name": "Acid Humic, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 20kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.2950",
+    "name": "Biochar (Than sinh học)",
+    "unit": "Tấn",
+    "spec": "Bao 20kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.1511",
+    "name": "Lưu huỳnh (S)",
+    "unit": "Tấn",
+    "spec": "Jumbo",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "01.1155",
+    "name": "NPK 16-16-8-13S, Bảo Hiểm (Ẩm)",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.4033",
+    "name": "DAP 18-46, Bảo Hiểm",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.5958",
+    "name": "DAP 18-46, Bảo Hiểm (Phơi/sấy)",
+    "unit": "Tấn",
+    "spec": "Bao 50kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Nguyên liệu",
+    "code": "02.3041",
+    "name": "CaNO3, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Bao 25kg",
+    "group": "NLPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.0077",
+    "name": "Chất chống vón NS-CVC 205, Oil, Nasi",
+    "unit": "Tấn",
+    "spec": "Phuy",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2426",
+    "name": "Chất chống vón NS-CVC 400, Oil, Nasi",
+    "unit": "Tấn",
+    "spec": "Phuy",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2903",
+    "name": "Chất chống vón CVC 800B, Oil, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2928",
+    "name": "Chất chống vón TMO-602 (Nitrate), Oil, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Phuy",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2427",
+    "name": "Chất chống vón AC 400 (Nitrate), Oil, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Phuy",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2785",
+    "name": "Bột chống vón LBV 022-Brown, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2554",
+    "name": "Bột chống vón LBV 022-Black, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2472",
+    "name": "Chất chống vón LBV 012-WS, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "ICP Tank",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2796",
+    "name": "Bột chống vón LBV 022-WS Powder trắng, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2188",
+    "name": "Trợ tạo hạt Gran 8012 (Lỏng), Trung Quốc",
+    "unit": "Tấn",
+    "spec": "Phuy",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.1130",
+    "name": "Trợ tạo hạt Gran 02 (Bột), Việt Nam",
+    "unit": "Tấn",
+    "spec": "50kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2853",
+    "name": "Trợ tạo hạt Sodium Lignosulphonate, Việt Nam",
+    "unit": "Tấn",
+    "spec": "50kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2265",
+    "name": "Bột màu đỏ H101-LBV, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2266",
+    "name": "Bột màu đỏ Y101-LBV, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2303",
+    "name": "Bột màu đỏ Y101, Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.0265",
+    "name": "Bột màu đỏ Red 2P, Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2054",
+    "name": "Bột màu đỏ 1750, Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.1087",
+    "name": "Bột màu nâu LBV, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.0889",
+    "name": "Bột màu đen LBV, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2143",
+    "name": "Bột màu đen Black 38, Việt Nam",
+    "unit": "Tấn",
+    "spec": "10kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.0114",
+    "name": "Bột màu đen P10 (Tan trong nước), Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.1352",
+    "name": "Bột màu xanh dương B515303, Việt Nam",
+    "unit": "Tấn",
+    "spec": "20kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.1051",
+    "name": "Bột màu xanh dương 1820 (Tan trong nước), Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.4084",
+    "name": "Bột màu xanh dương KT (Tan trong nước), Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2298",
+    "name": "Bột màu xanh lá 7800, Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2958",
+    "name": "Bột màu hữu cơ GREEN 7, Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.0749",
+    "name": "Bột màu xanh lá V601 (Tan trong nước), Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.1088",
+    "name": "Bột màu tím V710, Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2357",
+    "name": "Bột màu vàng G313, Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.0753",
+    "name": "Bột Calcium Stearate, Trung Quốc",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.0123",
+    "name": "Bột Graphite, Việt Nam",
+    "unit": "Tấn",
+    "spec": "Túi",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2931",
+    "name": "Bột KYO-Superiping 375PS, Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2961",
+    "name": "Dầu khoáng (White Mineral Oil), Việt Nam",
+    "unit": "Tấn",
+    "spec": "ICP Tank",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2962",
+    "name": "Paraffin wax yellow, Việt Nam",
+    "unit": "Tấn",
+    "spec": "20kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2960",
+    "name": "Tallow Amine (Amine Béo), Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2613",
+    "name": "Acid Stearic (Bột), Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "02.2954",
+    "name": "Sáp PE (Hạt), Việt Nam",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "01.0952",
+    "name": "Bột chống vón CFC 05 (Powder)",
+    "unit": "Tấn",
+    "spec": "25kg",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Phụ gia",
+    "code": "01.1042",
+    "name": "Chất chống vón CFC 1125 (Oil)",
+    "unit": "Tấn",
+    "spec": "Phi",
+    "group": "PGPB",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "02.2935",
+    "name": "K2SO4 (Đóng gói, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "02.3147",
+    "name": "MgSO4.7H2O (Đóng gói, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0988",
+    "name": "NK Cò bay 17,03-19,07 (CB27, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0764",
+    "name": "NK Cò bay 17,03-19,07 (CV, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1043",
+    "name": "NK Cò bay 17,03-19,07 (CV1, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1046",
+    "name": "NK Cò bay 20-10+TE (CB62, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1045",
+    "name": "NK Cò bay 20-10+TE (CB62-Hồng, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1184",
+    "name": "NK Cò bay 20-10+TE (CB62-Tím, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1185",
+    "name": "NP Cò bay 12-61 (CB60, túi 1kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1186",
+    "name": "NP Cò bay 20-20 (CB53a-Black, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1187",
+    "name": "NP Cò bay 20-20 (CB53a-Green, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1175",
+    "name": "NPK NNV MK 02-20-6-6+6S+TE (CB85a, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1174",
+    "name": "NPK NNV MK 02-20-6-6+6S+TE (CB85b, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0415",
+    "name": "NPK Cò bay 10-10-26+TE (CB40, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0413",
+    "name": "NPK Cò bay 12-12-17+1,8Mg+0,015B (121217TL, bao 50kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1053",
+    "name": "NPK Cò bay 12-12-17+1,8Mg+0,015B (CB41, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0279",
+    "name": "NPK Cò bay 12-12-17+2,5S+1,2Mg+TE (PX50, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1055",
+    "name": "NPK Cò bay 12-12-17+2,5S+1,2Mg+TE (CB37, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1056",
+    "name": "NPK Cò bay 12-12-17+2,5S+1,2Mg+TE (CB37-Trộn, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1057",
+    "name": "NPK Cò bay 12-12-17+2,5S+1,2Mg+TE (CB37A, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1054",
+    "name": "NPK Cò bay 12-12-17+2,5S+1,2Mg+TE (CB37, bao 25kg, U-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1058",
+    "name": "NPK Cò bay 14-8-6+TE (CB61a, bao 25kg, Biochar)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0173",
+    "name": "NPK Cò bay 15-5-20+5S+1,2Mg+TE (15520, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0125",
+    "name": "NPK Cò bay 15-5-20+5S+1,2Mg+TE (15520, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0089",
+    "name": "NPK Cò bay 15-5-20+5S+1,2Mg+TE (CB25A, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0990",
+    "name": "NPK Cò bay 15-9-13+TE (CB47, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0514",
+    "name": "NPK Cò bay 15-15-15+TE (CB44-Cam, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0098",
+    "name": "NPK Cò bay 15-15-15+TE (TE02, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1059",
+    "name": "NPK Cò bay 15-15-15+TE (CB44-Tím trộn, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0367",
+    "name": "NPK Cò bay 15-15-15+TE (CB44A, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1188",
+    "name": "NPK Cò bay 15-15-15+TE (CB44A-Trộn, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0099",
+    "name": "NPK Cò bay 15-15-15+TE (CB44-Tím, bao 25kg, U-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0425",
+    "name": "NPK Cò bay 16-6-18+6S+TE (16618TE, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1062",
+    "name": "NPK Cò bay 16-6-18+6S+TE (CB36, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1139",
+    "name": "NPK Cò bay 16-6-18+6S+TE (TE1-GM, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1138",
+    "name": "NPK Cò bay 16-7-17+8S+1,2Mg+TE (CB75-XD, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1137",
+    "name": "NPK Cò bay 16-7-17+8S+1,2Mg+TE (CB75-XL, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1135",
+    "name": "NPK Cò bay 16-8-16+12S+TE (CB45, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0434",
+    "name": "NPK Cò bay 16-8-16+12S+TE (TE, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1189",
+    "name": "NPK Cò bay 16-8-16+12S+TE (TE-GM, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1190",
+    "name": "NPK Cò bay 16-8-16+12S+TE (TE01-GM, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1176",
+    "name": "NPK Cò bay 16-16-8 (CB48a, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1177",
+    "name": "NPK Cò bay 16-16-8 (CB48b, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0530",
+    "name": "NPK Cò bay 16-16-8 Hi-End (CB42, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0153",
+    "name": "NPK Cò bay 16-16-8 Hi-End (Sọc-Cam, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1169",
+    "name": "NPK Cò bay 16-16-8 Hi-End (Sọc-Xanh, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0155",
+    "name": "NPK Cò bay 16-16-8 Hi-End (CB42A, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0491",
+    "name": "NPK Cò bay 16-16-8+13S (13P, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0190",
+    "name": "NPK Cò bay 16-16-8+13S (HN27a, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0147",
+    "name": "NPK Cò bay 16-16-8+13S (HN60, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0231",
+    "name": "NPK Cò bay 16-16-8+13S (HN78d-H.Green, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1191",
+    "name": "NPK Cò bay 16-16-8+13S (HN78d-H.Pink, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0312",
+    "name": "NPK Cò bay 16-16-8+13S (MB-H.Pink, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0080",
+    "name": "NPK Cò bay 16-16-8+13S Hi-End (Hi-Cam, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0161",
+    "name": "NPK Cò bay 16-16-8+13S Hi-End (Hi-TN, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0079",
+    "name": "NPK Cò bay 16-16-8+13S Hi-End (Hi-Tím, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1192",
+    "name": "NPK Cò bay 16-16-8+13S Hi-End (MB-H.Blue, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1064",
+    "name": "NPK Cò bay 17-3-20+5S+1,2Mg (CB50, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1063",
+    "name": "NPK Cò bay 17-3-20+5S+1,2Mg (CB50-TT, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0349",
+    "name": "NPK Cò bay 17-3-20+5S+1,2Mg (LV, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1193",
+    "name": "NPK Cò bay 17-3-20+5S+1,2Mg (LV1, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0446",
+    "name": "NPK Cò bay 17-5-18+6S+TE (17518BZ, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1065",
+    "name": "NPK Cò bay 17-5-18+6S+TE (CB15, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0993",
+    "name": "NPK Cò bay 17-5-20+5S+TE (CB19, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0991",
+    "name": "NPK Cò bay 17-5-20+5S+TE (GM, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0484",
+    "name": "NPK Cò bay 17-5-20+5S+TE (TE-Cam, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0624",
+    "name": "NPK Cò bay 17-7-19+TE (CB70-Tím, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0086",
+    "name": "NPK Cò bay 17-7-19+TE (CB70a-Đỏ, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1066",
+    "name": "NPK Cò bay 17-7-19+TE (17719SF, bao 25kg, SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0602",
+    "name": "NPK Cò bay 17-8-25 (NT-Trắng, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0516",
+    "name": "NPK Cò bay 17-8-25 (TL-Hồng, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0653",
+    "name": "NPK Cò bay 17-17-17 (171717-Tím, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0584",
+    "name": "NPK Cò bay 17-17-17 (171717-Đỏ, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0485",
+    "name": "NPK Cò bay 19-5-17+5S+TE (CB23, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0548",
+    "name": "NPK Cò bay 19-5-17+5S+TE (CF-Nâu, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1194",
+    "name": "NPK Cò bay 19-5-17+5S+TE (CF-Vàng, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0984",
+    "name": "NPK Cò bay 20-5-5+5S+0,01B (CB21-H.Blue, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1195",
+    "name": "NPK Cò bay 20-5-5+5S+0,01B (CB21-H.Pink, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0467",
+    "name": "NPK Cò bay 20-5-5+5S+0,01B (CF1-Vàng, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1072",
+    "name": "NPK Cò bay 20-5-5+5S+0,01B (HT21, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0072",
+    "name": "NPK Cò bay 20-5-5+5S+0,01B (XD, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1196",
+    "name": "NPK Cò bay 20-5-5+5S+0,01B (XL, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1197",
+    "name": "NPK Cò bay 20-5-5+5S+0,01B (CB21A, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1002",
+    "name": "NPK Cò bay 20-6-6+13S+0,01B (CB16, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0469",
+    "name": "NPK Cò bay 20-6-6+13S+0,01B (Hồng, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1198",
+    "name": "NPK Cò bay 20-6-6+13S+0,01B (Tím, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1067",
+    "name": "NPK Cò bay 20-10-10+TE (CB33, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1199",
+    "name": "NPK Cò bay 20-10-10+TE (ĐD-Trong, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0592",
+    "name": "NPK Cò bay 20-10-10+TE (ĐD-Đục, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1068",
+    "name": "NPK Cò bay 20-10-10+TE (CB33a, bao 25kg, Biochar)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0574",
+    "name": "NPK Cò bay 20-10-10+TE (CB33, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0074",
+    "name": "NPK Cò bay 20-10-10+TE (CB33, bao 50kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0565",
+    "name": "NPK Cò bay 20-10-10+TE (CB33A, bao 25kg, Ni-SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0486",
+    "name": "NPK Cò bay 20-12-8+5S+TE (20128BZ1, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1069",
+    "name": "NPK Cò bay 20-12-8+5S+TE (CB35, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1071",
+    "name": "NPK Cò bay 20-20-15 Hi-End (CB30, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0587",
+    "name": "NPK Cò bay 20-20-15+TE (202015TE, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1200",
+    "name": "NPK Cò bay 20-20-15+TE (CB372a, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0185",
+    "name": "NPK Cò bay 20-20-15+TE (MT-Tím, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1201",
+    "name": "NPK Cò bay 20-20-15+TE (MT-Vàng, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0588",
+    "name": "NPK Cò bay 20-20-15+TE (ĐD-Cam, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1202",
+    "name": "NPK Cò bay 20-20-15+TE (ĐD-Tím trong, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1203",
+    "name": "NPK Cò bay 20-20-15+TE (ĐD-Tím đục, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1074",
+    "name": "NPK Cò bay 22-10-8+TE (CB38a-XD, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0586",
+    "name": "NPK Cò bay 22-10-8+TE (CB38a-XD, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1075",
+    "name": "NPK Cò bay 22-10-8+TE (CB38b-XL, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1077",
+    "name": "NPK Cò bay 22-15-5 (CB54, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1078",
+    "name": "NPK Cò bay 22-15-5 (CB54-TT, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0350",
+    "name": "NPK Cò bay 22-15-5 (LX, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0957",
+    "name": "NPK Cò bay 22,03-10,17-5,09 (CB26, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0482",
+    "name": "NPK Cò bay 22,03-10,17-5,09 (CX, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1128",
+    "name": "NPK Cò bay 22,03-10,17-5,09 (CX1, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1158",
+    "name": "NPK Cò bay 25-9-9 (CB39-XD, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1157",
+    "name": "NPK Cò bay 25-9-9 (CB39-XL, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0727",
+    "name": "NPK Cò bay 25-25-5 (25255, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1179",
+    "name": "NPK DTP 30-9-9+TE (CB447a, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1204",
+    "name": "NPK DTP 30-9-9+TE (CB447SOP, bao 25kg, SOP)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0466",
+    "name": "Urea Cò bay (Đóng gói, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1125",
+    "name": "NPK 10-20-10+5S+1MgO+2CaO+0,01B+0,01Zn (bao 50kg) - Agridor",
+    "unit": "Tấn",
+    "spec": "Agridor",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1023",
+    "name": "NPK 11-22-16+2S+0,5MgO+0,5CaO+0,01B+0,01Zn (bao 9kg) - Agrivet",
+    "unit": "Tấn",
+    "spec": "Agrivet",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0449",
+    "name": "NPK 11-22-16+2S+0,5MgO+0,5CaO+0,01B+0,01Zn (bao 50kg) - Agrivet",
+    "unit": "Tấn",
+    "spec": "Agrivet",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1012",
+    "name": "NPK 12-12-17+6S+1,5MgO+0,05B (bao 25kg) - Agrivet",
+    "unit": "Tấn",
+    "spec": "Agrivet",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1205",
+    "name": "NPK 9-24-24 (bao 50kg) - C&A",
+    "unit": "Tấn",
+    "spec": "C&A",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1099",
+    "name": "NPK 10-10-5 (bao 50kg) - C&A",
+    "unit": "Tấn",
+    "spec": "C&A",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1109",
+    "name": "NPK 12-12-17+2MgO (bao 25kg) - C&A",
+    "unit": "Tấn",
+    "spec": "C&A",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1146",
+    "name": "NPK 16-8-8+12S (bao 50kg) - C&A",
+    "unit": "Tấn",
+    "spec": "C&A",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0515",
+    "name": "NPK 13-13-20+2MgO (bao 25kg) - Desbro",
+    "unit": "Tấn",
+    "spec": "Desbro",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1050",
+    "name": "NPK 17-8-25 (bao 25kg) - Desbro",
+    "unit": "Tấn",
+    "spec": "Desbro",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1127",
+    "name": "NPK 8-18-15+6S+0,1B (bao 50kg) - ETG",
+    "unit": "Tấn",
+    "spec": "ETG",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1206",
+    "name": "NPK 12-12-17+2MgO (bao 50kg) - ETG",
+    "unit": "Tấn",
+    "spec": "ETG",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0589",
+    "name": "NPK 23-10-5+6S+1Zn (bao 50kg) - ETG",
+    "unit": "Tấn",
+    "spec": "ETG",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1153",
+    "name": "NPK 12-11-18 (bao 25kg) - GC",
+    "unit": "Tấn",
+    "spec": "GC",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1150",
+    "name": "NPK 15-15-15 (bao 25kg) - GC",
+    "unit": "Tấn",
+    "spec": "GC",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1048",
+    "name": "NPK 13-13-20+2MgO (bao 25kg) - Growsmart",
+    "unit": "Tấn",
+    "spec": "Growsmart",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1170",
+    "name": "NPK 17-8-20 (bao 25kg) - Growsmart",
+    "unit": "Tấn",
+    "spec": "Growsmart",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1051",
+    "name": "NPK 17-8-25 (bao 25kg) - Growsmart",
+    "unit": "Tấn",
+    "spec": "Growsmart",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1047",
+    "name": "NPK 10-10-5 (bao 50kg) - GBS",
+    "unit": "Tấn",
+    "spec": "GBS",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1100",
+    "name": "NPK 15-7-8 (bao 50kg) - GBS",
+    "unit": "Tấn",
+    "spec": "GBS",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1022",
+    "name": "NPK 14-8-6+TE (bao 25kg, Biochar) - HUSK",
+    "unit": "Tấn",
+    "spec": "HUSK",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1173",
+    "name": "NPK 17-7-17 (bao 50kg) - KC",
+    "unit": "Tấn",
+    "spec": "KC",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1073",
+    "name": "NPK 20-5-5+5S+0,01B (bao 50kg) - KC",
+    "unit": "Tấn",
+    "spec": "KC",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1052",
+    "name": "NPK 20-10-10 (bao 50kg) - KC",
+    "unit": "Tấn",
+    "spec": "KC",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0414",
+    "name": "NPK 25-5-5 (bao 50kg) - KC",
+    "unit": "Tấn",
+    "spec": "KC",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0539",
+    "name": "NPK 25-5-5+4S (bao 50kg) - KC",
+    "unit": "Tấn",
+    "spec": "KC",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1101",
+    "name": "NPK 11,5-21-19+6S+0,7Mg+0,12B+0,1Zn+0,1Cu+0,04Mn (bao 25kg) - Lushbury",
+    "unit": "Tấn",
+    "spec": "Lushbury",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0985",
+    "name": "NPK 15-5-20+2MgO (bao 50kg) - MayHochst",
+    "unit": "Tấn",
+    "spec": "MayHochst",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0406",
+    "name": "NPK 12-12-17+2MgO (bao 50kg) - Oman",
+    "unit": "Tấn",
+    "spec": "Oman",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0490",
+    "name": "NPK 16-16-8+13S (bao 50kg) - Oman",
+    "unit": "Tấn",
+    "spec": "Oman",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0953",
+    "name": "NPK 16-16-12 (bao 50kg) - Oman",
+    "unit": "Tấn",
+    "spec": "Oman",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0512",
+    "name": "NPK 13-7-26+2MgO+0,15B+0,5Zn (bao 50kg) - Petbow",
+    "unit": "Tấn",
+    "spec": "Petbow",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0388",
+    "name": "NPK 14-14-14 (bao 50kg) - Petbow",
+    "unit": "Tấn",
+    "spec": "Petbow",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0630",
+    "name": "NPK 10-18-24 (bao 50kg) - Phi",
+    "unit": "Tấn",
+    "spec": "Phi",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1079",
+    "name": "NPK 15-15-15 (bao 50kg) - Taiwan",
+    "unit": "Tấn",
+    "spec": "Taiwan",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1049",
+    "name": "NPK 17-17-17 (bao 25kg) - Thailand",
+    "unit": "Tấn",
+    "spec": "Thailand",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1207",
+    "name": "NPK 12-12-17+2MgO (bao 50kg) - Valency",
+    "unit": "Tấn",
+    "spec": "Valency",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1208",
+    "name": "NPK 10-10-5 (bao 50kg) - Xing Qi Hang",
+    "unit": "Tấn",
+    "spec": "Xing Qi Hang",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1149",
+    "name": "NP 12-13 (bao 50kg) - Xing Qi Hang",
+    "unit": "Tấn",
+    "spec": "Xing Qi Hang",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1148",
+    "name": "NPK 15-9-8+6S (bao 50kg) - Xing Qi Hang",
+    "unit": "Tấn",
+    "spec": "Xing Qi Hang",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1209",
+    "name": "NPK 15-5-20 (bao 25kg) - Đức Thuận",
+    "unit": "Tấn",
+    "spec": "Đức Thuận",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1210",
+    "name": "NPK 17-17-17 (bao 25kg) - Đức Thuận",
+    "unit": "Tấn",
+    "spec": "Đức Thuận",
+    "group": "SPPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0187",
+    "name": "Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Hồng, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1211",
+    "name": "Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Nâu, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1212",
+    "name": "Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Xanh lá, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1144",
+    "name": "Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Xanh lá, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1156",
+    "name": "Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Xanh dương, bao 20kg, Biochar)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1213",
+    "name": "Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Xanh dương, bao 25kg, Biochar)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0183",
+    "name": "Phân bón hữu cơ vi sinh Cò bay Cobanic 30% (Good 09, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.0195",
+    "name": "Phân bón hữu cơ vi sinh Cò bay Cobanic 30% (Xanh lá, bao 25kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Sản phẩm",
+    "code": "01.1214",
+    "name": "Phân bón hữu cơ vi sinh Cò bay Cobanic 30% (Xanh lá, bao 50kg)",
+    "unit": "Tấn",
+    "spec": "",
+    "group": "SPPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2986",
+    "name": "Bao NPK Cò bay 16-16-8+13S Hi-End (Hi-Tím, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2287",
+    "name": "Bao NPK Cò bay 16-16-8+13S Hi-End (Hi-Cam, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0399",
+    "name": "Bao NPK Cò bay 16-16-8+13S Hi-End (Hi-TN, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3053",
+    "name": "Bao NPK Cò bay 16-16-8+13S Hi-End (CB31a, bao 25kg-BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0999",
+    "name": "Bao NPK Cò bay 16-16-8+13S (HN27a, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0396",
+    "name": "Bao NPK Cò bay 16-16-8+13S (HN60, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0401",
+    "name": "Bao NPK Cò bay 16-16-8+13S (HN78d, bao 50kg, PP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0326",
+    "name": "Bao NPK Cò bay 16-16-8+13S (MB, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2133",
+    "name": "Bao NPK Cò bay 16-16-8+13S (13P, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0388",
+    "name": "Bao NPK Cò bay 16-16-8 Hi-End (CB42, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0394",
+    "name": "Bao NPK Cò bay 16-16-8 Hi-End (Sọc-Cam, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0831",
+    "name": "Bao NPK Cò bay 16-16-8 Hi-End (Sọc-Xanh, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0968",
+    "name": "Bao NPK Cò bay 16-16-8 Hi-End (CB42A, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3036",
+    "name": "Bao NPK Cò bay 16-16-8 (CB48a, bao 25kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3037",
+    "name": "Bao NPK Cò bay 16-16-8 (CB48b, bao 50kg, PP-trắng )",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1435",
+    "name": "Bao NPK Cò bay 22-15-5 (LX, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0345",
+    "name": "Bao NPK Cò bay 22-15-5 (CB54, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1147",
+    "name": "Bao NPK Cò bay 22-15-5 (22155LXTT, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1434",
+    "name": "Bao NPK Cò bay 17-3-20+5S+1,2Mg (LV, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1436",
+    "name": "Bao NPK Cò bay 17-3-20+5S+1,2Mg (LV1, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1809",
+    "name": "Bao NPK Cò bay 17-3-20+5S+1,2Mg (17320LVTT, bao 50kg, PP-trắng )",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.9100",
+    "name": "Bao NPK Cò bay 17-3-20+5S+1,2Mg (CB50, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2105",
+    "name": "Bao NPK Cò bay 22,03-10,17-5,09 (CX, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2434",
+    "name": "Bao NPK Cò bay 22,03-10,17-5,09 (CX1, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0330",
+    "name": "Bao NPK Cò bay 22,03-10,17-5,09 (CB26, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2106",
+    "name": "Bao NK Cò bay 17,03-19,07 (CV, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2433",
+    "name": "Bao NK Cò bay 17,03-19,07 (CV1, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0329",
+    "name": "Bao NK Cò bay 17,03-19,07 (CB27, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0744",
+    "name": "Bao NPK Cò bay 25-25-5 (25255, bao 25kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2988",
+    "name": "Bao NPK Cò bay 20-20-15+TE (202015TE, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3052",
+    "name": "Bao NPK Cò bay 20-20-15+TE (CB372a, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.9087",
+    "name": "Bao NPK Cò bay 20-20-15+TE (ĐD-Tím, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0170",
+    "name": "Bao NPK Cò bay 20-20-15+TE (ĐD-Cam, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0334",
+    "name": "Bao NPK Cò bay 20-20-15+TE (MT-Tím, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2145",
+    "name": "Bao NPK Cò bay 20-20-15+TE (MT-Vàng, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0331",
+    "name": "Bao NPK Cò bay 20-20-15 Hi-End (CB30, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2374",
+    "name": "Bao NPK Cò bay 16-6-18+6S+TE (16618TE, bao 50kg, PP-cam)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2977",
+    "name": "Bao NPK Cò bay 16-6-18+6S+TE (TE1-GM, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0375",
+    "name": "Bao NPK Cò bay 16-6-18+6S+TE (CB36, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.6603",
+    "name": "Bao NPK Cò bay 16-7-17+8S+1,2Mg+TE (CB75-XL, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.6954",
+    "name": "Bao NPK Cò bay 16-7-17+8S+1,2Mg+TE (CB75-XD, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2978",
+    "name": "Bao NPK Cò bay 17-5-18+6S+TE (17518BZ, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.7328",
+    "name": "Bao NPK Cò bay 17-5-18+6S+TE (CB15, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0384",
+    "name": "Bao NPK Cò bay 19-5-17+5S+TE (CF-Nâu, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2332",
+    "name": "Bao NPK Cò bay 19-5-17+5S+TE (CF-Vàng, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2138",
+    "name": "Bao NPK Cò bay 19-5-17+5S+TE (CB23, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4034",
+    "name": "Bao NPK Cò bay 17-7-19+TE (17719SF, bao 25kg, SOP, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0335",
+    "name": "Bao NPK Cò bay 17-7-19+TE (CB70a-Đỏ, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0359",
+    "name": "Bao NPK Cò bay 17-7-19+TE (CB70-Tím, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2137",
+    "name": "Bao NPK Cò bay 17-5-20+5S+TE (TE-Cam, bao 50kg, PP-cam)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2512",
+    "name": "Bao NPK Cò bay 17-5-20+5S+TE (GM-BZcaosu, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1071",
+    "name": "Bao NPK Cò bay 17-5-20+5S+TE (CB19, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0413",
+    "name": "Bao NPK Cò bay 16-8-16+12S+TE (TE, bao 50kg, PP-cam)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1074",
+    "name": "Bao NPK Cò bay 16-8-16+12S+TE (TE-GM, bao 50kg, BOPP-cam)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2492",
+    "name": "Bao NPK Cò bay 16-8-16+12S+TE (TE01-GM, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0311",
+    "name": "Bao NPK Cò bay 16-8-16+12S+TE (CB45, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2468",
+    "name": "Bao NPK Cò bay 17-8-25 (NT-Trắng, bao 50kg, PP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2406",
+    "name": "Bao NPK Cò bay 17-8-25 (TL-Hồng, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.8930",
+    "name": "Bao NPK Cò bay 15-5-20+5S+1,2Mg+TE (15520, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2418",
+    "name": "Bao NPK Cò bay 15-5-20+5S+1,2Mg+TE (15520, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.3112",
+    "name": "Bao NPK Cò bay 15-5-20+5S+1,2Mg+TE (CB25A, bao 25kg, Ni-SOP, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2136",
+    "name": "Bao NPK Cò bay 20-12-8+5S+TE (CB35, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2409",
+    "name": "Bao NPK Cò bay 20-12-8+5S+TE (20128BZ1, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0306",
+    "name": "Bao NPK Cò bay 22-10-8+TE (CB38a-XD, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2489",
+    "name": "Bao NPK Cò bay 22-10-8+TE (CB38a-XD, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2564",
+    "name": "Bao NPK Cò bay 22-10-8+TE (CB38b-XL, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0391",
+    "name": "Bao NPK Cò bay 20-6-6+13S+0,01B (Tím, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0392",
+    "name": "Bao NPK Cò bay 20-6-6+13S+0,01B (Hồng, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2012",
+    "name": "Bao NPK Cò bay 20-6-6+13S+0,01B (CB16, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3049",
+    "name": "Bao NPK NNV MK 02 20-6-6+6S+TE (CB85a, bao 25kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3050",
+    "name": "Bao NPK NNV MK 02 20-6-6+6S+TE (CB85b, bao 50kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0174",
+    "name": "Bao NPK Cò bay 20-5-5+5S+0,01B (XL, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0410",
+    "name": "Bao NPK Cò bay 20-5-5+5S+0,01B (XD, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2011",
+    "name": "Bao NPK Cò bay 20-5-5+5S+0,01B (HT21, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1113",
+    "name": "Bao NPK Cò bay 20-5-5+5S+0,01B (CF1-Vàng, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0419",
+    "name": "Bao NPK Cò bay 20-5-5+5S+0,01B (CB21, bao 50kg, , BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1837",
+    "name": "Bao NPK Cò bay 20-5-5+5S+0,01B (CB21A, bao 50kg, Ni-SOP, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1637",
+    "name": "Bao NPK Cò bay 15-9-13+TE (CB47, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1957",
+    "name": "Bao NPK Cò bay 17-17-17 (171717-Đỏ, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1855",
+    "name": "Bao NPK Cò bay 17-17-17 (171717-Tím, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2128",
+    "name": "Bao NPK Cò bay 15-15-15+TE (CB44-Cam, bao 25kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2495",
+    "name": "Bao NPK Cò bay 15-15-15+TE (TE02, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0573",
+    "name": "Bao NPK Cò bay 15-15-15+TE (CB44-Tím, bao 25kg, U-SOP, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2120",
+    "name": "Bao NPK Cò bay 15-15-15+TE (CB44A, bao 25kg, Ni-SOP, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0378",
+    "name": "Bao NPK Cò bay 20-10-10+TE (ĐD-Đục, bao 25kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0338",
+    "name": "Bao NPK Cò bay 20-10-10+TE (ĐD-Trong, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0336",
+    "name": "Bao NPK Cò bay 20-10-10+TE (CB33, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2314",
+    "name": "Bao NPK Cò bay 20-10-10+TE (CB33a, bao 25kg, Biochar, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1918",
+    "name": "Bao NPK Cò bay 20-10-10+TE (CB33A, bao 25kg, Ni-SOP, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0342",
+    "name": "Bao NPK Cò bay 25-9-9 (CB39, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2979",
+    "name": "Bao NPK Cò bay 25-9-9 (CB39, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3057",
+    "name": "Bao NPK Cò bay 25-9-9 (CB39a, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4035",
+    "name": "Bao NK Cò bay 20-10+TE (CB62-Cam, bao 50kg, PP-cam)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0340",
+    "name": "Bao NK Cò bay 20-10+TE (CB62-Hồng, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0344",
+    "name": "Bao NK Cò bay 20-10+TE (CB62-Tím, bao 50kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2517",
+    "name": "Bao NPK Cò bay 14-8-6+TE (CB61a, bao 25kg, Biochar, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1100",
+    "name": "Bao NPK Cò bay 12-12-17+1,8Mg+0,015B (CB41, bao 25kg, Ni-SOP, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2412",
+    "name": "Bao NPK Cò bay 12-12-17+1,8Mg+0,015B (121217TL, bao 50kg, Ni-SOP, PP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0767",
+    "name": "Bao NPK Cò bay 12-12-17+2,5S+1,2Mg+TE (CB37, bao 25kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1726",
+    "name": "Bao NPK Cò bay 12-12-17+2,5S+1,2Mg+TE (CB37A, bao 25kg, Ni-SOP, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3024",
+    "name": "Bao NPK Cò bay 10-10-26+TE (101026TL, bao 25kg, Ni-SOP, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3063",
+    "name": "Bao NPK DTP 30-9-9+TE (CB447a, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3062",
+    "name": "Bao NPK DTP 30-9-9+TE (CB447SOP, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3065",
+    "name": "Bao NPK Cò bay 12-11-18 Hi-End (CB22a, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3064",
+    "name": "Bao NP Cò bay 12-61 (CB60a, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4036",
+    "name": "Bao NP Cò bay 12-61 (CB60, túi 1kg)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4037",
+    "name": "Bao NP Cò bay 20-20 (CB53a, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0370",
+    "name": "Bao MgSO4.7H2O (Đóng gói, bao 25kg, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2212",
+    "name": "Bao K2SO4 (Đóng gói, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1963",
+    "name": "Bao Urea Cò bay (Đóng gói, bao 25kg, BOPP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Nội địa",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3032",
+    "name": "Bao NPK 17-7-17 (bao 50kg, KC, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4038",
+    "name": "Bao NPK 25-5-5+4S (bao 50kg, KC, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4039",
+    "name": "Bao NPK 25-5-5 (bao 50kg, KC, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4040",
+    "name": "Bao NPK 20-10-10 (bao 50kg, KC, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1688",
+    "name": "Bao NPK 14-8-6+TE Biochar (bao 25kg, Husk, PP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1849",
+    "name": "Bao NPK 15-9-5 Biochar (bao 50kg, Husk, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.8980",
+    "name": "Bao NPK 7-6-16 Biochar (bao 50kg, Husk, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4041",
+    "name": "Bao NPK 13-13-20+2MgO (bao 25kg, Desbro, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2538",
+    "name": "Bao NPK 17-8-25 (bao 25kg, Desbro, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2488",
+    "name": "Bao NPK 13-13-20+2MgO (bao 25kg, Growsmart, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2497",
+    "name": "Bao NPK 17-8-25 (bao 25kg, Growsmart, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3012",
+    "name": "Bao NPK 17-8-20 (bao 25kg, Growsmart, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4042",
+    "name": "Bao NPK 17-17-17 (bao 25kg, Thailand, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0169",
+    "name": "Bao NPK 17-17-17 (bao 25kg, C&A, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4043",
+    "name": "Bao NPK 12-12-17+2MgO (bao 25kg, C&A, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4044",
+    "name": "Bao NPK 9-24-24 (bao 25kg, C&A, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2992",
+    "name": "Bao NPK 16-8-8+12S (bao 50kg, C&A, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2989",
+    "name": "Bao NPK 10-10-5 (bao 50kg, C&A, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2991",
+    "name": "Bao NPK 14-14-14 (bao 50kg, Petbowe, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.7983",
+    "name": "Bao NPK 13-7-26+2MgO+0,15B+0,5Zn (bao 50kg, Petbowe, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2513",
+    "name": "Bao NPK 15-15-15 (bao 50kg, Oman, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2259",
+    "name": "Bao NPK 16-16-8+13S (bao 50kg, Oman, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4045",
+    "name": "Bao NPK 12-12-17+2MgO (bao 50kg, Oman, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2511",
+    "name": "Bao NPK 16-16-12 (bao 50kg, Oman, PP-trong)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4046",
+    "name": "Bao NPK 15-15-15 (bao 50kg, Taiwan, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4047",
+    "name": "Bao NPK 15-15-15 (bao 50kg, Liven, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4048",
+    "name": "Bao NPK 15-15-15 (bao 50kg, GBS, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4049",
+    "name": "Bao NPK 10-10-5 (bao 50kg, GBS, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4050",
+    "name": "Bao NPK 15-7-8 (bao 50kg, GBS, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.9089",
+    "name": "Bao NPK 15-15-15 (bao 50kg, Ánh Vân, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.9088",
+    "name": "Bao NPK 12-11-18 (bao 50kg, Ánh Vân, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4051",
+    "name": "Bao NPK 12-12-17+6S+1,5MgO+0,05B (bao 25kg, Agrivet, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4052",
+    "name": "Bao NPK 11-22-16+2S+0,5MgO+0,5CaO+0,01B+0,01Zn (bao 9kg, Agrivet, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4053",
+    "name": "Bao NPK 11-22-16+2S+0,5MgO+0,5CaO+0,01B+0,01Zn (bao 50kg, Agrivet, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4054",
+    "name": "Bao NPK 10-20-10+5S+1MgO+2CaO+0,01B+0,01Zn (bao 50kg, Agrivet, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4055",
+    "name": "Bao NPK 12-12-17+2MgO (bao 50kg, ETG, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2440",
+    "name": "Bao NPK 8-18-15+6S+0,1B (bao 50kg, ETG, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2552",
+    "name": "Bao NPK 23-10-5+6S+1Zn (bao 50kg, ETG, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.9012",
+    "name": "Bao NPK 12-12-17+2MgO (bao 50kg, Valency, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.8941",
+    "name": "Bao NPK 10-20-10 (bao 9kg, Gloriful, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.9018",
+    "name": "Bao NPK 10-20-10 (bao 50kg, Gloriful, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2501",
+    "name": "Bao NPK 10-18-24 (bao 50kg, Philippine, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4056",
+    "name": "Bao NPK 11,5-21-19+6S+0,7Mg+0,12B+0,1Zn+0,1Cu+0,04Mn SOP (bao 25kg, Lushbury, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4057",
+    "name": "Bao NPK 9-21-18+7S+1,5Mg+0,12B+0,7Zn SOP (bao 50kg, Lushbury, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4058",
+    "name": "Bao NPK 9-23-18+4,5S+1,2Mg+0,12B+0,7Zn (bao 50kg, Lushbury, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4059",
+    "name": "Bao NPK 5-24-20+6,5S+1,5Mg+0,12B (bao 50kg, Lushbury, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4060",
+    "name": "Bao NPK 10-10-5 (bao 50kg, Xing Qi Hang, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2959",
+    "name": "Bao NPK 15-9-8+6S (bao 50kg, Xing Qi Hang, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.3013",
+    "name": "Bao NP 12-13 (bao 50kg, Xing Qi Hang, PP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Xuất khẩu",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4061",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Cam, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4062",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Xanh lá, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4063",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Xanh lá, bao 25kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4064",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Hồng, bao 25kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4065",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Nâu, bao 25kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4066",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 30% (Xanh lá, bao 25kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4067",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 30% (Xanh lá, bao 50kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4068",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 30% (Good 09, bao 25kg, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4069",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Xanh dương, bao 20kg, Biochar, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4070",
+    "name": "Bao Phân bón hữu cơ vi sinh Cò bay Cobanic 21% (Xanh dương, bao 25kg, Biochar, BOPP-trắng)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Hữu cơ",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4071",
+    "name": "Bao trắng tráng ngoài (Quy cách 58x98, TL 140g, bao 50kg)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Bao trắng & VT khác",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4072",
+    "name": "Bao trắng tráng ngoài (Quy cách 45x78, TL 75g, bao 25kg)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Bao trắng & VT khác",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4073",
+    "name": "Bao trắng, (Quy cách 45x77, TL 70g, bao 25kg)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Bao trắng & VT khác",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4074",
+    "name": "Bao trắng (Quy cách 50x80, TL 88g, bao 25kg)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Bao trắng & VT khác",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4075",
+    "name": "Túi jumbo (Quy cách 90x90x65, TL 1,6kg, 500kg)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Bao trắng & VT khác",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4076",
+    "name": "Túi jumbo (Quy cách 90x90x120, TL 2,2kg, 01 tấn)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Bao trắng & VT khác",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4077",
+    "name": "Túi Sling bag (Quy cách 145x165x86, TL 3kg, 1,5 tấn)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Bao trắng & VT khác",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4078",
+    "name": "Pallet dây (Quy cách 140x190x160, TL 2,2kg, 02 tấn)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Bao trắng & VT khác",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4081",
+    "name": "Vỏ thùng Carton NP 12-61 (Quy cách 475*275*260, 20kg)",
+    "unit": "Bộ",
+    "spec": "",
+    "group": "BBPB - Bao trắng & VT khác",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1928",
+    "name": "Túi PE 55x87 (43 cái/kg, bao 25kg)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0855",
+    "name": "Túi PE 55x97 (40 cái/kg, bao 25kg)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1827",
+    "name": "Túi PE 66x120 (20 cái/kg, bao 50kg)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0426",
+    "name": "Túi PE 66x115 (20 cái/kg, bao 50kg)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2111",
+    "name": "Túi PE 66x120 (18 cái/kg, bao 50kg)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.2264",
+    "name": "Túi PE 66x115 (28 cái/kg, bao 50kg)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.1921",
+    "name": "Túi PE 44x68 (60 cái/kg, bao 9kg)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4079",
+    "name": "Túi PE 60x109 đục lỗ (20 cái/kg, bao 50kg)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.0268",
+    "name": "Chỉ may bao (Trắng)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4080",
+    "name": "Chỉ may bao (Đỏ)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "02.4082",
+    "name": "Chỉ may bao (Xanh)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  },
+  {
+    "domain": "Bao bì",
+    "code": "03.2848",
+    "name": "Dây nylon (Dây Nylon)",
+    "unit": "Kg",
+    "spec": "",
+    "group": "BBPB - Túi PE lẻ & Chỉ may",
+    "note": ""
+  }
+]

@@ -19,11 +19,8 @@ const STATUS = {
   REQ_EDIT_KHO: 'Chờ XN đồng ý sửa'
 };
 
-// Nạp danh mục 275 mặt hàng đã dò ghép mã MISA
-const rawCatalog = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'danh_muc_mapped.json'), 'utf8'));
-const CATALOG = rawCatalog.map(r => ({
-  group: r[0], code: r[2], name: r[1], domain: r[3], misaName: r[4], unit: r[5], note: r[6]
-}));
+// Nạp danh mục 486 mặt hàng chuẩn hóa từ file GGS MISA
+const CATALOG = JSON.parse(fs.readFileSync(path.join(DIR, 'data', 'misa_catalog.json'), 'utf8'));
 
 const DEFAULT_USERS = [
   { email: 'admin@congty.com', password: '123', name: 'Quản trị viên', role: 'admin', domain: 'Tất cả', active: true },
@@ -165,6 +162,10 @@ const server = http.createServer((req, res) => {
           const u = getUser(args[0]);
           if (u.role !== 'admin') throw new Error('Chỉ Admin mới có quyền.');
           result = { ok: true };
+        } else if (action === 'apiSyncCatalog') {
+          const u = getUser(args[0]);
+          if (u.role !== 'admin') throw new Error('Chỉ Admin mới có quyền.');
+          result = { ok: true, count: CATALOG.length, catalog: CATALOG };
         } else if (action === 'apiAddEntries') {
           const u = getUser(args[0]);
           if (u.role !== 'xi_nghiep' && u.role !== 'admin') throw new Error('Chỉ Xí nghiệp mới có quyền nhập liệu.');
